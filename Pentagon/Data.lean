@@ -3,7 +3,8 @@ import Pentagon.Core
 /-!
 # Exact Coordinate Data from `prototype.txt` and Unified BSP Certificate
 
-Generated from `prototype.txt` by `gen_data.py`.
+Generated deterministically by `gen_data.py` (62 prototype polygons,
+655 BSP splits, 656 triangle leaves).
 -/
 
 namespace Pentagon
@@ -15,70 +16,132 @@ private abbrev ea (i : Nat) (d na nb : Int) : EdgeAlign := ⟨i, d, ⟨na, nb⟩
 private abbrev sp := BspTree.split
 private abbrev lf := BspTree.leaf
 
-/-- The 62 prototype convex polygon vertex lists from `prototype.txt`. -/
+/-- Prototype convex polygon vertex lists (62 polygons). -/
 def prototypeRaw : List (List QPoint) := [
-  [qp (-6) 0 2 (-4), qp (-12) 10 (-14) 22, qp 4 (-16) 6 (-10), qp (-6) 0 (-2) 3],
-  [qp 12 (-14) 4 (-10), qp 0 6 (-6) 6, qp 22 (-30) 8 (-16)],
-  [qp 2 0 2 2, qp 4 (-2) 6 (-4), qp 1 2 2 3],
-  [qp 4 (-2) (-2) 0, qp 12 (-14) 4 (-10), qp 6 (-4) 2 (-6)],
-  [qp (-6) 8 (-4) 16, qp 2 (-4) 8 (-4), qp 2 (-4) 16 (-16)],
-  [qp (-2) 0 6 2, qp 0 (-2) 4 4, qp 1 (-4) 6 2],
-  [qp 4 1 (-2) (-3), qp 6 (-2) (-4) 0, qp 0 8 (-6) 4],
-  [qp 4 0 2 (-6), qp 2 4 (-2) 0, qp 4 0 (-4) 4],
-  [qp (-2) (-2) (-1) 0, qp 0 (-4) 0 (-2), qp (-2) (-2) 0 0],
-  [qp (-4) (-4) 0 0, qp (-10) 6 (-8) 12, qp (-6) 0 2 (-4), qp (-6) 0 0 0],
-  [qp 0 2 0 2, qp 4 (-2) 2 (-2), qp 0 2 (-2) 6],
-  [qp 2 2 (-2) 2, qp 4 0 (-1) 0, qp 4 0 0 0],
-  [qp (-2) 0 0 0, qp 2 (-4) 2 (-4), qp 4 (-8) 0 0],
-  [qp 4 0 6 (-6), qp 7 (-3) 3 (-3), qp 3 4 (-1) 4, qp 2 4 0 4, qp 4 0 4 (-2)],
-  [qp (-4) 2 2 8, qp 0 (-4) 6 0, qp 4 (-10) 8 (-4), qp (-4) 4 0 10],
-  [qp 5 (-7) 7 (-5), qp 0 2 12 (-14), qp 0 2 2 4],
-  [qp (-14) 28 (-12) 14, qp 12 (-14) 4 (-12), qp 4 0 (-4) 2, qp 6 (-4) (-4) 2],
-  [qp 8 (-16) 10 (-14), qp (-16) 24 (-10) 18, qp (-4) 4 (-2) 6],
-  [qp 0 0 0 4, qp (-1) 2 (-2) 6, qp 2 (-2) (-2) 6],
-  [qp (-2) 0 0 0, qp (-2) 2 (-2) 4, qp 2 (-6) 2 (-2)],
-  [qp (-2) 0 4 (-2), qp 0 (-2) 2 0, qp 2 (-4) 4 (-2)],
-  [qp 22 (-30) 8 (-16), qp 4 0 (-4) 2, qp 4 0 (-4) 4, qp 6 (-4) 2 (-6)],
-  [qp (-4) 4 (-2) 6, qp 0 0 2 (-2), qp 0 (-2) 2 0],
-  [qp (-2) (-6) 6 (-2), qp (-5) (-1) 2 4, qp (-2) (-2) 2 4, qp (-2) (-4) 4 2],
-  [qp 2 (-4) 0 0, qp 2 (-3) 0 1, qp 0 0 2 (-2), qp 2 (-4) 6 (-8)],
-  [qp (-2) (-4) 2 (-2), qp (-2) (-2) 0 0, qp (-2) (-3) 1 0],
-  [qp (-2) (-2) 0 0, qp 8 (-16) 10 (-14), qp (-2) 0 (-2) 6, qp (-2) (-2) 0 2],
-  [qp (-2) 4 2 0, qp 2 (-2) (-2) 6, qp 0 2 (-2) 6, qp (-8) 14 (-14) 26],
-  [qp (-2) (-2) 4 (-2), qp (-4) 4 (-2) 6, qp 4 (-10) 4 (-2)],
-  [qp (-3) (-2) 2 4, qp (-4) 0 0 6, qp (-2) 0 2 4],
-  [qp (-14) 12 (-10) 24, qp (-4) (-4) 2 4, qp (-6) 0 2 4],
-  [qp 1 2 (-4) 1, qp 4 (-2) 0 (-6), qp 0 4 (-4) 2],
-  [qp 4 0 0 2, qp 4 1 0 1, qp 7 (-3) 3 (-3), qp 6 (-2) 4 (-4)],
-  [qp (-2) 2 4 6, qp 0 1 3 4, qp 2 0 6 0, qp 0 0 8 0],
-  [qp 4 (-8) 0 0, qp 2 (-3) 2 (-5), qp (-6) 10 (-6) 8, qp 2 (-4) 0 0],
-  [qp 4 2 0 0, qp 10 (-6) 0 0, qp 8 (-4) 2 (-2)],
-  [qp (-6) 14 (-4) 10, qp (-2) 8 (-2) 6, qp 2 2 2 0, qp 6 (-4) 4 (-2), qp 14 (-18) 4 (-2)],
-  [qp 18 (-26) 14 (-26), qp (-6) 14 (-6) 6, qp 6 (-6) 2 (-6)],
-  [qp (-6) 0 (-2) 3, qp (-4) 0 (-2) 2, qp (-2) (-2) 0 0, qp (-6) 0 0 0],
-  [qp (-2) 4 0 6, qp 2 (-2) 4 (-2), qp 6 (-8) 6 (-4), qp 5 (-7) 7 (-5)],
-  [qp (-6) 8 (-10) 14, qp 14 (-24) 14 (-26), qp 2 (-4) 2 (-6)],
-  [qp 2 2 (-2) 2, qp 4 2 (-4) 2, qp 2 6 (-4) 4],
-  [qp (-2) (-2) 4 0, qp (-2) 0 4 (-2), qp 1 (-4) 4 (-2), qp (-2) 0 2 4],
-  [qp 16 (-20) 8 (-18), qp 0 8 (-6) 4, qp 4 2 (-4) 2, qp 4 0 (-4) 2],
-  [qp 2 4 0 4, qp 3 4 (-1) 4, qp 6 0 2 0, qp 6 (-2) 2 2],
-  [qp 0 (-8) 4 (-2), qp (-2) (-4) 0 4, qp 0 (-6) 4 (-2), qp 0 (-7) 4 (-1)],
-  [qp 4 (-2) (-2) 0, qp 4 0 (-4) 4, qp 2 2 (-2) 2],
-  [qp 2 (-4) 4 0, qp 4 (-6) 8 (-6), qp 10 (-16) 2 4, qp 2 (-4) 2 4],
-  [qp (-8) 4 (-4) 16, qp (-2) (-2) 2 4, qp (-2) (-1) 2 5, qp (-4) 0 4 4],
-  [qp (-2) 0 (-4) 2, qp 2 (-6) 0 (-6), qp (-2) 2 (-4) 0, qp (-4) 4 (-4) 2],
-  [qp 0 0 0 4, qp (-2) 4 2 0, qp 0 2 6 (-6), qp 0 2 4 (-2), qp 2 (-2) 4 (-2)],
-  [qp 0 (-8) 4 0, qp 4 (-14) 8 (-8), qp (-4) 0 0 6],
-  [qp 0 (-10) 4 (-8), qp (-2) (-6) 0 (-4), qp 0 (-8) 2 (-6)],
-  [qp (-4) 2 0 4, qp 0 (-4) 4 (-4), qp (-2) 0 (-2) 6, qp (-12) 16 (-14) 26],
-  [qp (-6) 0 2 6, qp (-2) (-6) 6 (-2), qp (-4) (-2) 0 8, qp (-8) 4 (-4) 16],
-  [qp 12 (-14) 4 (-12), qp 4 0 (-2) (-4), qp 2 4 (-6) 2, qp 6 (-2) (-4) 0, qp 4 0 (-2) (-2), qp 16 (-20) 8 (-18)],
-  [qp (-10) 6 (-8) 12, qp 0 (-10) 4 (-8), qp (-8) 4 (-10) 14, qp (-12) 10 (-14) 22],
-  [qp 2 (-4) 8 (-4), qp 0 0 4 2, qp 4 (-6) 6 0, qp 2 (-4) 6 2],
-  [qp (-8) 0 0 8, qp (-6) (-2) 0 4, qp (-8) 4 (-6) 12, qp (-14) 12 (-10) 24, qp (-6) (-2) 4 2],
-  [qp (-4) 4 2 6, qp (-2) 2 0 8, qp 0 0 4 2, qp (-4) 4 0 10],
-  [qp (-6) (-2) 4 2, qp (-6) 0 2 4, qp (-5) (-1) 2 4, qp (-6) 0 2 6],
-  [qp 4 (-16) 6 (-10), qp (-8) 4 (-10) 14, qp 0 (-8) 2 (-6), qp 4 (-14) 6 (-12), qp 0 (-8) 2 (-4)]
+  -- -6 0 2 -4 -12 10 -14 22 4 -16 6 -10 -6 0 -2 3
+  [(qp (zn (nat_lit 5)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zn (nat_lit 3))), (qp (zn (nat_lit 11)) (zp (nat_lit 10)) (zn (nat_lit 13)) (zp (nat_lit 22))), (qp (zp (nat_lit 4)) (zn (nat_lit 15)) (zp (nat_lit 6)) (zn (nat_lit 9))), (qp (zn (nat_lit 5)) (zp (nat_lit 0)) (zn (nat_lit 1)) (zp (nat_lit 3)))],
+  -- 12 -14 4 -10 0 6 -6 6 22 -30 8 -16
+  [(qp (zp (nat_lit 12)) (zn (nat_lit 13)) (zp (nat_lit 4)) (zn (nat_lit 9))), (qp (zp (nat_lit 0)) (zp (nat_lit 6)) (zn (nat_lit 5)) (zp (nat_lit 6))), (qp (zp (nat_lit 22)) (zn (nat_lit 29)) (zp (nat_lit 8)) (zn (nat_lit 15)))],
+  -- 2 0 2 2 4 -2 6 -4 1 2 2 3
+  [(qp (zp (nat_lit 2)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 2))), (qp (zp (nat_lit 4)) (zn (nat_lit 1)) (zp (nat_lit 6)) (zn (nat_lit 3))), (qp (zp (nat_lit 1)) (zp (nat_lit 2)) (zp (nat_lit 2)) (zp (nat_lit 3)))],
+  -- 4 -2 -2 0 12 -14 4 -10 6 -4 2 -6
+  [(qp (zp (nat_lit 4)) (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 0))), (qp (zp (nat_lit 12)) (zn (nat_lit 13)) (zp (nat_lit 4)) (zn (nat_lit 9))), (qp (zp (nat_lit 6)) (zn (nat_lit 3)) (zp (nat_lit 2)) (zn (nat_lit 5)))],
+  -- -6 8 -4 16 2 -4 8 -4 2 -4 16 -16
+  [(qp (zn (nat_lit 5)) (zp (nat_lit 8)) (zn (nat_lit 3)) (zp (nat_lit 16))), (qp (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 8)) (zn (nat_lit 3))), (qp (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 16)) (zn (nat_lit 15)))],
+  -- -2 0 6 2 0 -2 4 4 1 -4 6 2
+  [(qp (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 6)) (zp (nat_lit 2))), (qp (zp (nat_lit 0)) (zn (nat_lit 1)) (zp (nat_lit 4)) (zp (nat_lit 4))), (qp (zp (nat_lit 1)) (zn (nat_lit 3)) (zp (nat_lit 6)) (zp (nat_lit 2)))],
+  -- 4 1 -2 -3 6 -2 -4 0 0 8 -6 4
+  [(qp (zp (nat_lit 4)) (zp (nat_lit 1)) (zn (nat_lit 1)) (zn (nat_lit 2))), (qp (zp (nat_lit 6)) (zn (nat_lit 1)) (zn (nat_lit 3)) (zp (nat_lit 0))), (qp (zp (nat_lit 0)) (zp (nat_lit 8)) (zn (nat_lit 5)) (zp (nat_lit 4)))],
+  -- 4 0 2 -6 2 4 -2 0 4 0 -4 4
+  [(qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zn (nat_lit 5))), (qp (zp (nat_lit 2)) (zp (nat_lit 4)) (zn (nat_lit 1)) (zp (nat_lit 0))), (qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zn (nat_lit 3)) (zp (nat_lit 4)))],
+  -- -2 -2 -1 0 0 -4 0 -2 -2 -2 0 0
+  [(qp (zn (nat_lit 1)) (zn (nat_lit 1)) (zn (nat_lit 0)) (zp (nat_lit 0))), (qp (zp (nat_lit 0)) (zn (nat_lit 3)) (zp (nat_lit 0)) (zn (nat_lit 1))), (qp (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 0)))],
+  -- -4 -4 0 0 -10 6 -8 12 -6 0 2 -4 -6 0 0 0
+  [(qp (zn (nat_lit 3)) (zn (nat_lit 3)) (zp (nat_lit 0)) (zp (nat_lit 0))), (qp (zn (nat_lit 9)) (zp (nat_lit 6)) (zn (nat_lit 7)) (zp (nat_lit 12))), (qp (zn (nat_lit 5)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zn (nat_lit 3))), (qp (zn (nat_lit 5)) (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 0)))],
+  -- 0 2 0 2 4 -2 2 -2 0 2 -2 6
+  [(qp (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 0)) (zp (nat_lit 2))), (qp (zp (nat_lit 4)) (zn (nat_lit 1)) (zp (nat_lit 2)) (zn (nat_lit 1))), (qp (zp (nat_lit 0)) (zp (nat_lit 2)) (zn (nat_lit 1)) (zp (nat_lit 6)))],
+  -- 2 2 -2 2 4 0 -1 0 4 0 0 0
+  [(qp (zp (nat_lit 2)) (zp (nat_lit 2)) (zn (nat_lit 1)) (zp (nat_lit 2))), (qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zn (nat_lit 0)) (zp (nat_lit 0))), (qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 0)))],
+  -- -2 0 0 0 2 -4 2 -4 4 -8 0 0
+  [(qp (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 0))), (qp (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 2)) (zn (nat_lit 3))), (qp (zp (nat_lit 4)) (zn (nat_lit 7)) (zp (nat_lit 0)) (zp (nat_lit 0)))],
+  -- 4 0 6 -6 7 -3 3 -3 3 4 -1 4 2 4 0 4 4 0 4 -2
+  [(qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zp (nat_lit 6)) (zn (nat_lit 5))), (qp (zp (nat_lit 7)) (zn (nat_lit 2)) (zp (nat_lit 3)) (zn (nat_lit 2))), (qp (zp (nat_lit 3)) (zp (nat_lit 4)) (zn (nat_lit 0)) (zp (nat_lit 4))), (qp (zp (nat_lit 2)) (zp (nat_lit 4)) (zp (nat_lit 0)) (zp (nat_lit 4))), (qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zp (nat_lit 4)) (zn (nat_lit 1)))],
+  -- -4 2 2 8 0 -4 6 0 4 -10 8 -4 -4 4 0 10
+  [(qp (zn (nat_lit 3)) (zp (nat_lit 2)) (zp (nat_lit 2)) (zp (nat_lit 8))), (qp (zp (nat_lit 0)) (zn (nat_lit 3)) (zp (nat_lit 6)) (zp (nat_lit 0))), (qp (zp (nat_lit 4)) (zn (nat_lit 9)) (zp (nat_lit 8)) (zn (nat_lit 3))), (qp (zn (nat_lit 3)) (zp (nat_lit 4)) (zp (nat_lit 0)) (zp (nat_lit 10)))],
+  -- 5 -7 7 -5 0 2 12 -14 0 2 2 4
+  [(qp (zp (nat_lit 5)) (zn (nat_lit 6)) (zp (nat_lit 7)) (zn (nat_lit 4))), (qp (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 12)) (zn (nat_lit 13))), (qp (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 2)) (zp (nat_lit 4)))],
+  -- -14 28 -12 14 12 -14 4 -12 4 0 -4 2 6 -4 -4 2
+  [(qp (zn (nat_lit 13)) (zp (nat_lit 28)) (zn (nat_lit 11)) (zp (nat_lit 14))), (qp (zp (nat_lit 12)) (zn (nat_lit 13)) (zp (nat_lit 4)) (zn (nat_lit 11))), (qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zn (nat_lit 3)) (zp (nat_lit 2))), (qp (zp (nat_lit 6)) (zn (nat_lit 3)) (zn (nat_lit 3)) (zp (nat_lit 2)))],
+  -- 8 -16 10 -14 -16 24 -10 18 -4 4 -2 6
+  [(qp (zp (nat_lit 8)) (zn (nat_lit 15)) (zp (nat_lit 10)) (zn (nat_lit 13))), (qp (zn (nat_lit 15)) (zp (nat_lit 24)) (zn (nat_lit 9)) (zp (nat_lit 18))), (qp (zn (nat_lit 3)) (zp (nat_lit 4)) (zn (nat_lit 1)) (zp (nat_lit 6)))],
+  -- 0 0 0 4 -1 2 -2 6 2 -2 -2 6
+  [(qp (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 4))), (qp (zn (nat_lit 0)) (zp (nat_lit 2)) (zn (nat_lit 1)) (zp (nat_lit 6))), (qp (zp (nat_lit 2)) (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 6)))],
+  -- -2 0 0 0 -2 2 -2 4 2 -6 2 -2
+  [(qp (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 0))), (qp (zn (nat_lit 1)) (zp (nat_lit 2)) (zn (nat_lit 1)) (zp (nat_lit 4))), (qp (zp (nat_lit 2)) (zn (nat_lit 5)) (zp (nat_lit 2)) (zn (nat_lit 1)))],
+  -- -2 0 4 -2 0 -2 2 0 2 -4 4 -2
+  [(qp (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 4)) (zn (nat_lit 1))), (qp (zp (nat_lit 0)) (zn (nat_lit 1)) (zp (nat_lit 2)) (zp (nat_lit 0))), (qp (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 4)) (zn (nat_lit 1)))],
+  -- 22 -30 8 -16 4 0 -4 2 4 0 -4 4 6 -4 2 -6
+  [(qp (zp (nat_lit 22)) (zn (nat_lit 29)) (zp (nat_lit 8)) (zn (nat_lit 15))), (qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zn (nat_lit 3)) (zp (nat_lit 2))), (qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zn (nat_lit 3)) (zp (nat_lit 4))), (qp (zp (nat_lit 6)) (zn (nat_lit 3)) (zp (nat_lit 2)) (zn (nat_lit 5)))],
+  -- -4 4 -2 6 0 0 2 -2 0 -2 2 0
+  [(qp (zn (nat_lit 3)) (zp (nat_lit 4)) (zn (nat_lit 1)) (zp (nat_lit 6))), (qp (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zn (nat_lit 1))), (qp (zp (nat_lit 0)) (zn (nat_lit 1)) (zp (nat_lit 2)) (zp (nat_lit 0)))],
+  -- -2 -6 6 -2 -5 -1 2 4 -2 -2 2 4 -2 -4 4 2
+  [(qp (zn (nat_lit 1)) (zn (nat_lit 5)) (zp (nat_lit 6)) (zn (nat_lit 1))), (qp (zn (nat_lit 4)) (zn (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 4))), (qp (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 2)) (zp (nat_lit 4))), (qp (zn (nat_lit 1)) (zn (nat_lit 3)) (zp (nat_lit 4)) (zp (nat_lit 2)))],
+  -- 2 -4 0 0 2 -3 0 1 0 0 2 -2 2 -4 6 -8
+  [(qp (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 0)) (zp (nat_lit 0))), (qp (zp (nat_lit 2)) (zn (nat_lit 2)) (zp (nat_lit 0)) (zp (nat_lit 1))), (qp (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zn (nat_lit 1))), (qp (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 6)) (zn (nat_lit 7)))],
+  -- -2 -4 2 -2 -2 -2 0 0 -2 -3 1 0
+  [(qp (zn (nat_lit 1)) (zn (nat_lit 3)) (zp (nat_lit 2)) (zn (nat_lit 1))), (qp (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 0))), (qp (zn (nat_lit 1)) (zn (nat_lit 2)) (zp (nat_lit 1)) (zp (nat_lit 0)))],
+  -- -2 -2 0 0 8 -16 10 -14 -2 0 -2 6 -2 -2 0 2
+  [(qp (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 0))), (qp (zp (nat_lit 8)) (zn (nat_lit 15)) (zp (nat_lit 10)) (zn (nat_lit 13))), (qp (zn (nat_lit 1)) (zp (nat_lit 0)) (zn (nat_lit 1)) (zp (nat_lit 6))), (qp (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 2)))],
+  -- -2 4 2 0 2 -2 -2 6 0 2 -2 6 -8 14 -14 26
+  [(qp (zn (nat_lit 1)) (zp (nat_lit 4)) (zp (nat_lit 2)) (zp (nat_lit 0))), (qp (zp (nat_lit 2)) (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 6))), (qp (zp (nat_lit 0)) (zp (nat_lit 2)) (zn (nat_lit 1)) (zp (nat_lit 6))), (qp (zn (nat_lit 7)) (zp (nat_lit 14)) (zn (nat_lit 13)) (zp (nat_lit 26)))],
+  -- -2 -2 4 -2 -4 4 -2 6 4 -10 4 -2
+  [(qp (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 4)) (zn (nat_lit 1))), (qp (zn (nat_lit 3)) (zp (nat_lit 4)) (zn (nat_lit 1)) (zp (nat_lit 6))), (qp (zp (nat_lit 4)) (zn (nat_lit 9)) (zp (nat_lit 4)) (zn (nat_lit 1)))],
+  -- -3 -2 2 4 -4 0 0 6 -2 0 2 4
+  [(qp (zn (nat_lit 2)) (zn (nat_lit 1)) (zp (nat_lit 2)) (zp (nat_lit 4))), (qp (zn (nat_lit 3)) (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 6))), (qp (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 4)))],
+  -- -14 12 -10 24 -4 -4 2 4 -6 0 2 4
+  [(qp (zn (nat_lit 13)) (zp (nat_lit 12)) (zn (nat_lit 9)) (zp (nat_lit 24))), (qp (zn (nat_lit 3)) (zn (nat_lit 3)) (zp (nat_lit 2)) (zp (nat_lit 4))), (qp (zn (nat_lit 5)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 4)))],
+  -- 1 2 -4 1 4 -2 0 -6 0 4 -4 2
+  [(qp (zp (nat_lit 1)) (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 1))), (qp (zp (nat_lit 4)) (zn (nat_lit 1)) (zp (nat_lit 0)) (zn (nat_lit 5))), (qp (zp (nat_lit 0)) (zp (nat_lit 4)) (zn (nat_lit 3)) (zp (nat_lit 2)))],
+  -- 4 0 0 2 4 1 0 1 7 -3 3 -3 6 -2 4 -4
+  [(qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 2))), (qp (zp (nat_lit 4)) (zp (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 1))), (qp (zp (nat_lit 7)) (zn (nat_lit 2)) (zp (nat_lit 3)) (zn (nat_lit 2))), (qp (zp (nat_lit 6)) (zn (nat_lit 1)) (zp (nat_lit 4)) (zn (nat_lit 3)))],
+  -- -2 2 4 6 0 1 3 4 2 0 6 0 0 0 8 0
+  [(qp (zn (nat_lit 1)) (zp (nat_lit 2)) (zp (nat_lit 4)) (zp (nat_lit 6))), (qp (zp (nat_lit 0)) (zp (nat_lit 1)) (zp (nat_lit 3)) (zp (nat_lit 4))), (qp (zp (nat_lit 2)) (zp (nat_lit 0)) (zp (nat_lit 6)) (zp (nat_lit 0))), (qp (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 8)) (zp (nat_lit 0)))],
+  -- 4 -8 0 0 2 -3 2 -5 -6 10 -6 8 2 -4 0 0
+  [(qp (zp (nat_lit 4)) (zn (nat_lit 7)) (zp (nat_lit 0)) (zp (nat_lit 0))), (qp (zp (nat_lit 2)) (zn (nat_lit 2)) (zp (nat_lit 2)) (zn (nat_lit 4))), (qp (zn (nat_lit 5)) (zp (nat_lit 10)) (zn (nat_lit 5)) (zp (nat_lit 8))), (qp (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 0)) (zp (nat_lit 0)))],
+  -- 4 2 0 0 10 -6 0 0 8 -4 2 -2
+  [(qp (zp (nat_lit 4)) (zp (nat_lit 2)) (zp (nat_lit 0)) (zp (nat_lit 0))), (qp (zp (nat_lit 10)) (zn (nat_lit 5)) (zp (nat_lit 0)) (zp (nat_lit 0))), (qp (zp (nat_lit 8)) (zn (nat_lit 3)) (zp (nat_lit 2)) (zn (nat_lit 1)))],
+  -- -6 14 -4 10 -2 8 -2 6 2 2 2 0 6 -4 4 -2 14 -18 4 -2
+  [(qp (zn (nat_lit 5)) (zp (nat_lit 14)) (zn (nat_lit 3)) (zp (nat_lit 10))), (qp (zn (nat_lit 1)) (zp (nat_lit 8)) (zn (nat_lit 1)) (zp (nat_lit 6))), (qp (zp (nat_lit 2)) (zp (nat_lit 2)) (zp (nat_lit 2)) (zp (nat_lit 0))), (qp (zp (nat_lit 6)) (zn (nat_lit 3)) (zp (nat_lit 4)) (zn (nat_lit 1))), (qp (zp (nat_lit 14)) (zn (nat_lit 17)) (zp (nat_lit 4)) (zn (nat_lit 1)))],
+  -- 18 -26 14 -26 -6 14 -6 6 6 -6 2 -6
+  [(qp (zp (nat_lit 18)) (zn (nat_lit 25)) (zp (nat_lit 14)) (zn (nat_lit 25))), (qp (zn (nat_lit 5)) (zp (nat_lit 14)) (zn (nat_lit 5)) (zp (nat_lit 6))), (qp (zp (nat_lit 6)) (zn (nat_lit 5)) (zp (nat_lit 2)) (zn (nat_lit 5)))],
+  -- -6 0 -2 3 -4 0 -2 2 -2 -2 0 0 -6 0 0 0
+  [(qp (zn (nat_lit 5)) (zp (nat_lit 0)) (zn (nat_lit 1)) (zp (nat_lit 3))), (qp (zn (nat_lit 3)) (zp (nat_lit 0)) (zn (nat_lit 1)) (zp (nat_lit 2))), (qp (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 0))), (qp (zn (nat_lit 5)) (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 0)))],
+  -- -2 4 0 6 2 -2 4 -2 6 -8 6 -4 5 -7 7 -5
+  [(qp (zn (nat_lit 1)) (zp (nat_lit 4)) (zp (nat_lit 0)) (zp (nat_lit 6))), (qp (zp (nat_lit 2)) (zn (nat_lit 1)) (zp (nat_lit 4)) (zn (nat_lit 1))), (qp (zp (nat_lit 6)) (zn (nat_lit 7)) (zp (nat_lit 6)) (zn (nat_lit 3))), (qp (zp (nat_lit 5)) (zn (nat_lit 6)) (zp (nat_lit 7)) (zn (nat_lit 4)))],
+  -- -6 8 -10 14 14 -24 14 -26 2 -4 2 -6
+  [(qp (zn (nat_lit 5)) (zp (nat_lit 8)) (zn (nat_lit 9)) (zp (nat_lit 14))), (qp (zp (nat_lit 14)) (zn (nat_lit 23)) (zp (nat_lit 14)) (zn (nat_lit 25))), (qp (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 2)) (zn (nat_lit 5)))],
+  -- 2 2 -2 2 4 2 -4 2 2 6 -4 4
+  [(qp (zp (nat_lit 2)) (zp (nat_lit 2)) (zn (nat_lit 1)) (zp (nat_lit 2))), (qp (zp (nat_lit 4)) (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 2))), (qp (zp (nat_lit 2)) (zp (nat_lit 6)) (zn (nat_lit 3)) (zp (nat_lit 4)))],
+  -- -2 -2 4 0 -2 0 4 -2 1 -4 4 -2 -2 0 2 4
+  [(qp (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 4)) (zp (nat_lit 0))), (qp (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 4)) (zn (nat_lit 1))), (qp (zp (nat_lit 1)) (zn (nat_lit 3)) (zp (nat_lit 4)) (zn (nat_lit 1))), (qp (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 4)))],
+  -- 16 -20 8 -18 0 8 -6 4 4 2 -4 2 4 0 -4 2
+  [(qp (zp (nat_lit 16)) (zn (nat_lit 19)) (zp (nat_lit 8)) (zn (nat_lit 17))), (qp (zp (nat_lit 0)) (zp (nat_lit 8)) (zn (nat_lit 5)) (zp (nat_lit 4))), (qp (zp (nat_lit 4)) (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 2))), (qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zn (nat_lit 3)) (zp (nat_lit 2)))],
+  -- 2 4 0 4 3 4 -1 4 6 0 2 0 6 -2 2 2
+  [(qp (zp (nat_lit 2)) (zp (nat_lit 4)) (zp (nat_lit 0)) (zp (nat_lit 4))), (qp (zp (nat_lit 3)) (zp (nat_lit 4)) (zn (nat_lit 0)) (zp (nat_lit 4))), (qp (zp (nat_lit 6)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 0))), (qp (zp (nat_lit 6)) (zn (nat_lit 1)) (zp (nat_lit 2)) (zp (nat_lit 2)))],
+  -- 0 -8 4 -2 -2 -4 0 4 0 -6 4 -2 0 -7 4 -1
+  [(qp (zp (nat_lit 0)) (zn (nat_lit 7)) (zp (nat_lit 4)) (zn (nat_lit 1))), (qp (zn (nat_lit 1)) (zn (nat_lit 3)) (zp (nat_lit 0)) (zp (nat_lit 4))), (qp (zp (nat_lit 0)) (zn (nat_lit 5)) (zp (nat_lit 4)) (zn (nat_lit 1))), (qp (zp (nat_lit 0)) (zn (nat_lit 6)) (zp (nat_lit 4)) (zn (nat_lit 0)))],
+  -- 4 -2 -2 0 4 0 -4 4 2 2 -2 2
+  [(qp (zp (nat_lit 4)) (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 0))), (qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zn (nat_lit 3)) (zp (nat_lit 4))), (qp (zp (nat_lit 2)) (zp (nat_lit 2)) (zn (nat_lit 1)) (zp (nat_lit 2)))],
+  -- 2 -4 4 0 4 -6 8 -6 10 -16 2 4 2 -4 2 4
+  [(qp (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 4)) (zp (nat_lit 0))), (qp (zp (nat_lit 4)) (zn (nat_lit 5)) (zp (nat_lit 8)) (zn (nat_lit 5))), (qp (zp (nat_lit 10)) (zn (nat_lit 15)) (zp (nat_lit 2)) (zp (nat_lit 4))), (qp (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 2)) (zp (nat_lit 4)))],
+  -- -8 4 -4 16 -2 -2 2 4 -2 -1 2 5 -4 0 4 4
+  [(qp (zn (nat_lit 7)) (zp (nat_lit 4)) (zn (nat_lit 3)) (zp (nat_lit 16))), (qp (zn (nat_lit 1)) (zn (nat_lit 1)) (zp (nat_lit 2)) (zp (nat_lit 4))), (qp (zn (nat_lit 1)) (zn (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 5))), (qp (zn (nat_lit 3)) (zp (nat_lit 0)) (zp (nat_lit 4)) (zp (nat_lit 4)))],
+  -- -2 0 -4 2 2 -6 0 -6 -2 2 -4 0 -4 4 -4 2
+  [(qp (zn (nat_lit 1)) (zp (nat_lit 0)) (zn (nat_lit 3)) (zp (nat_lit 2))), (qp (zp (nat_lit 2)) (zn (nat_lit 5)) (zp (nat_lit 0)) (zn (nat_lit 5))), (qp (zn (nat_lit 1)) (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 0))), (qp (zn (nat_lit 3)) (zp (nat_lit 4)) (zn (nat_lit 3)) (zp (nat_lit 2)))],
+  -- 0 0 0 4 -2 4 2 0 0 2 6 -6 0 2 4 -2 2 -2 4 -2
+  [(qp (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 4))), (qp (zn (nat_lit 1)) (zp (nat_lit 4)) (zp (nat_lit 2)) (zp (nat_lit 0))), (qp (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 6)) (zn (nat_lit 5))), (qp (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 4)) (zn (nat_lit 1))), (qp (zp (nat_lit 2)) (zn (nat_lit 1)) (zp (nat_lit 4)) (zn (nat_lit 1)))],
+  -- 0 -8 4 0 4 -14 8 -8 -4 0 0 6
+  [(qp (zp (nat_lit 0)) (zn (nat_lit 7)) (zp (nat_lit 4)) (zp (nat_lit 0))), (qp (zp (nat_lit 4)) (zn (nat_lit 13)) (zp (nat_lit 8)) (zn (nat_lit 7))), (qp (zn (nat_lit 3)) (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 6)))],
+  -- 0 -10 4 -8 -2 -6 0 -4 0 -8 2 -6
+  [(qp (zp (nat_lit 0)) (zn (nat_lit 9)) (zp (nat_lit 4)) (zn (nat_lit 7))), (qp (zn (nat_lit 1)) (zn (nat_lit 5)) (zp (nat_lit 0)) (zn (nat_lit 3))), (qp (zp (nat_lit 0)) (zn (nat_lit 7)) (zp (nat_lit 2)) (zn (nat_lit 5)))],
+  -- -4 2 0 4 0 -4 4 -4 -2 0 -2 6 -12 16 -14 26
+  [(qp (zn (nat_lit 3)) (zp (nat_lit 2)) (zp (nat_lit 0)) (zp (nat_lit 4))), (qp (zp (nat_lit 0)) (zn (nat_lit 3)) (zp (nat_lit 4)) (zn (nat_lit 3))), (qp (zn (nat_lit 1)) (zp (nat_lit 0)) (zn (nat_lit 1)) (zp (nat_lit 6))), (qp (zn (nat_lit 11)) (zp (nat_lit 16)) (zn (nat_lit 13)) (zp (nat_lit 26)))],
+  -- -6 0 2 6 -2 -6 6 -2 -4 -2 0 8 -8 4 -4 16
+  [(qp (zn (nat_lit 5)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 6))), (qp (zn (nat_lit 1)) (zn (nat_lit 5)) (zp (nat_lit 6)) (zn (nat_lit 1))), (qp (zn (nat_lit 3)) (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 8))), (qp (zn (nat_lit 7)) (zp (nat_lit 4)) (zn (nat_lit 3)) (zp (nat_lit 16)))],
+  -- 12 -14 4 -12 4 0 -2 -4 2 4 -6 2 6 -2 -4 0 4 0 -2 -2 16 -20 8 -18
+  [(qp (zp (nat_lit 12)) (zn (nat_lit 13)) (zp (nat_lit 4)) (zn (nat_lit 11))), (qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zn (nat_lit 1)) (zn (nat_lit 3))), (qp (zp (nat_lit 2)) (zp (nat_lit 4)) (zn (nat_lit 5)) (zp (nat_lit 2))), (qp (zp (nat_lit 6)) (zn (nat_lit 1)) (zn (nat_lit 3)) (zp (nat_lit 0))), (qp (zp (nat_lit 4)) (zp (nat_lit 0)) (zn (nat_lit 1)) (zn (nat_lit 1))), (qp (zp (nat_lit 16)) (zn (nat_lit 19)) (zp (nat_lit 8)) (zn (nat_lit 17)))],
+  -- -10 6 -8 12 0 -10 4 -8 -8 4 -10 14 -12 10 -14 22
+  [(qp (zn (nat_lit 9)) (zp (nat_lit 6)) (zn (nat_lit 7)) (zp (nat_lit 12))), (qp (zp (nat_lit 0)) (zn (nat_lit 9)) (zp (nat_lit 4)) (zn (nat_lit 7))), (qp (zn (nat_lit 7)) (zp (nat_lit 4)) (zn (nat_lit 9)) (zp (nat_lit 14))), (qp (zn (nat_lit 11)) (zp (nat_lit 10)) (zn (nat_lit 13)) (zp (nat_lit 22)))],
+  -- 2 -4 8 -4 0 0 4 2 4 -6 6 0 2 -4 6 2
+  [(qp (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 8)) (zn (nat_lit 3))), (qp (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 4)) (zp (nat_lit 2))), (qp (zp (nat_lit 4)) (zn (nat_lit 5)) (zp (nat_lit 6)) (zp (nat_lit 0))), (qp (zp (nat_lit 2)) (zn (nat_lit 3)) (zp (nat_lit 6)) (zp (nat_lit 2)))],
+  -- -8 0 0 8 -6 -2 0 4 -8 4 -6 12 -14 12 -10 24 -6 -2 4 2
+  [(qp (zn (nat_lit 7)) (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 8))), (qp (zn (nat_lit 5)) (zn (nat_lit 1)) (zp (nat_lit 0)) (zp (nat_lit 4))), (qp (zn (nat_lit 7)) (zp (nat_lit 4)) (zn (nat_lit 5)) (zp (nat_lit 12))), (qp (zn (nat_lit 13)) (zp (nat_lit 12)) (zn (nat_lit 9)) (zp (nat_lit 24))), (qp (zn (nat_lit 5)) (zn (nat_lit 1)) (zp (nat_lit 4)) (zp (nat_lit 2)))],
+  -- -4 4 2 6 -2 2 0 8 0 0 4 2 -4 4 0 10
+  [(qp (zn (nat_lit 3)) (zp (nat_lit 4)) (zp (nat_lit 2)) (zp (nat_lit 6))), (qp (zn (nat_lit 1)) (zp (nat_lit 2)) (zp (nat_lit 0)) (zp (nat_lit 8))), (qp (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 4)) (zp (nat_lit 2))), (qp (zn (nat_lit 3)) (zp (nat_lit 4)) (zp (nat_lit 0)) (zp (nat_lit 10)))],
+  -- -6 -2 4 2 -6 0 2 4 -5 -1 2 4 -6 0 2 6
+  [(qp (zn (nat_lit 5)) (zn (nat_lit 1)) (zp (nat_lit 4)) (zp (nat_lit 2))), (qp (zn (nat_lit 5)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 4))), (qp (zn (nat_lit 4)) (zn (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 4))), (qp (zn (nat_lit 5)) (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 6)))],
+  -- 4 -16 6 -10 -8 4 -10 14 0 -8 2 -6 4 -14 6 -12 0 -8 2 -4
+  [(qp (zp (nat_lit 4)) (zn (nat_lit 15)) (zp (nat_lit 6)) (zn (nat_lit 9))), (qp (zn (nat_lit 7)) (zp (nat_lit 4)) (zn (nat_lit 9)) (zp (nat_lit 14))), (qp (zp (nat_lit 0)) (zn (nat_lit 7)) (zp (nat_lit 2)) (zn (nat_lit 5))), (qp (zp (nat_lit 4)) (zn (nat_lit 13)) (zp (nat_lit 6)) (zn (nat_lit 11))), (qp (zp (nat_lit 0)) (zn (nat_lit 7)) (zp (nat_lit 2)) (zn (nat_lit 3)))]
 ]
 
 private def bspSub0 : BspTree :=
@@ -1071,7 +1134,7 @@ private def bspSub328 : BspTree :=
 private def bspSub329 : BspTree :=
   (sp (qp (zp (nat_lit 0)) (zp (nat_lit 2)) (zp (nat_lit 2)) (zp (nat_lit 4))) (qp (zp (nat_lit 5)) (zn (nat_lit 6)) (zp (nat_lit 7)) (zn (nat_lit 4))) bspSub238 bspSub328)
 
-/-- Unified 654-split, 655-leaf triangle BSP decomposition of the regular pentagon. -/
+/-- Unified triangle-leaf BSP decomposition (655 splits, 656 leaves). -/
 def pentagonBsp : BspTree :=
   (sp (qp (zn (nat_lit 5)) (zp (nat_lit 0)) (zp (nat_lit 0)) (zp (nat_lit 0))) (qp (zn (nat_lit 3)) (zn (nat_lit 3)) (zp (nat_lit 0)) (zp (nat_lit 0))) bspSub164 bspSub329)
 

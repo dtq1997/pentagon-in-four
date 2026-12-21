@@ -7,35 +7,37 @@ import Pentagon.Data
 /-!
 # Dissection of a Regular Pentagon into Four Congruent Parts
 
-This root module proves, unconditionally in the standard 2-dimensional real Euclidean plane
-`Plane = EuclideanSpace ℝ (Fin 2)`, that the concrete unit regular pentagon
+This root module proves unconditionally in the standard 2-dimensional real Euclidean plane
+`Plane = EuclideanSpace ℝ (Fin 2)` that the concrete unit regular pentagon
 `regularPentagon = convexHull ℝ (Set.range pentagonVertex)` is dissected into four congruent parts
-`part 0, part 1, part 2, part 3`:
+`part 0, part 1, part 2, part 3`, and deduces the general four-part congruent dissection theorem:
 
 * **Concrete Regular Pentagon**: `pentagonVertex k = (cos(2πk/5), sin(2πk/5))` (`k : Fin 5`)
   forms five distinct extreme vertices on the unit circle with equal positive side lengths
   `2 sin(π/5) > 0`, equal diagonal lengths `2 sin(2π/5)`, and full dihedral `D₅` symmetry.
-* **Finite Closed Polygons**: `prototypePart` is the union of the `62` non-degenerate closed convex
-  polygons from `prototype.txt`, each closed, compact, and having nonempty topological interior.
-* **Euclidean Isometries**: Each `part i` (`i : Fin 4`) is the image `(partIsometry i) '' prototypePart`
-  of the single prototype under a concrete Euclidean metric isometry equivalence `Plane ≃ᵢ Plane`
-  (`id`, `144°` rotation around `turnCenter`, reflection across the horizontal symmetry axis,
-  and their composition), matching both `verify.py` and the four stops of `demo.html`.
+* **Finite Closed Polygons**: `prototypePart` is a nonempty finite union of non-degenerate closed
+  convex polygons (`convexHull ℝ`) from `prototype.txt`, each closed, compact, and having nonempty
+  topological interior.
+* **Euclidean Isometries & Visualization Motions**: Each `part i` (`i : Fin 4`) is the image
+  `(partIsometry i) '' prototypePart` under a concrete Euclidean metric isometry equivalence
+  `Plane ≃ᵢ Plane` (`id`, `144°` rotation around `turnCenter`, reflection across the symmetry axis,
+  and their composition), matching `verify.py` and the four stops (Coral, Turquoise, Gold, Violet)
+  plus the return rotation (`F ∘ R⁻¹ ∘ F`, rotation by `144°` around `conj(A)`) of `demo.html`.
 * **Exact Pointwise Coverage (Including Boundary)**: `(⋃ i : Fin 4, part i) = regularPentagon`.
 * **Pairwise Disjoint Topological Interiors**:
   `Pairwise (fun i j : Fin 4 => Disjoint (interior (part i)) (interior (part j)))`,
-  and all `4 × 62 = 248` individual polygon cells likewise have pairwise disjoint interiors.
+  and all individual polygon cells across the four parts likewise have pairwise disjoint interiors.
 -/
 
 namespace Pentagon
 
 /-! ### Top-Level Concrete Geometric Objects -/
 
-/-- The 62 closed-polygon vertex lists of the prototype piece in `Plane`. -/
+/-- The finite list of closed-polygon vertex lists of the prototype piece in `Plane`. -/
 noncomputable def prototypePolygons : List (List Plane) :=
   prototypePolygonsOf prototypeRaw
 
-/-- The prototype piece in `Plane`: union of its 62 closed convex polygons. -/
+/-- The prototype piece in `Plane`: finite union of its closed convex polygons. -/
 noncomputable def prototypePart : Set Plane :=
   prototypePartOf prototypeRaw
 
@@ -69,7 +71,7 @@ noncomputable def demoCameraLinear : Plane ≃ₗᵢ[ℝ] Plane where
 noncomputable def demoCameraIsometry : Plane ≃ᵢ Plane :=
   demoCameraLinear.toAffineIsometryEquiv.toIsometryEquiv
 
-/-! ### Additional Regular Pentagon Symmetry & Extreme-Vertex Characterization -/
+/-! ### Regular Pentagon Dihedral Symmetry & Extreme-Vertex Characterization -/
 
 theorem reflectIsometry_pentagonVertex (k : Fin 5) :
     reflectIsometry (pentagonVertex k) = pentagonVertex (-k) := by
@@ -123,9 +125,12 @@ theorem pentagonVertex_extreme (k : Fin 5) :
 
 /-! ### Unconditional Geometric Consequences of the Verified Certificate -/
 
-theorem prototypePolygons_length : prototypePolygons.length = 62 := by
+theorem prototypePolygons_length_pos : 0 < prototypePolygons.length := by
   have hs := checkFullDissection_sound dissection_certificate_valid
   simpa [prototypePolygons, prototypePolygonsOf] using hs.1
+
+theorem prototypePolygons_ne_nil : prototypePolygons ≠ [] :=
+  List.ne_nil_of_length_pos prototypePolygons_length_pos
 
 theorem prototypePolygons_valid :
     ∀ poly ∈ prototypePolygons,
@@ -148,12 +153,8 @@ theorem isClosed_prototypePart : IsClosed prototypePart :=
   isCompact_prototypePart.isClosed
 
 theorem nonempty_interior_prototypePart : (interior prototypePart).Nonempty := by
-  have hne : prototypePolygons ≠ [] := by
-    intro h
-    have := prototypePolygons_length
-    simp [h] at this
   cases h : prototypePolygons with
-  | nil => exact absurd h hne
+  | nil => exact absurd h prototypePolygons_ne_nil
   | cons p0 rest =>
     have hp0_mem : p0 ∈ prototypePolygons := by simp [h]
     obtain ⟨_, _, _, ⟨x, hx⟩⟩ := prototypePolygons_valid p0 hp0_mem
@@ -200,8 +201,8 @@ theorem parts_pairwise_disjoint_interior :
     Pairwise (fun i j : Fin 4 => Disjoint (interior (part i)) (interior (part j))) :=
   (checkFullDissection_sound dissection_certificate_valid).2.2.2.1
 
-/-- All `4 × 62 = 248` individual closed convex polygons across the 4 parts have pairwise
-disjoint topological interiors in `Plane`. -/
+/-- All individual closed convex polygons across the 4 parts have pairwise disjoint
+topological interiors in `Plane`. -/
 theorem all_cells_pairwise_disjoint_interior
     (i₁ i₂ : Fin 4) (r₁ r₂ : Nat) (poly₁ poly₂ : List Plane)
     (h₁ : nthOpt prototypePolygons r₁ = some poly₁)
@@ -216,7 +217,6 @@ theorem all_cells_pairwise_disjoint_interior
     have := nthOpt_lt_length prototypePolygons r₂ h₂
     simpa [prototypePolygons, prototypePolygonsOf] using this
   have hs := checkFullDissection_sound dissection_certificate_valid
-  have hraw_len : prototypeRaw.length = 62 := hs.1
   unfold prototypePolygons prototypePolygonsOf at h₁ h₂
   rw [nthOpt_map] at h₁ h₂
   cases ha1 : nthOpt prototypeRaw r₁ with
@@ -238,10 +238,11 @@ theorem all_cells_pairwise_disjoint_interior
         ?_
       intro hidx
       apply hne
-      rw [hraw_len] at hr1_lt hr2_lt hidx
-      have hi : i₁.val = i₂.val := by omega
+      have hi : i₁ = i₂ := by
+        fin_cases i₁ <;> fin_cases i₂ <;> simp at hidx ⊢ <;> omega
+      subst hi
       have hr : r₁ = r₂ := by omega
-      exact Prod.ext (Fin.ext hi) hr
+      exact Prod.ext rfl hr
 
 /-! ### Correspondence with the Interactive Visualization `demo.html` -/
 
@@ -250,17 +251,18 @@ theorem demoPart_eq_part (t : Fin 4) :
   unfold demoPart
   rw [demoStopIsometry_eq_partIsometry, part_eq_isometry_image]
 
-theorem reflectIsometry_involutive (p : Plane) :
-    reflectIsometry (reflectIsometry p) = p := by
-  apply Plane.ext <;> simp
-
-/-- The three successive rigid motions connecting the 4 stops Coral → Turquoise → Gold → Violet
-in `demo.html`: reflection, `4π/5` rotation around `turnCenter`, and reflection. -/
+/-- The full cycle of rigid motions connecting the 4 stops Coral (`0`) → Turquoise (`1`) →
+Gold (`2`) → Violet (`3`) → Coral (`0`) in `demo.html`:
+* `0 → 1`: reflection `F = reflectIsometry` across the symmetry axis,
+* `1 → 2`: `+4π/5` (`+144°`) rotation `R = turnIsometry` around `A = turnCenter`,
+* `2 → 3`: reflection `F = reflectIsometry` across the symmetry axis,
+* `3 → 0`: `+4π/5` (`+144°`) rotation `returnTurnIsometry = F ∘ R⁻¹ ∘ F` around `conj(A) = returnTurnCenter`. -/
 theorem demo_successive_motions :
     demoPart 1 = reflectIsometry '' (demoPart 0) ∧
     demoPart 2 = turnIsometry '' (demoPart 1) ∧
-    demoPart 3 = reflectIsometry '' (demoPart 2) := by
-  refine ⟨?_, ?_, ?_⟩
+    demoPart 3 = reflectIsometry '' (demoPart 2) ∧
+    demoPart 0 = returnTurnIsometry '' (demoPart 3) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
   · unfold demoPart
     rw [← Set.image_comp]
     have hcomp : (reflectIsometry ∘ demoStopIsometry 0) = ⇑(demoStopIsometry 1) := by
@@ -274,6 +276,22 @@ theorem demo_successive_motions :
   · unfold demoPart
     rw [← Set.image_comp]
     rfl
+  · unfold demoPart
+    rw [← Set.image_comp, returnTurnIsometry_eq_conj]
+    have hcomp :
+        (⇑(reflectIsometry.trans (turnIsometry.symm.trans reflectIsometry)) ∘
+          ⇑(demoStopIsometry 3)) = ⇑(demoStopIsometry 0) := by
+      funext p
+      change reflectIsometry (turnIsometry.symm (reflectIsometry (reflectIsometry (turnIsometry p)))) =
+        reflectIsometry p
+      rw [reflectIsometry_involutive, IsometryEquiv.symm_apply_apply]
+    rw [hcomp]
+
+/-- Explicit conjugate formula `F ∘ R⁻¹ ∘ F` for the Violet-to-Coral return motion. -/
+theorem demo_return_motion_conj :
+    returnTurnIsometry = reflectIsometry.trans (turnIsometry.symm.trans reflectIsometry) ∧
+    demoPart 0 = (reflectIsometry.trans (turnIsometry.symm.trans reflectIsometry)) '' (demoPart 3) := by
+  exact ⟨returnTurnIsometry_eq_conj, returnTurnIsometry_eq_conj ▸ demo_successive_motions.2.2.2⟩
 
 theorem demoParts_iUnion_eq_regularPentagon :
     (⋃ t : Fin 4, demoPart t) = regularPentagon := by
@@ -296,22 +314,21 @@ theorem demoParts_pairwise_disjoint_interior :
   rw [demoPart_eq_part, demoPart_eq_part]
   exact parts_pairwise_disjoint_interior (demoToPartIndex.injective.ne hne)
 
-/-! ### Complete Unconditional Main Theorem -/
+/-! ### Complete Unconditional Concrete and General Existence Theorems -/
 
-/-- **Main Theorem (Four-Part Congruent Dissection of the Regular Pentagon)**.
-In the true 2D real Euclidean plane `Plane = EuclideanSpace ℝ (Fin 2)`:
+/-- **Concrete Dissection Theorem**.
+In the standard 2D real Euclidean plane `Plane = EuclideanSpace ℝ (Fin 2)`:
 1. `regularPentagon = convexHull ℝ (Set.range pentagonVertex)` is a non-degenerate closed regular
    pentagon whose 5 distinct extreme vertices lie on the unit circle with equal positive side
    lengths `2 sin(π/5) > 0`, equal diagonal lengths `2 sin(2π/5)`, and `2π/5` rotational symmetry.
-2. `prototypePart` is the union of `62` closed convex polygons (`prototypePolygons`), each having
-   at least 3 vertices, closed, compact, and nonempty topological interior.
+2. `prototypePart` is a nonempty finite union of closed convex polygons (`prototypePolygons`), each
+   having at least 3 vertices, closed, compact, and nonempty topological interior.
 3. For each `i : Fin 4`, `partIsometry i : Plane ≃ᵢ Plane` is a bijective Euclidean isometry and
    `part i = ⋃ poly ∈ prototypePolygons, closedPolygon (poly.map (partIsometry i))` equals the
    isometric image `(partIsometry i) '' prototypePart`.
 4. The union `⋃ i : Fin 4, part i` equals `regularPentagon` pointwise (including all boundary points).
 5. The topological interiors `interior (part i)` (`i : Fin 4`) are nonempty and pairwise disjoint. -/
 theorem regularPentagon_four_congruent_dissection :
-    -- (1) Regular pentagon geometric recognition
     (regularPentagon = convexHull ℝ (Set.range pentagonVertex) ∧
      Function.Injective pentagonVertex ∧
      (∀ k : Fin 5, pentagonVertex k ∉ convexHull ℝ (Set.range pentagonVertex \ {pentagonVertex k})) ∧
@@ -320,12 +337,10 @@ theorem regularPentagon_four_congruent_dissection :
      (∀ k : Fin 5, dist (pentagonVertex (k + 1)) (pentagonVertex k) = pentagonSideLength) ∧
      (∀ k : Fin 5, dist (pentagonVertex (k + 2)) (pentagonVertex k) = pentagonDiagonalLength) ∧
      (∀ k : Fin 5, pentagonRotation (pentagonVertex k) = pentagonVertex (k + 1))) ∧
-    -- (2) Finite closed convex polygon structure of the prototype
-    (prototypePolygons.length = 62 ∧
+    (0 < prototypePolygons.length ∧
      prototypePart = (⋃ poly ∈ prototypePolygons, closedPolygon poly) ∧
      (∀ poly ∈ prototypePolygons,
        3 ≤ poly.length ∧ IsClosed (closedPolygon poly) ∧ (interior (closedPolygon poly)).Nonempty)) ∧
-    -- (3) Isometric congruence of the four parts from the single prototype
     (∀ i : Fin 4,
       Isometry (partIsometry i) ∧
       Function.Bijective (partIsometry i) ∧
@@ -333,9 +348,7 @@ theorem regularPentagon_four_congruent_dissection :
       part i = (partIsometry i) '' prototypePart ∧
       IsClosed (part i) ∧
       (interior (part i)).Nonempty) ∧
-    -- (4) Exact pointwise coverage including boundary
     (⋃ i : Fin 4, part i) = regularPentagon ∧
-    -- (5) Pairwise disjoint topological interiors
     Pairwise (fun i j : Fin 4 => Disjoint (interior (part i)) (interior (part j))) := by
   refine ⟨?_, ?_, ?_, parts_iUnion_eq_regularPentagon, parts_pairwise_disjoint_interior⟩
   · exact ⟨rfl,
@@ -346,7 +359,7 @@ theorem regularPentagon_four_congruent_dissection :
            dist_pentagonVertex_succ,
            dist_pentagonVertex_add_two,
            pentagonRotation_pentagonVertex⟩
-  · refine ⟨prototypePolygons_length, rfl, fun poly hpoly => ?_⟩
+  · refine ⟨prototypePolygons_length_pos, rfl, fun poly hpoly => ?_⟩
     obtain ⟨h3, hcl, _, hint⟩ := prototypePolygons_valid poly hpoly
     exact ⟨h3, hcl, hint⟩
   · intro i
@@ -356,5 +369,37 @@ theorem regularPentagon_four_congruent_dissection :
            part_eq_isometry_image i,
            isClosed_part i,
            nonempty_interior_part i⟩
+
+/-- **General Four-Part Congruent Dissection Theorem (Pure Mathlib Formulation)**.
+Deduced directly from the concrete construction: in `EuclideanSpace ℝ (Fin 2)`, there exist a
+nonempty finite family `polys` of closed convex polygons (`convexHull ℝ`) with nonempty interiors,
+their union `proto`, and four Euclidean metric isometries `isos : Fin 4 → (Plane ≃ᵢ Plane)` such
+that the four isometric copies `(isos i) '' proto` cover `convexHull ℝ (Set.range pentagonVertex)`
+pointwise (including boundaries) and have pairwise disjoint topological interiors. -/
+theorem exists_regularPentagon_four_congruent_dissection :
+    ∃ (polys : List (List (EuclideanSpace ℝ (Fin 2))))
+      (proto : Set (EuclideanSpace ℝ (Fin 2)))
+      (isos : Fin 4 → (EuclideanSpace ℝ (Fin 2) ≃ᵢ EuclideanSpace ℝ (Fin 2))),
+      polys ≠ [] ∧
+      (∀ poly ∈ polys,
+        3 ≤ poly.length ∧
+        IsClosed (convexHull ℝ {p | p ∈ poly}) ∧
+        (interior (convexHull ℝ {p | p ∈ poly})).Nonempty) ∧
+      proto = (⋃ poly ∈ polys, convexHull ℝ {p | p ∈ poly}) ∧
+      IsClosed proto ∧
+      (interior proto).Nonempty ∧
+      (⋃ i : Fin 4, (isos i) '' proto) = convexHull ℝ (Set.range pentagonVertex) ∧
+      Pairwise (fun i j : Fin 4 =>
+        Disjoint (interior ((isos i) '' proto)) (interior ((isos j) '' proto))) := by
+  refine ⟨prototypePolygons, prototypePart, partIsometry,
+    prototypePolygons_ne_nil, ?_, rfl, isClosed_prototypePart, nonempty_interior_prototypePart,
+    ?_, ?_⟩
+  · intro poly hpoly
+    obtain ⟨h3, hcl, _, hint⟩ := prototypePolygons_valid poly hpoly
+    exact ⟨h3, hcl, hint⟩
+  · change (⋃ i : Fin 4, (partIsometry i) '' prototypePart) = regularPentagon
+    simpa only [← part_eq_isometry_image] using parts_iUnion_eq_regularPentagon
+  · intro i j hij
+    simpa only [← part_eq_isometry_image] using parts_pairwise_disjoint_interior hij
 
 end Pentagon

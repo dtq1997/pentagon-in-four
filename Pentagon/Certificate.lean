@@ -9,7 +9,7 @@ Mathlib-free computable certificate verifier `checkFullDissection` from `Pentago
 1. Every transformed cell is a non-degenerate closed convex polygon contained in `regularPentagon`.
 2. `regularPentagon` equals the union `⋃ i : Fin 4, partOf atoms i` pointwise (including boundaries).
 3. The topological interiors `interior (partOf atoms i)` (`i : Fin 4`), as well as the topological
-   interiors of all `248` individual cells, are pairwise disjoint.
+   interiors of all individual cells across all four parts, are pairwise disjoint.
 -/
 
 namespace Pentagon
@@ -571,13 +571,14 @@ theorem nthOpt_allCells_index {atoms : List (List QPoint)} (i : Fin 4)
       simp [hlen0, hlen1, hlen2]; omega
     rw [hsub, nthOpt_map, hr, Option.map_some]
 
-/-- Main Soundness Theorem: `checkFullDissection atoms tree = true` implies exact pointwise
+/-- Main Soundness Theorem: for any polygon table `atoms` and BSP certificate `tree`,
+`checkFullDissection atoms tree = true` implies `0 < atoms.length`, exact pointwise
 coverage `(⋃ i : Fin 4, partOf atoms i) = regularPentagon`, pairwise disjoint topological
-interiors of the four parts, pairwise disjoint topological interiors of all 248 cells,
+interiors of the four parts, pairwise disjoint topological interiors of all individual cells,
 and non-degeneracy of all polygons. -/
 theorem checkFullDissection_sound {atoms : List (List QPoint)} {tree : BspTree}
     (hvalid : checkFullDissection atoms tree = true) :
-    atoms.length = 62 ∧
+    0 < atoms.length ∧
     (∀ poly ∈ prototypePolygonsOf atoms,
       3 ≤ poly.length ∧ IsClosed (closedPolygon poly) ∧ (interior (closedPolygon poly)).Nonempty) ∧
     (⋃ i : Fin 4, partOf atoms i) = regularPentagon ∧
@@ -589,8 +590,8 @@ theorem checkFullDissection_sound {atoms : List (List QPoint)} {tree : BspTree}
       Disjoint (interior (closedPolygon (evalPoly c₁)))
                (interior (closedPolygon (evalPoly c₂)))) := by
   unfold checkFullDissection at hvalid
-  simp only [Bool.and_eq_true, Nat.beq_eq, List.all_eq_true] at hvalid
-  rcases hvalid with ⟨hlen62, hcells_valid, hbsp⟩
+  simp only [Bool.and_eq_true, Nat.ble_eq, List.all_eq_true] at hvalid
+  rcases hvalid with ⟨hlen_pos, hcells_valid, hbsp⟩
   set cells := allCells atoms
   have hpart_sub : ∀ i : Fin 4, partOf atoms i ⊆ regularPentagon := by
     intro i x hx
@@ -721,13 +722,11 @@ theorem checkFullDissection_sound {atoms : List (List QPoint)} {tree : BspTree}
     rw [← closedPolygon_transformAtom i atom_i] at hy_ci
     rw [← closedPolygon_transformAtom j atom_j] at hy_cj
     have hidx_ne : i.val * atoms.length + ri ≠ j.val * atoms.length + rj := by
-      have hij_val : i.val ≠ j.val := fun h => hij (Fin.ext h)
-      rw [hlen62] at hri_lt hrj_lt ⊢
-      omega
+      fin_cases i <;> fin_cases j <;> simp at hij ⊢ <;> omega
     by_cases ho : i.val * atoms.length + ri = owner
     · rw [← ho] at hunique
       exact hunique (j.val * atoms.length + rj) (transformAtom j atom_j) hnth_j hidx_ne.symm hy_cj
     · exact hunique (i.val * atoms.length + ri) (transformAtom i atom_i) hnth_i ho hy_ci
-  exact ⟨hlen62, hproto_props, hunion_eq, hparts_disj, hcells_disj⟩
+  exact ⟨hlen_pos, hproto_props, hunion_eq, hparts_disj, hcells_disj⟩
 
 end Pentagon

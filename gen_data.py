@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Generate Pentagon/Data.lean (prototype coordinates + triangle-leaf BSP certificate)
-from prototype.txt using exact arithmetic in Q(tau), tau^2 = 1 - tau.
+"""Deterministic certificate generator for Pentagon/Data.lean.
+
+Reads a polygon table in the format of prototype.txt (defaulting to prototype.txt)
+and generates Pentagon/Data.lean (exact prototype coordinates + unified triangle-leaf
+BSP certificate) without fixing polygon or tree counts.
 """
 
 from fractions import Fraction
 from math import gcd
 from pathlib import Path
+import sys
 import verify
 
 
@@ -15,8 +19,8 @@ class QTau:
     __slots__ = ("a", "b")
 
     def __init__(self, a, b=0):
-        self.a = a.numerator if a.denominator == 1 else a
-        self.b = b.numerator if b.denominator == 1 else b
+        self.a = a.numerator if getattr(a, "denominator", 1) == 1 else a
+        self.b = b.numerator if getattr(b, "denominator", 1) == 1 else b
 
     def __add__(self, o):
         return QTau(self.a + o.a, self.b + o.b)
@@ -55,8 +59,13 @@ class QTau:
         return self.a == o.a and self.b == o.b
 
     def to_int_pair(self):
-        assert self.a.denominator == 1 and self.b.denominator == 1
-        return int(self.a.numerator), int(self.b.numerator)
+        da = getattr(self.a, "denominator", 1)
+        db = getattr(self.b, "denominator", 1)
+        if da != 1 or db != 1:
+            raise ValueError("This certificate needs a split point outside the current 1/8 grid.")
+        na = getattr(self.a, "numerator", self.a)
+        nb = getattr(self.b, "numerator", self.b)
+        return int(na), int(nb)
 
 
 def lcm(x, y):
@@ -73,19 +82,15 @@ def pt_to_quad(pt):
     return (a, b, c, d)
 
 
-def det2(u, v):
-    return u[0] * v[1] - u[1] * v[0]
-
-
 def side_pt(a, b, c):
-    x,y = a
-    u,v = b
-    w,t = c
-    p,q = u.a-x.a, u.b-x.b
-    r,s = t.a-y.a, t.b-y.b
-    i,j = v.a-y.a, v.b-y.b
-    k,m = w.a-x.a, w.b-x.b
-    return QTau(p*r + q*s - i*k - j*m, p*s + q*r - q*s - i*m - j*k + j*m)
+    x, y = a
+    u, v = b
+    w, t = c
+    p, q = u.a - x.a, u.b - x.b
+    r, s = t.a - y.a, t.b - y.b
+    i, j = v.a - y.a, v.b - y.b
+    k, m = w.a - x.a, w.b - x.b
+    return QTau(p * r + q * s - i * k - j * m, p * s + q * r - q * s - i * m - j * k + j * m)
 
 
 def clip_poly_tracked(poly, edges_src, a, b):
@@ -147,9 +152,11 @@ def compute_edge_align(ctx, u, v, src_line):
     ratio = (dx1 / dx2) if dx2.sgn() != 0 else (dy1 / dy2)
     assert ratio.sgn() > 0
     assert dx1 == ratio * dx2 and dy1 == ratio * dy2
-    d_int = lcm(ratio.a.denominator, ratio.b.denominator)
-    na = int((ratio.a * d_int).numerator)
-    nb = int((ratio.b * d_int).numerator)
+    ra = Fraction(ratio.a)
+    rb = Fraction(ratio.b)
+    d_int = lcm(ra.denominator, rb.denominator)
+    na = int((ra * d_int).numerator)
+    nb = int((rb * d_int).numerator)
     g = gcd(d_int, gcd(abs(na), abs(nb)))
     d_int //= g
     na //= g
@@ -172,11 +179,10 @@ def find_fan(u, cell):
 
 
 def build_bsp_ast(cells_q, pent_q):
-    def triangulate(poly, srcs, ctx, owner, surv):
+    def triangulate(poly, srcs, ctx, owner):
         if len(poly) == 3:
             u0, u1, u2 = poly
             assert side_pt(u0, u1, u2).sgn() > 0
-            # Note: srcs[0] is u0->u1, srcs[1] is u1->u2, srcs[2] is u2->u0
             e01 = compute_edge_align(ctx, u0, u1, srcs[0])
             e12 = compute_edge_align(ctx, u1, u2, srcs[1])
             e20 = compute_edge_align(ctx, u2, u0, srcs[2])
@@ -198,20 +204,18 @@ def build_bsp_ast(cells_q, pent_q):
             )
         a, b = poly[0], poly[2]
         (lp, ls), (rp, rs) = clip_poly_tracked(poly, srcs, a, b)
-        l_surv = [j for j in surv if any(side_pt(a, b, w).sgn() > 0 for w in cells_q[j])]
-        r_surv = [j for j in surv if any(side_pt(a, b, w).sgn() < 0 for w in cells_q[j])]
         return (
             "split",
             pt_to_quad(a),
             pt_to_quad(b),
-            triangulate(lp, ls, [(a, b)] + ctx, owner, l_surv),
-            triangulate(rp, rs, [(b, a)] + ctx, owner, r_surv),
+            triangulate(lp, ls, [(a, b)] + ctx, owner),
+            triangulate(rp, rs, [(b, a)] + ctx, owner),
         )
 
     def build(poly, srcs, ctx, surv):
         owners = [idx for idx in surv if poly_in_cell(poly, cells_q[idx])]
         if owners:
-            return triangulate(poly, srcs, ctx, owners[0], surv)
+            return triangulate(poly, srcs, ctx, owners[0])
         best = None
         best_score = 10**9
         for idx in surv:
@@ -247,10 +251,6 @@ def build_bsp_ast(cells_q, pent_q):
     return build(pent_q, init_edges, list(init_edges), list(range(len(cells_q))))
 
 
-def fmt_z(n):
-    return f"({n})" if n < 0 else str(n)
-
-
 def fmt_z_fast(n):
     if n >= 0:
         return f"(zp (nat_lit {n}))"
@@ -270,6 +270,14 @@ def fmt_ea(ea):
     return f"(ea {fmt_n_fast(idx)} {fmt_z_fast(d)} {fmt_z_fast(na)} {fmt_z_fast(nb)})"
 
 
+def tree_stats(node):
+    if node[0] == "leaf":
+        return (0, 1)
+    ls, ll = tree_stats(node[3])
+    rs, rl = tree_stats(node[4])
+    return (1 + ls + rs, ll + rl)
+
+
 def tree_size(node):
     if node[0] == "leaf":
         return 1
@@ -279,7 +287,7 @@ def tree_size(node):
 def emit_chunked_trees(root_node, max_chunk=5):
     defs = []
 
-    def go(node, is_root=False):
+    def go(node):
         if node[0] == "leaf":
             _, owner, u0, u1, u2, e01, e12, e20, f0, f1, f2 = node
             return (
@@ -290,8 +298,7 @@ def emit_chunked_trees(root_node, max_chunk=5):
         _, a, b, left, right = node
         l_expr = go_child(left)
         r_expr = go_child(right)
-        expr = f"(sp {fmt_pt(a)} {fmt_pt(b)} {l_expr} {r_expr})"
-        return expr
+        return f"(sp {fmt_pt(a)} {fmt_pt(b)} {l_expr} {r_expr})"
 
     def go_child(node):
         if node[0] != "leaf" and tree_size(node) > max_chunk:
@@ -301,13 +308,18 @@ def emit_chunked_trees(root_node, max_chunk=5):
             return name
         return f"({go(node)})" if node[0] == "leaf" else go(node)
 
-    root_body = go(root_node, is_root=True)
+    root_body = go(root_node)
     return defs, root_body
 
 
 def main():
+    if len(sys.argv) > 2:
+        sys.exit("Usage: python3 gen_data.py [prototype.txt]")
     root = Path(__file__).resolve().parent
-    atoms = verify.read_atoms(root / "prototype.txt")
+    src_path = Path(sys.argv[1]) if len(sys.argv) == 2 else (root / "prototype.txt")
+    atoms = verify.read_atoms(src_path)
+    verify.verify(atoms)
+
     pentagon = [(8, 0, 0, 0)]
     for _ in range(4):
         pentagon.append(verify.rotate(pentagon[-1]))
@@ -323,14 +335,16 @@ def main():
     pent_q = [to_pt(p) for p in pentagon]
     cells_q = [[to_pt(p) for p in c] for c in cells]
     tree = build_bsp_ast(cells_q, pent_q)
+    n_splits, n_leaves = tree_stats(tree)
 
     lines = [
         "import Pentagon.Core",
         "",
         "/-!",
-        "# Exact Coordinate Data from `prototype.txt` and Unified BSP Certificate",
+        f"# Exact Coordinate Data from `{src_path.name}` and Unified BSP Certificate",
         "",
-        "Generated from `prototype.txt` by `gen_data.py`.",
+        f"Generated deterministically by `gen_data.py` ({len(atoms)} prototype polygons,",
+        f"{n_splits} BSP splits, {n_leaves} triangle leaves).",
         "-/",
         "",
         "namespace Pentagon",
@@ -342,14 +356,14 @@ def main():
         "private abbrev sp := BspTree.split",
         "private abbrev lf := BspTree.leaf",
         "",
-        "/-- The 62 prototype convex polygon vertex lists from `prototype.txt`. -/",
+        f"/-- Prototype convex polygon vertex lists ({len(atoms)} polygons). -/",
         "def prototypeRaw : List (List QPoint) := [",
     ]
     for i, poly in enumerate(atoms):
         comma = "," if i + 1 < len(atoms) else ""
-        pts_str = ", ".join(
-            f"qp {fmt_z(a)} {fmt_z(b)} {fmt_z(c)} {fmt_z(d)}" for (a, b, c, d) in poly
-        )
+        raw_comment = " ".join(f"{a} {b} {c} {d}" for (a, b, c, d) in poly)
+        pts_str = ", ".join(fmt_pt(q) for q in poly)
+        lines.append(f"  -- {raw_comment}")
         lines.append(f"  [{pts_str}]{comma}")
     lines.append("]")
     lines.append("")
@@ -357,7 +371,9 @@ def main():
     for d in sub_defs:
         lines.append(d)
         lines.append("")
-    lines.append("/-- Unified 654-split, 655-leaf triangle BSP decomposition of the regular pentagon. -/")
+    lines.append(
+        f"/-- Unified triangle-leaf BSP decomposition ({n_splits} splits, {n_leaves} leaves). -/"
+    )
     lines.append("def pentagonBsp : BspTree :=")
     lines.append(f"  {root_body}")
     lines.append("")
@@ -373,7 +389,10 @@ def main():
 
     out_path = root / "Pentagon" / "Data.lean"
     out_path.write_text("\n".join(lines), encoding="utf-8")
-    print(f"Wrote {out_path} ({len(lines)} lines)")
+    print(
+        f"Wrote {out_path} ({len(atoms)} prototype polygons, "
+        f"{n_splits} splits, {n_leaves} leaves)"
+    )
 
 
 if __name__ == "__main__":

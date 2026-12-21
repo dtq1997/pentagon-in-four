@@ -2,7 +2,7 @@
 # Pure Computable Coordinate & BSP Certificate Verifier (Mathlib-Free)
 
 This module contains the exact integer arithmetic over `ℤ[τ]` (`τ² = 1 - τ`), cyclotomic points
-`QPoint`, the `62 × 4 = 248` cell generator, and the triangle-leaf Binary Space Partitioning (BSP)
+`QPoint`, the four-part cell generator, and the triangle-leaf Binary Space Partitioning (BSP)
 certificate verifier `checkFullDissection`. All comparisons use pure `Bool` primitives (`Nat.beq`,
 `Nat.ble`) so kernel `rfl` verification constructs zero intermediate proof terms.
 -/
@@ -282,9 +282,9 @@ def checkCellValid (poly : List QPoint) : Bool :=
     poly.all checkPointInPentagon
   | _ => false
 
-/-- Top-level computable certificate check for the 4-part pentagon dissection. -/
+/-- Top-level computable certificate check for a non-empty 4-part pentagon dissection table. -/
 def checkFullDissection (atoms : List (List QPoint)) (tree : BspTree) : Bool :=
-  Nat.beq atoms.length 62 &&
+  Nat.ble 1 atoms.length &&
   let cells := allCells atoms
   cells.all checkCellValid &&
   checkBsp initPentagonCtx (enumerateFrom 0 cells) tree

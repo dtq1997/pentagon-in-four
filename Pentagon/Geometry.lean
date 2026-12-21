@@ -156,6 +156,18 @@ theorem planeSide_anticomm (a b x : Plane) :
   simp only [planeSide, planeDet, plane_sub_apply]
   ring
 
+theorem planeSide_cycle (a b c : Plane) :
+    planeSide a b c = planeSide b c a := by
+  simp only [planeSide, planeDet, plane_sub_apply]
+  ring
+
+theorem planeSide_self_left (a b : Plane) : planeSide a b a = 0 := by
+  simp [planeSide, planeDet]
+
+theorem planeSide_self_right (a b : Plane) : planeSide a b b = 0 := by
+  simp only [planeSide, planeDet, plane_sub_apply]
+  ring
+
 theorem planeSide_evalPoint_pos {a b c : QPoint} (h : (qSide a b c).isPos = true) :
     0 < planeSide (evalPoint a) (evalPoint b) (evalPoint c) := by
   rw [planeSide_evalPoint]
@@ -477,6 +489,62 @@ theorem turn_evalPoint (w : QPoint) :
     evalPoint (qTurn w)
   rw [← evalPoint_sub, pentagonRotation_evalPoint, pentagonRotation_evalPoint, ← evalPoint_add]
   rfl
+
+/-- Conjugate rotation center `conj(A) = reflectIsometry turnCenter` for the return motion
+from Violet (`demoPart 3`) back to Coral (`demoPart 0`). -/
+noncomputable def returnTurnCenter : Plane :=
+  reflectIsometry turnCenter
+
+/-- Affine Euclidean isometry rotating counterclockwise by `4π / 5` (`144°`) around
+`returnTurnCenter = reflectIsometry turnCenter`. -/
+noncomputable def returnTurnAffine : Plane ≃ᵃⁱ[ℝ] Plane :=
+  (AffineIsometryEquiv.vaddConst ℝ returnTurnCenter).symm.trans
+    ((linearRotate (4 * Real.pi / 5)).toAffineIsometryEquiv.trans
+      (AffineIsometryEquiv.vaddConst ℝ returnTurnCenter))
+
+/-- Euclidean rotation isometry counterclockwise by `4π / 5` around `reflectIsometry turnCenter`. -/
+noncomputable def returnTurnIsometry : Plane ≃ᵢ Plane :=
+  returnTurnAffine.toIsometryEquiv
+
+theorem returnTurnAffine_apply (p : Plane) :
+    returnTurnAffine p = returnTurnCenter + linearRotate (4 * Real.pi / 5) (p - returnTurnCenter) := by
+  simp [returnTurnAffine, vadd_eq_add, vsub_eq_sub, add_comm]
+
+theorem returnTurnIsometry_coords (p : Plane) :
+    returnTurnIsometry p =
+      !₂[returnTurnCenter 0 + Real.cos (4 * Real.pi / 5) * (p 0 - returnTurnCenter 0) -
+           Real.sin (4 * Real.pi / 5) * (p 1 - returnTurnCenter 1),
+         returnTurnCenter 1 + Real.sin (4 * Real.pi / 5) * (p 0 - returnTurnCenter 0) +
+           Real.cos (4 * Real.pi / 5) * (p 1 - returnTurnCenter 1)] := by
+  change returnTurnAffine p = _
+  rw [returnTurnAffine_apply]
+  apply Plane.ext <;> simp <;> ring
+
+theorem reflectIsometry_involutive (p : Plane) :
+    reflectIsometry (reflectIsometry p) = p := by
+  apply Plane.ext <;> simp
+
+/-- `returnTurnIsometry` (rotation by `+4π/5` around `conj(A)`) equals `F ∘ R⁻¹ ∘ F`,
+where `F = reflectIsometry` and `R = turnIsometry`. -/
+theorem returnTurnIsometry_eq_conj :
+    returnTurnIsometry =
+      reflectIsometry.trans (turnIsometry.symm.trans reflectIsometry) := by
+  ext p : 1
+  simp only [IsometryEquiv.trans_apply]
+  have hcheck : turnIsometry (reflectIsometry (returnTurnIsometry p)) = reflectIsometry p := by
+    have hcs := Real.cos_sq_add_sin_sq (4 * Real.pi / 5)
+    rw [returnTurnIsometry_coords, turnIsometry_coords]
+    apply Plane.ext
+    · simp only [returnTurnCenter, reflectIsometry_apply_zero, reflectIsometry_apply_one,
+        vec2_zero, vec2_one]
+      linear_combination (p 0 - turnCenter 0) * hcs
+    · simp only [returnTurnCenter, reflectIsometry_apply_zero, reflectIsometry_apply_one,
+        vec2_zero, vec2_one]
+      linear_combination -(p 1 + turnCenter 1) * hcs
+  have h1 : reflectIsometry (returnTurnIsometry p) = turnIsometry.symm (reflectIsometry p) := by
+    simpa using congr_arg turnIsometry.symm hcheck
+  have h2 := congr_arg reflectIsometry h1
+  rwa [reflectIsometry_involutive] at h2
 
 /-- The four affine Euclidean isometries generating the 4 congruent parts (`verify.py` order). -/
 noncomputable def partAffineIsometry (i : Fin 4) : Plane ≃ᵃⁱ[ℝ] Plane :=

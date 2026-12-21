@@ -16,7 +16,7 @@ namespace Pentagon
   cases x <;> simp [intNonneg]
 
 @[simp] theorem intNonneg_false_iff (x : Int) : intNonneg x = false ↔ x < 0 := by
-  cases x <;> simp [intNonneg] <;> omega
+  cases x <;> simp [intNonneg]
 
 @[simp] theorem intLt_iff (x y : Int) : intLt x y = true ↔ x < y := by
   cases x <;> cases y <;> simp [intLt, Nat.ble_eq] <;> omega
