@@ -10,4 +10,4 @@ python3 update.py /path/to/prototype.txt
 
 需要 Python 3.10 或以上, Pillow, Playwright, Chrome, libwebp 的 img2webp 和 Lean 的 elan. 首次获取依赖后可用 `lake build` 单独复核几何定理, 用 `lake env lean tools/Check.lean` 查看四组坐标和公理依赖.
 
-更新程序在临时目录生成图形和证明数据. 整数检查, Lean 编译, 公理检查以及图形与顶点比对通过后才替换本地文件. 不自动推送或发布.
+更新程序在临时目录生成图形和证明数据. 整数检查, Lean 编译, 公理检查以及图形与顶点比对通过后才替换本地文件. 程序不会推送到 GitHub. 将更新后的 `demo.html` 推送到 `main` 后, GitHub Pages 会自动发布这份演示.
