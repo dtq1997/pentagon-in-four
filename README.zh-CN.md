@@ -1,6 +1,6 @@
 <div align="center">
 
-# 正五边形可以分成四份全等的图形
+# 正五边形的四等分
 
 [English](README.md) · [演示](https://pentagon-in-four.ilovekgms.chatgpt.site) · [Lean](Pentagon.lean) · [PNG](pentagon.png)
 
