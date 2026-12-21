@@ -1,5 +1,11 @@
+<div align="center">
+
 # A regular pentagon in four congruent parts
 
-[中文](README.zh-CN.md) · [Demo](https://pentagon-in-four.ilovekgms.chatgpt.site)
+[中文](README.zh-CN.md) · [Demo](https://pentagon-in-four.ilovekgms.chatgpt.site) · [Lean](Pentagon.lean) · [PNG](pentagon.png)
 
-![All the fragments of one color move together under rotations and reflections to match each of the other three colors.](pentagon.en.svg)
+<p>
+  <a href="pentagon.en.svg"><img src="pentagon.webp" width="640" alt="A regular pentagon partitioned into four congruent parts whose pieces move together under rotation and reflection. Click to view the four-corner relation diagram."></a>
+</p>
+
+</div>

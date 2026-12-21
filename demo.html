@@ -5,70 +5,90 @@
 <title>A regular pentagon in four congruent parts</title>
 <style>
   * { box-sizing: border-box }
+  html, body { height: 100%; overflow: hidden }
   body {
     margin: 0; min-height: 100vh; min-height: 100svh;
-    background: radial-gradient(ellipse at 50% 44%, #fff 16%, #f5f6ff);
-    display: grid; place-items: center; color: #243054;
+    background: #ffffff; color: #243054;
+    display: grid; place-items: center;
     padding: 0 0 env(safe-area-inset-bottom);
   }
-  main { display: grid; justify-items: center; gap: clamp(2px, 1.6vh, 18px) }
+  main {
+    display: grid; justify-items: center; align-items: center;
+    gap: clamp(4px, 1.6vh, 18px); width: 100%;
+  }
   #stage {
-    display: block; width: min(100vw, calc(100vh - 106px), 1100px);
-    width: min(100vw, calc(100svh - 106px - env(safe-area-inset-bottom)), 1100px);
-    aspect-ratio: 1; touch-action: manipulation; cursor: pointer;
+    display: block;
+    width: min(98vw, calc(100vh - 98px), 1060px);
+    width: min(98vw, calc(100svh - 98px - env(safe-area-inset-bottom)), 1060px);
+    aspect-ratio: 1; touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
   nav {
-    width: min(91vw, 478px); display: flex; gap: clamp(12px, 4vw, 26px);
+    width: min(90vw, 468px); display: flex; gap: clamp(12px, 3.8vw, 24px);
     align-items: center; justify-content: center; user-select: none;
   }
   button, input { margin: 0; padding: 0; border: 0; cursor: pointer; color: inherit }
   button {
-    display: grid; place-items: center; height: 46px; width: 46px;
-    border-radius: 50%; background: transparent; -webkit-tap-highlight-color: transparent;
+    display: grid; place-items: center; height: 44px; width: 44px; flex: none;
+    border-radius: 50%; background: transparent;
+    transition: background-color .16s ease, transform .12s ease;
+    -webkit-tap-highlight-color: transparent;
   }
-  #play { background: #243054; color: white }
-  #play:hover { background: #3b4d7e }
-  #whole:hover { background: #e9ebf9 }
-  button:active { transform: scale(.95) }
-  :focus-visible { outline: 3px solid #8696ee; outline-offset: 4px }
-  #track { flex: 1; position: relative; height: 46px; margin-inline: 10px }
-  #line { position: absolute; top: 22px; height: 2px; width: 100%; background: #d9deed }
+  #play { background: #243054; color: #ffffff }
+  #play:hover { background: #364675 }
+  #whole:hover { background: #eff2fa }
+  button:active { transform: scale(.94) }
+  :focus-visible { outline: 2.5px solid #6e5cc0; outline-offset: 3px }
+  #track { flex: 1; position: relative; height: 44px; margin-inline: 10px }
+  #line {
+    position: absolute; top: 21px; height: 2px; width: 100%;
+    background: #d8deee; border-radius: 2px;
+  }
   #line i, #cursor {
-    position: absolute; top: 50%; border-radius: 50%; transform: translate(-50%, -50%);
+    position: absolute; top: 50%; border-radius: 50%;
+    transform: translate(-50%, -50%);
   }
-  #line i { width: 14px; height: 14px; box-shadow: 0 0 0 4px #fafbff }
-  #cursor { width: 26px; height: 26px; border: 2px solid #243054; background: #ffffff44 }
+  #line i { width: 13px; height: 13px; box-shadow: 0 0 0 4px #ffffff }
+  #cursor {
+    width: 25px; height: 25px; border: 2px solid #243054;
+    background: rgba(255, 255, 255, .35);
+    pointer-events: none;
+  }
   input {
-    position: absolute; inset: 0 -13px; width: calc(100% + 26px);
+    position: absolute; inset: 0 -13px; width: calc(100% + 26px); height: 100%;
     appearance: none; -webkit-appearance: none; background: transparent; touch-action: none;
   }
-  input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 46px; background: transparent }
-  input::-moz-range-thumb { border: none; width: 26px; height: 46px; background: transparent }
-  @media (max-height: 460px) {
+  input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 44px; background: transparent }
+  input::-moz-range-thumb { border: none; width: 26px; height: 44px; background: transparent }
+  @media (max-height: 480px) {
     main { gap: 2px }
-    #stage { width: min(98vw, calc(100svh - 60px)) }
+    #stage { width: min(96vw, calc(100svh - 56px)) }
+    button, #track { height: 38px }
+    button { width: 38px }
+    #line { top: 18px }
   }
 </style>
 <main>
   <canvas id="stage" width="800" height="800"></canvas>
   <nav>
     <button id="play" type="button">
-      <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
-        <path id="symbol" d="M7 4L21 12L7 20Z"/>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+        <path id="symbol" d="M7.5 4.5L20.5 12L7.5 19.5Z"/>
       </svg>
     </button>
     <div id="track">
       <div id="line" aria-hidden="true">
-        <i style="left:0%;background:#ff425f"></i>
-        <i style="left:33.333%;background:#05c9b6"></i>
-        <i style="left:66.667%;background:#ffb31e"></i>
-        <i style="left:100%;background:#8056ff"></i>
-        <span id="cursor"></span>
+        <i style="left:0%;background:#d34754"></i>
+        <i style="left:25%;background:#1b9488"></i>
+        <i style="left:50%;background:#e0a22e"></i>
+        <i style="left:75%;background:#6e5cc0"></i>
+        <i style="left:100%;background:#d34754"></i>
+        <span id="cursor" style="opacity:0"></span>
       </div>
-      <input type="range" id="seek" min="0" max="3000" step="1" value="0">
+      <input type="range" id="seek" min="0" max="4000" step="1" value="0">
     </div>
     <button id="whole" type="button">
-      <canvas id="mini" aria-hidden="true" width="114" height="114" style="width:38px;height:38px"></canvas>
+      <canvas id="mini" aria-hidden="true" width="114" height="114" style="width:36px;height:36px"></canvas>
     </button>
   </nav>
 </main>
@@ -140,249 +160,746 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const canvas = $('stage'), ctx = canvas.getContext('2d');
-const seek = $('seek'), play = $('play'), whole = $('whole');
+const seek = $('seek'), play = $('play'), whole = $('whole'), cursor = $('cursor'), lineEl = $('line');
+
 const zh = /^zh\b/i.test(navigator.language);
-document.documentElement.lang = zh ? 'zh' : 'en';
-if (zh) document.title = '正五边形的四等分';
+document.documentElement.lang = zh ? 'zh-CN' : 'en';
+if (zh) document.title = '正五边形的四个全等部分';
 canvas.setAttribute('aria-label', document.title);
-function label(element, text) {
-  element.title = text;
-  element.setAttribute('aria-label', text);
+function label(el, text) {
+  el.title = text;
+  el.setAttribute('aria-label', text);
 }
-label(whole, zh ? '完整图案' : 'Show all four parts');
-label(seek, zh ? '拖动以查看变换' : 'Drag to explore the motion');
-const names = zh ? ['珊瑚红', '青绿', '金色', '紫色'] : ['Coral', 'Turquoise', 'Gold', 'Violet'];
-const motions = zh ? ['沿竖直对称轴翻面', '逆时针旋转 4π/5', '沿竖直对称轴翻面']
-  : ['Reflect across the vertical axis', 'Rotate counterclockwise by 4π/5', 'Reflect across the vertical axis'];
+label(whole, zh ? '显示完整四色正五边形' : 'Show all four parts');
+label(seek, zh ? '拖动查看连续刚体运动' : 'Drag to explore the rigid motion');
+const names = zh ? ['红色', '青绿色', '金色', '紫色', '红色'] : ['Red', 'Teal', 'Gold', 'Violet', 'Red'];
+const motions = zh
+  ? ['沿竖直对称轴三维翻面', '绕 A 逆时针旋转 4π/5', '沿竖直对称轴三维翻面', '绕 A 的共轭逆时针旋转 4π/5']
+  : ['Flip in 3D across the vertical axis', 'Rotate counterclockwise by 4π/5', 'Flip in 3D across the vertical axis', 'Rotate counterclockwise by 4π/5'];
 
-// The same integer rows as prototype.txt, embedded for offline use.
-const pi = Math.PI, tau = (Math.sqrt(5) - 1) / 2, turn = 4*pi/5;
-const ax = (1 + Math.cos(turn))/4, ay = Math.sin(turn)/4;
-const vertices = [], index = new Map();
-function vertex(key) {
-  if (!index.has(key)) {
-    const [a,b,c,d] = key.split(' ').map(Number);
-    const y = (c+d*tau)/8;
-    index.set(key, vertices.length);
-    vertices.push([(a+b*tau)/8 + y*tau/2, y*Math.sin(2*pi/5)]);
+// Exact cyclotomic coordinates ((a + b*tau) + (c + d*tau)*zeta)/denom for any embedded prototype.txt.
+// Optional first line with a single positive integer overrides the default denominator 8 (e.g. 16).
+const pi = Math.PI, tau = (Math.sqrt(5) - 1) / 2, turn = 4 * pi / 5, sin72 = Math.sin(2 * pi / 5);
+const ax = (1 + Math.cos(turn)) / 4, ay = Math.sin(turn) / 4;
+const camZ = 5, MAX_T = 4;
+const COLORS = ['#d34754', '#1b9488', '#e0a22e', '#6e5cc0']; // Stop 0/4: Red (p2), 1: Teal (p0), 2: Gold (p1), 3: Violet (p3)
+
+const protoLines = $('prototype').textContent.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+let denom = 8, protoStart = 0;
+if (protoLines.length && /^\+?[1-9]\d*$/.test(protoLines[0])) {
+  denom = Number(protoLines[0]);
+  protoStart = 1;
+}
+
+const vertices = [], vIndex = new Map();
+function addVertex(a, b, c, d) {
+  const key = a + ' ' + b + ' ' + c + ' ' + d;
+  if (!vIndex.has(key)) {
+    const y = (c + d * tau) / denom;
+    vIndex.set(key, vertices.length);
+    vertices.push([(a + b * tau) / denom + y * tau / 2, y * sin72]);
   }
-  return index.get(key);
+  return vIndex.get(key);
 }
-const polygons = $('prototype').textContent.trim().split('\n').map(row =>
-  row.match(/-?\d+ -?\d+ -?\d+ -?\d+/g).map(vertex));
 
-// Split collinear edges before cancelling the shared seams of one color.
-function outerEdges() {
+const cells = [];
+for (let li = protoStart; li < protoLines.length; ++li) {
+  const nums = protoLines[li].split(/\s+/).map(Number);
+  const poly = [];
+  for (let j = 0; j + 3 < nums.length; j += 4) {
+    poly.push(addVertex(nums[j], nums[j + 1], nums[j + 2], nums[j + 3]));
+  }
+  if (poly.length >= 3) cells.push(poly);
+}
+
+// Merge adjacent cells of one part into exact simple boundary contours (arbitrary cell/component count).
+function buildContours() {
   const boundary = new Map();
-  function add(a,b) {
-    if (!boundary.delete(b+','+a)) boundary.set(a+','+b, [a,b]);
+  for (const raw of cells) {
+    let area = 0;
+    for (let i = 0; i < raw.length; ++i) {
+      const [x1, y1] = vertices[raw[i]], [x2, y2] = vertices[raw[(i + 1) % raw.length]];
+      area += x1 * y2 - x2 * y1;
+    }
+    const poly = area >= 0 ? raw : [...raw].reverse();
+    for (let i = 0; i < poly.length; ++i) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      const [x, y] = vertices[a], dx = vertices[b][0] - x, dy = vertices[b][1] - y;
+      const len2 = dx * dx + dy * dy, elen = Math.sqrt(len2);
+      if (elen < 1e-12) continue;
+      const pts = [[0, a], [1, b]];
+      for (let j = 0; j < vertices.length; ++j) {
+        const [u, w] = vertices[j];
+        const s = ((u - x) * dx + (w - y) * dy) / len2;
+        if (s > 1e-9 && s < 1 - 1e-9 && Math.abs((u - x) * dy - (w - y) * dx) / elen < 1e-9) pts.push([s, j]);
+      }
+      pts.sort((p, q) => p[0] - q[0]);
+      for (let j = 1; j < pts.length; ++j) {
+        const u = pts[j - 1][1], w = pts[j][1];
+        if (!boundary.delete(w + ',' + u)) boundary.set(u + ',' + w, [u, w]);
+      }
+    }
   }
-  for (const poly of polygons) poly.forEach((a,i) => {
-    const b = poly[(i+1) % poly.length];
-    const [x,y] = vertices[a], dx = vertices[b][0]-x, dy = vertices[b][1]-y;
-    const v = [[0,a],[1,b]];
-    vertices.forEach(([u,w],j) => {
-      const t = ((u-x)*dx+(w-y)*dy)/(dx*dx+dy*dy);
-      if (t > 0 && t < 1 && Math.abs((u-x)*dy-(w-y)*dx) < 1e-10) v.push([t,j]);
-    });
-    v.sort((p,q) => p[0]-q[0]);
-    for (let j=1; j<v.length; ++j) add(v[j-1][1],v[j][1]);
-  });
-  return [...boundary.values()];
+  const out = new Map();
+  for (const [u, w] of boundary.values()) {
+    if (!out.has(u)) out.set(u, []);
+    out.get(u).push(w);
+  }
+  const angle = (a, b) => Math.atan2(vertices[b][1] - vertices[a][1], vertices[b][0] - vertices[a][0]);
+  const unused = new Set(boundary.keys()), rawLoops = [];
+  while (unused.size) {
+    const firstKey = unused.values().next().value;
+    unused.delete(firstKey);
+    const [s0, s1] = firstKey.split(',').map(Number);
+    const loop = [s0];
+    let prev = s0, cur = s1;
+    for (;;) {
+      const back = angle(cur, prev);
+      let best = -1, bestDelta = 1e9;
+      for (const w of out.get(cur)) {
+        const isStart = cur === s0 && w === s1;
+        if (!isStart && !unused.has(cur + ',' + w)) continue;
+        let d = (back - angle(cur, w)) % (2 * pi);
+        if (d <= 1e-11) d += 2 * pi;
+        if (d < bestDelta) { bestDelta = d; best = w; }
+      }
+      if (cur === s0 && best === s1) break;
+      unused.delete(cur + ',' + best);
+      loop.push(cur);
+      prev = cur; cur = best;
+    }
+    rawLoops.push(loop);
+  }
+  const simple = [], queue = [...rawLoops];
+  while (queue.length) {
+    const lp = queue.pop(), seen = new Map();
+    let split = false;
+    for (let i = 0; i < lp.length; ++i) {
+      if (seen.has(lp[i])) {
+        const j = seen.get(lp[i]);
+        queue.push(lp.slice(j, i), [...lp.slice(0, j), ...lp.slice(i)]);
+        split = true;
+        break;
+      }
+      seen.set(lp[i], i);
+    }
+    if (!split) {
+      const clean = [], m = lp.length;
+      for (let i = 0; i < m; ++i) {
+        const p = vertices[lp[(i + m - 1) % m]], c = vertices[lp[i]], q = vertices[lp[(i + 1) % m]];
+        if (Math.abs((c[0] - p[0]) * (q[1] - c[1]) - (c[1] - p[1]) * (q[0] - c[0])) > 1e-10) clean.push(lp[i]);
+      }
+      if (clean.length >= 3) simple.push(clean);
+    }
+  }
+  return simple;
 }
-const boundary = outerEdges();
+const contours = buildContours();
 
-// The three successive motions are a flip, a turn, and a flip.
-// In world coordinates the positive real axis points up. The observer is at z = 5.
+// Exact SE(3) rigid body projection onto Z = 0 from observer at (0, 0, camZ).
 function project(theta, phi) {
   const ct = Math.cos(theta), st = Math.sin(theta);
   const cp = Math.cos(phi), sp = Math.sin(phi);
-  return vertices.map(([x,y]) => {
-    const u = ax + ct*(x-ax) - st*(y-ay);
-    const v = ay + st*(x-ax) + ct*(y-ay);
-    const k = 5 / (5 - v*sp);
-    return [-v*cp*k, -u*k];
+  return vertices.map(([x, y]) => {
+    const u = ax + ct * (x - ax) - st * (y - ay);
+    const v = ay + st * (x - ax) + ct * (y - ay);
+    const k = camZ / (camZ - v * sp);
+    return [-v * cp * k, -u * k];
   });
 }
-function pose(t) {
-  if (t <= 1) return project(0, (1-t)*pi);
-  if (t <= 2) return project((t-1)*turn, 0);
-  return project(turn, (t-2)*pi);
+
+function posePoints(tVal) {
+  if (tVal <= 1) return project(0, (1 - tVal) * pi);
+  if (tVal <= 2) return project((tVal - 1) * turn, 0);
+  if (tVal <= 3) return project(turn, -(tVal - 2) * pi);
+  return project((4 - tVal) * turn, -pi);
 }
-function shape(points) {
-  const fill = new Path2D(), rim = new Path2D();
-  for (const poly of polygons) {
-    fill.moveTo(...points[poly[0]]);
-    for (const j of poly.slice(1)) fill.lineTo(...points[j]);
-    fill.closePath();
+
+const inradius = Math.cos(pi / 5);
+const outerNormals = [0, 1, 2, 3, 4].map(k => {
+  const ang = 2 * pi * (k + .5) / 5;
+  return [-Math.sin(ang), -Math.cos(ang)];
+});
+function onOuterPentagon(p, q) {
+  for (const [nx, ny] of outerNormals) {
+    if (Math.abs(p[0] * nx + p[1] * ny - inradius) < 1e-6 &&
+        Math.abs(q[0] * nx + q[1] * ny - inradius) < 1e-6) return true;
   }
-  for (const [a,b] of boundary) {
-    rim.moveTo(...points[a]);
-    rim.lineTo(...points[b]);
+  return false;
+}
+
+function makePath(points, includeOuter = true) {
+  const path = new Path2D();
+  for (const loop of contours) {
+    if (includeOuter) {
+      for (let i = 0; i < loop.length; ++i) {
+        const p = points[loop[i]];
+        if (i === 0) path.moveTo(p[0], p[1]);
+        else path.lineTo(p[0], p[1]);
+      }
+      path.closePath();
+    } else {
+      for (let i = 0; i < loop.length; ++i) {
+        const p = points[loop[i]], q = points[loop[(i + 1) % loop.length]];
+        if (!onOuterPentagon(p, q)) {
+          path.moveTo(p[0], p[1]);
+          path.lineTo(q[0], q[1]);
+        }
+      }
+    }
   }
-  return {fill,rim};
+  return path;
 }
-const fixed = [0,1,2,3].map(t => shape(pose(t)));
-const colors = [
-  ['#f92b60','#ff4159','#ff8c7c','#ff4d62','#e60964'],
-  ['#02a9c7','#0cd0b7','#54f8dd','#0adccd','#009daf'],
-  ['#ff8815','#ffbd2e','#ffe164','#ffbe20','#ff8117'],
-  ['#4637f6','#7450fc','#b486ff','#8058ff','#4732f7']
-];
-function gradient(i) {
-  const angle = [1.03,-1.96,1.22,-1.2][i];
-  const x = .982*Math.cos(angle), y = .982*Math.sin(angle);
-  const g = ctx.createLinearGradient(-x,-y,x,y);
-  colors[i].forEach((s,j) => g.addColorStop([0,.24,.48,.64,1][j],s));
-  return g;
+
+// 1D collinear interval union across all four parts so T-junction seams never overlap or double-stroke.
+function collectUniqueInteriorSegments(scale = 1) {
+  const lines = [];
+  for (const pts of restPoints) {
+    for (const lp of contours) {
+      for (let i = 0; i < lp.length; ++i) {
+        const p = pts[lp[i]], q = pts[lp[(i + 1) % lp.length]];
+        if (onOuterPentagon(p, q)) continue;
+        const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy);
+        if (L < 1e-10) continue;
+        let ux = dx / L, uy = dy / L;
+        if (ux < -1e-9 || (Math.abs(ux) <= 1e-9 && uy < 0)) { ux = -ux; uy = -uy; }
+        const c = -uy * p[0] + ux * p[1];
+        let bucket = null;
+        for (const b of lines) {
+          if (Math.abs(b.ux - ux) < 1e-6 && Math.abs(b.uy - uy) < 1e-6 && Math.abs(b.c - c) < 1e-6) {
+            bucket = b; break;
+          }
+        }
+        if (!bucket) { bucket = { ux, uy, c, ivs: [] }; lines.push(bucket); }
+        const tp = ux * p[0] + uy * p[1], tq = ux * q[0] + uy * q[1];
+        bucket.ivs.push(tp <= tq ? [tp, tq, p, q] : [tq, tp, q, p]);
+      }
+    }
+  }
+  const segs = [];
+  for (const { ivs } of lines) {
+    ivs.sort((a, b) => a[0] - b[0]);
+    let [, s1, p0, p1] = ivs[0];
+    for (let k = 1; k < ivs.length; ++k) {
+      const [t0, t1, q0, q1] = ivs[k];
+      if (t0 <= s1 + 1e-6) {
+        if (t1 > s1) { s1 = t1; p1 = q1; }
+      } else {
+        segs.push([p0[0] * scale, p0[1] * scale, p1[0] * scale, p1[1] * scale]);
+        s1 = t1; p0 = q0; p1 = q1;
+      }
+    }
+    segs.push([p0[0] * scale, p0[1] * scale, p1[0] * scale, p1[1] * scale]);
+  }
+  return segs;
 }
-const paints = colors.map((_,i) => gradient(i));
-const clamp = t => Math.max(0,Math.min(1,t));
-const ease = t => t*t*(3-2*t);
-function piece(path, i, alpha) {
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = paints[i];
-  ctx.fill(path.fill);
-  ctx.strokeStyle = '#fff';
-  ctx.lineWidth = .0031;
-  ctx.stroke(path.rim);
+
+const outerPentagonPath = new Path2D();
+for (let k = 0; k < 5; ++k) {
+  const ang = 2 * pi * k / 5;
+  const x = -Math.sin(ang), y = -Math.cos(ang);
+  if (k === 0) outerPentagonPath.moveTo(x, y);
+  else outerPentagonPath.lineTo(x, y);
 }
-function guide(segment, u) {
+outerPentagonPath.closePath();
+
+const restPoints = [0, 1, 2, 3].map(posePoints);
+const fixedFill = restPoints.map(pts => makePath(pts, true));
+const allRestSeams = new Path2D();
+for (const [x1, y1, x2, y2] of collectUniqueInteriorSegments(1)) {
+  allRestSeams.moveTo(x1, y1);
+  allRestSeams.lineTo(x2, y2);
+}
+
+const RGB = COLORS.map(h => [
+  parseInt(h.slice(1, 3), 16),
+  parseInt(h.slice(3, 5), 16),
+  parseInt(h.slice(5, 7), 16),
+]);
+function mixColor(i, j, w) {
+  if (w <= 1e-4) return COLORS[i];
+  if (w >= 1 - 1e-4) return COLORS[j];
+  const a = RGB[i], b = RGB[j];
+  const r = Math.round(a[0] + (b[0] - a[0]) * w);
+  const g = Math.round(a[1] + (b[1] - a[1]) * w);
+  const bl = Math.round(a[2] + (b[2] - a[2]) * w);
+  return `rgb(${r},${g},${bl})`;
+}
+
+const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+const ease = s => s * s * s * (10 + s * (6 * s - 15));
+function invEase(y) {
+  if (y <= 0) return 0;
+  if (y >= 1) return 1;
+  let lo = 0, hi = 1;
+  for (let k = 0; k < 48; ++k) {
+    const mid = .5 * (lo + hi);
+    if (ease(mid) < y) lo = mid;
+    else hi = mid;
+  }
+  return .5 * (lo + hi);
+}
+
+function getLayout() {
+  const n = canvas.width;
+  return { n, r: .454 * n, cx: .5 * n, cy: .52 * n };
+}
+
+function strokeSeams(seamPath, alpha = 1) {
   ctx.save();
-  ctx.globalAlpha = ease(clamp(6*Math.min(u,1-u)));
-  ctx.fillStyle = ctx.strokeStyle = '#243054';
-  ctx.lineWidth = .0045;
-  if (segment === 1) {
-    ctx.translate(-ay,-ax);
-    ctx.beginPath();
-    ctx.arc(0,0,.135,-pi/2,-pi/2-turn*u,true);
-    ctx.stroke();
-    ctx.rotate(-turn*u);
-    ctx.beginPath();
-    ctx.moveTo(-.025,-.135); ctx.lineTo(.01,-.148); ctx.lineTo(.01,-.122);
-    ctx.fill();
-  } else {
-    ctx.setLineDash([.018,.022]);
-    ctx.beginPath(); ctx.moveTo(0,-1.045); ctx.lineTo(0,.862); ctx.stroke();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = .0021;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.stroke(seamPath);
+  ctx.restore();
+}
+
+function drawMovingPiece(fillPath, color, alpha, absCp = 1) {
+  if (alpha <= 1e-4) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.fill(fillPath);
+  const edgeW = .0046 * (1 - absCp);
+  if (edgeW > 1e-4) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = edgeW;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.stroke(fillPath);
+  }
+  const seamW = .0021 * absCp;
+  if (seamW > 1.5e-4) {
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = seamW;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.stroke(fillPath);
   }
   ctx.restore();
 }
-function draw(t, assembled) {
-  const n = canvas.width, r = .456*n;
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.clearRect(0,0,n,n);
-  ctx.setTransform(r,0,0,r,.5*n,.52*n);
-  ctx.lineCap = 'round';
-  const i = Math.min(Math.floor(t),2), u = t-i;
-  const even = .16 + .84*assembled;
-  for (let j=0; j<4; ++j) piece(fixed[j],j,even);
-  if (assembled === 1) return;
-  const path = u === 0 ? fixed[i] : u === 1 ? fixed[i+1] : shape(pose(t));
-  const next = i === 1 ? ease(clamp((u-.81)/.19)) : Number(u>=.5);
-  if (u>0 && u<1) {
-    ctx.save();
-    const lift = Math.sin(pi*u);
-    ctx.translate(.012*lift,.023*lift);
-    ctx.globalAlpha = .12*lift;
-    ctx.fillStyle = '#273054'; ctx.fill(path.fill);
-    ctx.restore();
+
+function draw(tVal, asm) {
+  const { n, r, cx, cy } = getLayout();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, n, n);
+  ctx.setTransform(r, 0, 0, r, cx, cy);
+
+  const nearStop = Math.round(tVal);
+  const atStop = Math.abs(tVal - nearStop) < 1e-5;
+  const stopPiece = ((nearStop % 4) + 4) % 4;
+  const full = asm >= 1 - 1e-6;
+  const bgAlpha = full ? 1 : .18 + .82 * asm;
+
+  ctx.save();
+  ctx.clip(outerPentagonPath);
+  ctx.globalAlpha = bgAlpha;
+  for (let j = 0; j < 4; ++j) {
+    if (!full && atStop && j === stopPiece) continue;
+    ctx.fillStyle = COLORS[j];
+    ctx.fill(fixedFill[j]);
+    if (full) {
+      ctx.strokeStyle = COLORS[j];
+      ctx.lineWidth = .0006;
+      ctx.lineJoin = 'round';
+      ctx.stroke(fixedFill[j]);
+    }
   }
-  piece(path, i+(next===1 ? 1 : 0), 1);
-  if (next>0 && next<1) piece(path,i+1,next);
-  guide(i,u);
+  if (!full && atStop) {
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = COLORS[stopPiece];
+    ctx.fill(fixedFill[stopPiece]);
+  }
+  ctx.globalAlpha = 1;
+  strokeSeams(allRestSeams, 1);
+  ctx.restore();
+
+  if (full || atStop) return;
+
+  const fgAlpha = 1 - asm;
+  const i = Math.min(Math.floor(tVal), 3), u = tVal - i;
+  const pts = posePoints(tVal);
+  const fillPath = makePath(pts, true);
+
+  if (i === 1 || i === 3) {
+    const next = ease(clamp((u - .78) / .22));
+    const cFrom = i === 1 ? 1 : 3, cTo = i === 1 ? 2 : 0;
+    drawMovingPiece(fillPath, mixColor(cFrom, cTo, next), fgAlpha, 1);
+  } else {
+    const cp = Math.cos(i === 0 ? (1 - u) * pi : -u * pi);
+    const cIdx = i === 0 ? (cp >= 0 ? 1 : 0) : (cp >= 0 ? 2 : 3);
+    drawMovingPiece(fillPath, COLORS[cIdx], fgAlpha, Math.abs(cp));
+  }
 }
 
-// The slider is linear in angle. Playback eases into each of its four stops.
-const durations = [2.45,3.15,2.45];
-const hold = 1.05, fade = .75, intro = 1.05;
-let t=0, assembled=1, frame=0, clock=0, last=0;
-const starts = [intro+fade+hold];
-for (const d of durations) starts.push(starts.at(-1)+d+hold);
-const end = starts[3]+fade;
+// Exact tour timeline: Full -> Red -> Teal -> Gold -> Violet -> Red -> Full.
+const durations = [2.35, 2.95, 2.35, 2.95];
+const hold = .85, fade = .70, intro = .85;
+const starts = [intro + fade + hold];
+for (const d of durations) starts.push(starts.at(-1) + d + hold);
+const arriveEnd = starts[3] + durations[3];
+const tourEnd = starts[4] + fade;
+
+let t = 0, assembled = 1, mode = 'idle', frame = 0, last = 0;
+let tourClock = 0, clockDirty = false, leadFade = null, glide = null;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+function evaluateTourClock(c) {
+  const clamped = clamp(c, 0, tourEnd);
+  const asm = (clamped <= intro || clamped >= tourEnd - 1e-9)
+    ? 1
+    : ease(clamp(Math.max(1 - (clamped - intro) / fade, (clamped - starts[4]) / fade)));
+  let acc = 0;
+  for (let i = 0; i < 4; ++i) acc += ease(clamp((clamped - starts[i]) / durations[i]));
+  return { t: acc, assembled: asm };
+}
+
+function clockForPoseT(tVal) {
+  const clamped = clamp(tVal, 0, MAX_T);
+  if (clamped >= MAX_T - 1e-7) return arriveEnd;
+  const i = Math.min(Math.floor(clamped), 3), u = clamped - i;
+  if (u <= 1e-7) return starts[i];
+  if (u >= 1 - 1e-7) return i === 3 ? arriveEnd : starts[i + 1];
+  return starts[i] + durations[i] * invEase(u);
+}
+
 function render() {
-  draw(t,assembled);
-  seek.value = Math.round(1000*t);
-  $('cursor').style.left = (100*t/3)+'%';
-  $('cursor').hidden = assembled === 1;
-  const name = Number.isInteger(t) ? names[t] : motions[Math.floor(t)];
-  seek.setAttribute('aria-valuetext', assembled === 1 ? whole.title : name);
+  draw(t, assembled);
+  seek.value = Math.round(1000 * t);
+  cursor.style.left = (100 * t / MAX_T) + '%';
+  cursor.style.opacity = String(clamp(1 - assembled));
+  const near = Math.round(t);
+  const name = Math.abs(t - near) < .01 ? names[near] : motions[Math.min(Math.floor(t), 3)];
+  seek.setAttribute('aria-valuetext', assembled > .96 ? whole.title : name);
 }
-function button(playing) {
+
+function setPlayButton(playing) {
   label(play, playing ? (zh ? '暂停' : 'Pause') : (zh ? '播放' : 'Play'));
-  $('symbol').setAttribute('d',playing ? 'M5 4H10V20H5ZM14 4H19V20H14Z' : 'M7 4L21 12L7 20Z');
+  $('symbol').setAttribute('d', playing
+    ? 'M5.5 4.5H10V19.5H5.5ZM14 4.5H18.5V19.5H14Z'
+    : 'M7.5 4.5L20.5 12L7.5 19.5Z');
 }
-function stop() {
-  cancelAnimationFrame(frame);
-  frame=0; last=0;
-  button(false);
+
+function pauseAnim(markDirty) {
+  if (frame) cancelAnimationFrame(frame);
+  frame = 0; last = 0; mode = 'idle'; glide = null; leadFade = null;
+  if (markDirty) clockDirty = true;
+  setPlayButton(false);
 }
+
 function tick(now) {
-  if (last) clock += Math.min(.08,(now-last)/1000);
-  last=now;
-  assembled = ease(clamp(Math.max(1-(clock-intro)/fade,(clock-starts[3])/fade)));
-  t=0;
-  for (let i=0; i<3; ++i) t += ease(clamp((clock-starts[i])/durations[i]));
+  const dt = last ? Math.min(.064, (now - last) / 1000) : 0;
+  last = now;
+
+  if (mode === 'tour') {
+    if (leadFade) {
+      leadFade.elapsed += dt;
+      const s = clamp(leadFade.elapsed / leadFade.duration);
+      assembled = leadFade.a0 * (1 - ease(s));
+      render();
+      if (s >= 1) { assembled = 0; leadFade = null; }
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+    tourClock += dt;
+    const st = evaluateTourClock(tourClock);
+    t = st.t; assembled = st.assembled;
+    render();
+    if (tourClock < tourEnd) {
+      frame = requestAnimationFrame(tick);
+    } else {
+      t = 0; assembled = 1; tourClock = tourEnd; clockDirty = false;
+      render();
+      pauseAnim(false);
+    }
+    return;
+  }
+
+  if (mode === 'glide' && glide) {
+    glide.elapsed += dt;
+    const s = clamp(glide.elapsed / glide.duration);
+    const e = ease(s);
+    t = glide.t0 + (glide.t1 - glide.t0) * e;
+    assembled = glide.a0 + (glide.a1 - glide.a0) * e;
+    render();
+    if (s < 1) {
+      frame = requestAnimationFrame(tick);
+    } else {
+      t = glide.t1; assembled = glide.a1;
+      render();
+      pauseAnim(true);
+    }
+  }
+}
+
+function prepareTourResume() {
+  leadFade = null;
+  if (!clockDirty) {
+    if (tourClock >= tourEnd - 1e-4) tourClock = 0;
+    return;
+  }
+  clockDirty = false;
+  if (assembled >= .999) {
+    tourClock = 0;
+    t = 0; assembled = 1;
+    return;
+  }
+  if (assembled > 1e-3) {
+    if (t <= 1e-4) {
+      tourClock = intro + fade * (1 - invEase(assembled));
+      return;
+    }
+    if (t >= MAX_T - 1e-4) {
+      tourClock = starts[4] + fade * invEase(assembled);
+      return;
+    }
+    // Mid-isolation fade on an interior pose: finish fading background smoothly without jumping t or assembled.
+    tourClock = clockForPoseT(t);
+    leadFade = { a0: assembled, elapsed: 0, duration: Math.max(.08, fade * assembled) };
+    return;
+  }
+  tourClock = clockForPoseT(t);
+}
+
+function togglePlay() {
+  if (mode === 'tour') {
+    // Preserve exact tourClock & leadFade progress on pause!
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0; last = 0; mode = 'idle';
+    if (leadFade) clockDirty = true;
+    setPlayButton(false);
+    return;
+  }
+  if (frame) cancelAnimationFrame(frame);
+  if (mode === 'glide') clockDirty = true;
+  glide = null;
+  prepareTourResume();
+  mode = 'tour'; last = 0;
+  setPlayButton(true);
+  frame = requestAnimationFrame(tick);
+}
+
+function glideTo(targetT, targetAssembled, customDuration) {
+  const destT = clamp(targetT, 0, MAX_T), destA = clamp(targetAssembled, 0, 1);
+  if (reduced.matches) {
+    pauseAnim(true);
+    t = destT; assembled = destA;
+    render();
+    return;
+  }
+  if (frame) cancelAnimationFrame(frame);
+  setPlayButton(false);
+  const dist = Math.abs(destT - t);
+  const dur = customDuration ?? (destA === 1 && dist < 1e-3
+    ? .42
+    : dist < 1e-3 ? .36 : Math.min(3.4, .34 + 1.08 * dist));
+  mode = 'glide';
+  glide = { t0: t, t1: destT, a0: assembled, a1: destA, elapsed: 0, duration: dur };
+  clockDirty = true;
+  last = 0;
+  frame = requestAnimationFrame(tick);
+}
+
+function selectImmediate(value) {
+  pauseAnim(true);
+  t = clamp(value, 0, MAX_T);
+  assembled = 0;
   render();
-  if (clock < end) frame=requestAnimationFrame(tick);
-  else stop();
 }
-function toggle() {
-  if (frame) return stop();
-  if (clock>=end) clock=0;
-  button(true);
-  frame=requestAnimationFrame(tick);
+
+function showAll(animated = true) {
+  if (!animated || reduced.matches) {
+    pauseAnim(false);
+    t = 0; tourClock = 0; assembled = 1;
+    render();
+    return;
+  }
+  if (assembled >= .999 && mode === 'idle') return;
+  glideTo(t, 1, .44);
 }
-function select(value) {
-  stop();
-  t=value; assembled=0;
-  const i = Math.floor(t);
-  const phase = .5 - Math.sin(Math.asin(1-2*(t-i))/3);
-  clock = (t === i) ? starts[i]-hold : starts[i]+durations[i]*phase;
-  render();
+
+play.addEventListener('click', togglePlay);
+whole.addEventListener('click', () => showAll(true));
+
+// Custom pointer capture on #seek prevents native input jump-and-flash when clicking color dots,
+// while preserving synchronous programmatic `seek.value = ...; dispatchEvent(new Event('input'))` and keyboard focus.
+let pointerCaptured = false, downX = 0, dragged = false;
+function trackValueFromClientX(clientX) {
+  const box = lineEl.getBoundingClientRect();
+  return MAX_T * clamp((clientX - box.left) / box.width);
 }
-function showAll() {
-  stop(); t=0; clock=0; assembled=1;
-  render();
+seek.addEventListener('pointerdown', e => {
+  if (e.button !== 0 && e.pointerType === 'mouse') return;
+  e.preventDefault();
+  seek.setPointerCapture(e.pointerId);
+  pointerCaptured = true;
+  dragged = false;
+  downX = e.clientX;
+});
+seek.addEventListener('pointermove', e => {
+  if (!pointerCaptured) return;
+  if (!dragged && Math.abs(e.clientX - downX) > 4) dragged = true;
+  if (dragged) {
+    let v = trackValueFromClientX(e.clientX);
+    if (Math.abs(v - Math.round(v)) < .04) v = Math.round(v);
+    selectImmediate(v);
+  }
+});
+function finishPointer(e) {
+  if (!pointerCaptured) return;
+  pointerCaptured = false;
+  if (seek.hasPointerCapture(e.pointerId)) seek.releasePointerCapture(e.pointerId);
+  if (!dragged) {
+    const clickedV = trackValueFromClientX(e.clientX);
+    const stop = Math.round(clickedV);
+    const target = Math.abs(clickedV - stop) < .12 ? stop : clickedV;
+    if (assembled > .96) {
+      pauseAnim(true);
+      t = target;
+      glideTo(target, 0, .36);
+    } else if (Math.abs(target - t) > 1e-3 || assembled > 1e-3) {
+      glideTo(target, 0, Math.abs(clickedV - stop) < .12 ? undefined : .28);
+    }
+    return;
+  }
+  const near = Math.round(t);
+  if (Math.abs(t - near) > 1e-4 && Math.abs(t - near) < .12) {
+    glideTo(near, 0, .18);
+  }
 }
-play.addEventListener('click', toggle);
-whole.addEventListener('click', showAll);
+seek.addEventListener('pointerup', finishPointer);
+seek.addEventListener('pointercancel', finishPointer);
 seek.addEventListener('input', () => {
-  let v = Number(seek.value)/1000;
-  if (Math.abs(v-Math.round(v))<.068) v=Math.round(v);
-  select(v);
+  if (pointerCaptured) return;
+  selectImmediate(Number(seek.value) / 1000);
 });
-seek.addEventListener('pointerdown', event => {
-  const box = $('line').getBoundingClientRect();
-  const v = 3*clamp((event.clientX-box.left)/box.width);
-  if (Math.abs(v-Math.round(v))<.068) select(Math.round(v));
-});
+
 document.addEventListener('keydown', e => {
-  if (e.code==='Space' && e.target.tagName!=='BUTTON') {
+  if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
     e.preventDefault();
-    if (!e.repeat) toggle();
-  } else if (e.key==='ArrowLeft' || e.key==='ArrowRight') {
+    if (!e.repeat) togglePlay();
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     e.preventDefault();
-    select(e.key==='ArrowLeft' ? Math.max(0,Math.ceil(t)-1) : Math.min(3,Math.floor(t)+1));
-  } else if (e.key==='Escape') showAll();
+    const target = e.key === 'ArrowLeft'
+      ? Math.max(0, Math.ceil(t - .02) - 1)
+      : Math.min(MAX_T, Math.floor(t + .02) + 1);
+    if (assembled > .96) { pauseAnim(true); t = target; glideTo(target, 0, .36); }
+    else glideTo(target, 0);
+  } else if (e.key >= '1' && e.key <= '5') {
+    const target = Number(e.key) - 1;
+    if (assembled > .96) { pauseAnim(true); t = target; glideTo(target, 0, .36); }
+    else glideTo(target, 0);
+  } else if (e.key === 'Escape') {
+    showAll(true);
+  }
 });
-canvas.addEventListener('click', event => {
-  const box=canvas.getBoundingClientRect();
-  const x=(event.clientX-box.left)/box.width*canvas.width;
-  const y=(event.clientY-box.top)/box.height*canvas.height;
-  const i=fixed.findIndex(path => ctx.isPointInPath(path.fill,x,y));
-  if (i<0 || (assembled===0 && t===i && !frame)) showAll();
-  else select(i);
+
+function hitPiece(clientX, clientY) {
+  const box = canvas.getBoundingClientRect();
+  const px = (clientX - box.left) / box.width * canvas.width;
+  const py = (clientY - box.top) / box.height * canvas.height;
+  const { r, cx, cy } = getLayout();
+  const wx = (px - cx) / r, wy = (py - cy) / r;
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  let hit = -1;
+  for (let i = 0; i < 4; ++i) {
+    if (ctx.isPointInPath(fixedFill[i], wx, wy)) { hit = i; break; }
+  }
+  ctx.restore();
+  return hit;
+}
+
+canvas.addEventListener('mousemove', e => {
+  canvas.style.cursor = hitPiece(e.clientX, e.clientY) >= 0 || assembled < .96 ? 'pointer' : 'default';
 });
+
+canvas.addEventListener('click', e => {
+  const hit = hitPiece(e.clientX, e.clientY);
+  if (hit < 0) { showAll(true); return; }
+  if (assembled > .96) {
+    pauseAnim(true);
+    t = hit;
+    glideTo(hit, 0, .38);
+    return;
+  }
+  const target = (hit === 0 && t > 2) ? MAX_T : hit;
+  if (Math.abs(t - target) < .02 && assembled < .05 && mode === 'idle') {
+    showAll(true);
+    return;
+  }
+  if (Math.abs(t - MAX_T) < 1e-4 && assembled < .05 && target < 2.5) t = 0;
+  else if (Math.abs(t) < 1e-4 && assembled < .05 && target > 2.5) t = MAX_T;
+  glideTo(target, 0);
+});
+
+// Programmatic hooks for deterministic WebP recording and SVG path extraction after swapping prototype.txt.
+function fmtSvg(v) {
+  const s = v.toFixed(7).replace(/\.?0+$/, '');
+  return s === '-0' ? '0' : s;
+}
+window.pentagonDemo = {
+  duration: tourEnd,
+  maxT: MAX_T,
+  denominator: denom,
+  posePoints(tVal) {
+    return posePoints(clamp(tVal, 0, MAX_T));
+  },
+  setClock(sec) {
+    pauseAnim(false);
+    tourClock = clamp(sec, 0, tourEnd);
+    const st = evaluateTourClock(tourClock);
+    t = st.t; assembled = st.assembled;
+    render();
+  },
+  setPose(tVal, asmVal = 0) {
+    pauseAnim(true);
+    t = clamp(tVal, 0, MAX_T);
+    assembled = clamp(asmVal, 0, 1);
+    render();
+  },
+  svgPaths(radius = 500) {
+    // Canonical SVG IDs: p0 = Teal (stop 1), p1 = Gold (stop 2), p2 = Red (stop 0), p3 = Violet (stop 3).
+    const map = { p0: restPoints[1], p1: restPoints[2], p2: restPoints[0], p3: restPoints[3] };
+    const out = {};
+    for (const [id, pts] of Object.entries(map)) {
+      out[id] = contours.map(lp =>
+        'M' + lp.map(v => `${fmtSvg(pts[v][0] * radius)} ${fmtSvg(pts[v][1] * radius)}`).join('L') + 'Z'
+      ).join('');
+    }
+    out.seams = collectUniqueInteriorSegments(radius)
+      .map(([x1, y1, x2, y2]) => `M${fmtSvg(x1)} ${fmtSvg(y1)}L${fmtSvg(x2)} ${fmtSvg(y2)}`)
+      .join('');
+    return out;
+  }
+};
+
+function updateMiniIcon() {
+  const mini = $('mini'), mctx = mini.getContext('2d');
+  const prevT = t, prevA = assembled;
+  draw(0, 1);
+  mctx.clearRect(0, 0, mini.width, mini.height);
+  mctx.drawImage(canvas, 0, 0, mini.width, mini.height);
+  if (prevT !== 0 || prevA !== 1) draw(prevT, prevA);
+}
+
+let miniReady = false;
 function resize() {
-  const n=Math.round(canvas.clientWidth*Math.min(3,Math.max(2,devicePixelRatio)));
-  if (canvas.width!==n) canvas.width=canvas.height=n;
+  const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 2));
+  const n = Math.max(320, Math.round(canvas.clientWidth * dpr));
+  if (canvas.width !== n) {
+    canvas.width = canvas.height = n;
+    if (!miniReady) { updateMiniIcon(); miniReady = true; }
+  }
   render();
 }
 window.addEventListener('resize', resize);
-reduced.addEventListener('change', () => { if (reduced.matches) showAll(); });
+reduced.addEventListener('change', () => { if (reduced.matches) showAll(false); });
+
 resize();
-$('mini').getContext('2d').drawImage(canvas, 0, 0, 114, 114);
-if (!reduced.matches) toggle();
+if (!miniReady) { updateMiniIcon(); miniReady = true; }
+if (!reduced.matches) togglePlay();
 </script>
 </html>
