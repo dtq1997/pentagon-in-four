@@ -16,3 +16,6 @@ name = "OddFour"
 
 [[lean_lib]]
 name = "RegularPolygon"
+
+[[lean_lib]]
+name = "RegThree"
