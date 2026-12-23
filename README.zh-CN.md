@@ -1,6 +1,6 @@
 <div align="center">
 
-# 正多边形都可以分成四个全等的部分
+# 正多边形可分为四个全等部分
 
 [English](README.md) · [演示](https://pentagon-in-four.ilovekgms.chatgpt.site/) · [Lean](Pentagon.lean) · [PNG](pentagon.png)
 
