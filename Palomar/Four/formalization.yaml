@@ -3,11 +3,9 @@ version: v0.4
 project:
   name: "Dissection of Regular Polygons into Four Congruent Parts"
   description: >-
-    Every regular polygon can be divided into four congruent parts. Each part is the
-    image under one plane isometry of a fixed nonempty finite union of closed convex
-    polygons with nonempty interior. The parts have union equal to the polygon and
-    pairwise disjoint interiors, with reflections, disconnected parts, and shared
-    boundaries allowed. The proof is nonconstructive.
+    Every regular polygon can be divided into four congruent parts. Each part is a finite
+    union of polygons and may be disconnected or have holes. Reflections are allowed. The
+    proof is nonconstructive.
   authors: ["Qian Tang"]
   responsible_maintainers: ["Qian Tang"]
   license: Apache-2.0
@@ -18,10 +16,9 @@ classification:
 
 status:
   scope: >-
-    The result establishes nonconstructive existence for every integer n ≥ 3, positive
-    circumradius, and planar placement, giving no procedure to construct the parts for
-    arbitrary n. The comparison concerns existence. It does not certify the
-    accompanying illustrations.
+    The regular polygon may have any positive circumradius and any position in the plane.
+    The parts cover it exactly and their interiors are pairwise disjoint. Each isometry
+    moves all components together.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -48,7 +45,7 @@ sources:
     relationship: other
     note: >-
       This result was developed in this Lean project. Its novelty in the
-      literature is unknown.
+      literature is unknown. See also Qian Tang’s note “正多边形的四等分”.
   - title: "正多边形能被四等分"
     authors: ["Qian Tang"]
     id: "https://chaoli.club/index.php/12478"
@@ -57,6 +54,59 @@ sources:
     note: >-
       Proposition 1 in the author's announcement states the same result
       and gives the definition of dissection used here.
+
+  - title: "Measurable circle squaring"
+    authors: ["Łukasz Grabowski", "András Máthé", "Oleg Pikhurko"]
+    id: "https://arxiv.org/pdf/1501.06122"
+    type: paper
+    relationship: background
+    location: "Equation (9)"
+    note: >-
+      Perfect matchings in a bipartite graph between two sets model translational
+      equidecomposition. In the note, the graph vertices represent pairs of mirror-image
+      points in one regular polygon.
+
+  - title: "Value of the Steinitz constant"
+    authors: ["V. S. Grinberg", "S. V. Sevast'yanov"]
+    id: "https://doi.org/10.1007/BF01086559"
+    type: paper
+    relationship: background
+    location: "Theorem 1"
+    note: >-
+      The Steinitz rearrangement bound controls partial sums along paths in the note. See
+      also Imre Bárány, A Matrix Version of the Steinitz Lemma, Theorem 1.2
+      (https://real.mtak.hu/212570/1/2308.10102v2.pdf#page=2).
+
+  - title: "Vertex-Coloring Edge-Weighting of Bipartite Graphs with Two Edge Weights"
+    authors: ["Hongliang Lu"]
+    id: "https://dmtcs.episciences.org/articles/2162/download"
+    type: paper
+    relationship: background
+    location: "Theorem 1.4 (Lovász’s parity factor theorem)"
+    note: >-
+      The note uses Lovász's parity factor theorem to reduce vertex degrees from three to
+      one. The Lean proof uses Tutte's theorem on a finite auxiliary graph.
+
+  - title: "On Number of Ends of Graph Products of Groups"
+    authors: ["Olga Varghese"]
+    id: "https://www.uni-muenster.de/AGKramer/Varghese/NumberOfEnds.pdf"
+    type: paper
+    relationship: background
+    location: "Pages 5–6"
+    note: >-
+      In the note, facts on ends of groups under finite index and direct products show that
+      the Cayley graph has one end.
+
+  - title: "Invariant Random Perfect Matchings in Cayley Graphs"
+    authors: ["Endre Csóka", "Gábor Lippner"]
+    id: "https://ems.press/content/serial-article-files/29817"
+    type: paper
+    relationship: background
+    location: "Lemma 2.6"
+    note: >-
+      In the triangle-free 4-regular Cayley graph of the note, the edge-boundary estimate
+      gives more than four edges leaving any finite set of at least two vertices. Parity
+      raises this lower bound to at least six edges.
 
 related_formalizations:
   - id: "https://github.com/dtq1997/regular-polygons-in-four/tree/32bd0b42ad8bc43bad035909a7f729e025ee945c"

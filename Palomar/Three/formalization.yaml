@@ -3,11 +3,9 @@ version: v0.4
 project:
   name: "Dissection of Regular Polygons into Three Congruent Parts"
   description: >-
-    A regular n-gon (n ≥ 3) can be divided into three congruent parts if and only if n
-    = 4 or 3 divides n. Each part is the image under one plane isometry of a fixed
-    nonempty finite union of closed convex polygons with nonempty interior. The parts
-    have union equal to the polygon and pairwise disjoint interiors, with reflections,
-    disconnected parts, and shared boundaries allowed.
+    A regular n-gon can be divided into three congruent parts if and only if n = 4 or 3
+    divides n. Each part is a finite union of polygons and may be disconnected or have
+    holes. Reflections are allowed.
   authors: ["Qian Tang"]
   responsible_maintainers: ["Qian Tang"]
   license: Apache-2.0
@@ -18,9 +16,9 @@ classification:
 
 status:
   scope: >-
-    The result covers every integer n ≥ 3, positive circumradius, and planar placement,
-    with parts restricted to nonempty finite unions of closed convex polygons with
-    nonempty interior. The other result in the repository is checked separately.
+    The regular polygon may have any positive circumradius and any position in the plane.
+    The parts cover it exactly and their interiors are pairwise disjoint. Each isometry
+    moves all components together.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -47,7 +45,7 @@ sources:
     relationship: other
     note: >-
       This result was developed in this Lean project. Its novelty in the
-      literature is unknown.
+      literature is unknown. See also Qian Tang’s note “正多边形的三等分”.
   - title: "正多边形能被四等分"
     authors: ["Qian Tang"]
     id: "https://chaoli.club/index.php/12478"
@@ -56,6 +54,38 @@ sources:
     note: >-
       Proposition 2 in the author's announcement states the same result
       and gives the definition of dissection used here.
+
+  - title: "On monohedral tilings of a regular polygon"
+    authors: ["Bushra Basit", "Zsolt Lángi"]
+    id: "https://arxiv.org/pdf/2109.14264"
+    type: paper
+    relationship: background
+    location: "Theorem 1"
+    note: >-
+      For n ≥ 5, Basit and Lángi assume each of the three congruent tiles is homeomorphic to
+      a closed disk. They conclude that 3 divides n and rotation by 120° about the center
+      cyclically permutes the tiles.
+
+  - title: "Spectrality of polytopes and equidecomposability by translations"
+    authors: ["Nir Lev", "Bochen Liu"]
+    id: "https://arxiv.org/pdf/1902.00876"
+    type: paper
+    relationship: background
+    location: "Equation (2.3)"
+    note: >-
+      In the note, the signed endpoint measure on edges parallel to a given direction is a
+      planar case of the flag measure.
+
+  - title: "Cyclotomic Extensions"
+    authors: ["Keith Conrad"]
+    id: "https://kconrad.math.uconn.edu/blurbs/galoistheory/cyclotomic.pdf"
+    type: other
+    relationship: background
+    location: "Theorems 2.5 and 3.4"
+    note: >-
+      The note uses Galois conjugacy of primitive roots of unity of the same order and the
+      intersection of cyclotomic fields of coprime orders. The Lean proof uses a rational
+      real part argument in the last step.
 
 related_formalizations:
   - id: "https://github.com/dtq1997/regular-polygons-in-four/tree/32bd0b42ad8bc43bad035909a7f729e025ee945c"
