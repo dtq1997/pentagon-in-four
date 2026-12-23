@@ -11,3 +11,11 @@
 [正七边形](heptagon)
 
 </div>
+
+每一份可以不连通, 但其中的所有小块必须整体移动, 允许翻面.
+
+2016 年, [Mikhail Patrakeev](https://doi.org/10.4169/amer.math.monthly.124.6.547) 实现了正三角形的全等五等分. [Andrey Garkavy](https://kvantik.com/issue/pdf/2020-08.pdf#page=30) 将每份一分为二, 得到十等分. [Pavel Guzenko](https://kvantik.com/issue/pdf/2020-08.pdf#page=30) 找到了十五等分的构造, 并由此得到三十等分.
+
+[Fedor Kuyanov](https://kvantik.com/issue/pdf/2025-05.pdf#page=10) 给出了将正六边形分成任意偶数个全等部分的构造. 2024 年, 他利用 [SAT 求解器](https://github.com/kuyanov/mathpuz-solver/tree/main/shape-dividing) 找到了五等分与七等分的构造.
+
+那么正五边形呢？见上图.
