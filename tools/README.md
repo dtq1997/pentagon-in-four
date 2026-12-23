@@ -1,4 +1,4 @@
-# 更新同一组刚体运动下的构造
+# 更新正五边形的构造
 
 在 macOS 上双击 [更新作品.command](更新作品.command) 选择坐标表, 或在仓库根目录运行
 
@@ -10,4 +10,6 @@ python3 update.py /path/to/prototype.txt
 
 需要 Python 3.10 或以上, Pillow, Playwright, Chrome, libwebp 的 img2webp 和 Lean 的 elan. 首次获取依赖后可用 `lake build` 单独复核几何定理, 用 `lake env lean tools/Check.lean` 查看四组坐标和公理依赖.
 
-更新程序在临时目录生成图形和证明数据. 整数检查, Lean 编译, 公理检查以及图形与顶点比对通过后才替换本地文件. 程序不会推送到 GitHub. 将更新后的 `demo.html` 推送到 `main` 后, GitHub Pages 会自动发布这份演示.
+更新程序在临时目录生成图形和证明数据. 整数检查, Lean 编译, 公理检查以及图形与顶点比对通过后才替换本地文件. 程序不会推送到 GitHub. 仓库为私有时, GitHub Pages 不会发布演示. 直接用浏览器打开 [demo.html](../demo.html) 即可查看正五边形的演示.
+
+正七边形的坐标表在 [heptagon/prototype.txt](../heptagon/prototype.txt). 在仓库根目录运行 `python3 heptagon/verify.py` 可用整数运算复核这份构造.
