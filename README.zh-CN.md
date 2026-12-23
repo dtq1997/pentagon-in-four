@@ -2,7 +2,7 @@
 
 # 正多边形能被分成四个全等的部分
 
-[English](README.md) · [演示](https://pentagon-in-four.ilovekgms.chatgpt.site/) · [Lean](Pentagon.lean) · [PNG](pentagon.png)
+[English](README.md)
 
 <p>
   <a href="pentagon.zh-CN.svg"><img src="pentagon.webp" width="640" alt="正五边形分成四份全等的图形, 同色小块整体经旋转和翻面与其余三色逐一重合, 点击查看四角对称与旋转关系图."></a>
@@ -16,4 +16,4 @@
 
 [Fedor Kuyanov](https://kvantik.com/issue/pdf/2025-05.pdf#page=10) 给出了将正六边形分成任意偶数个全等部分的构造. 2024 年, 他利用 [SAT 求解器](https://github.com/kuyanov/mathpuz-solver/tree/main/shape-dividing) 找到了五等分与七等分的构造.
 
-本仓库附带的 Lean 非构造性地证明了任意正多边形都能四等分, 并提供了[五边形](pentagon.zh-CN.svg), [七边形](heptagon/heptagon.zh-CN.svg), [九边形](nonagon/nonagon.zh-CN.svg)下的具体构造.
+本仓库附带的 [Lean](RegularPolygon.lean) 非构造性地证明了任意正多边形都能四等分, 并提供了[五边形](pentagon.zh-CN.svg), [七边形](heptagon/heptagon.zh-CN.svg), [九边形](nonagon/nonagon.zh-CN.svg)下的具体构造.

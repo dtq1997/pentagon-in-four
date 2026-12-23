@@ -680,7 +680,7 @@ theorem checkFullDissection_sound {atoms : List (List QPoint)} {tree : BspTree}
     by_contra hne_emp
     have hnonemp : (interior (closedPolygon (evalPoly c₁)) ∩
         interior (closedPolygon (evalPoly c₂))).Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr hne_emp
+      Set.ne_empty_iff_nonempty.mp hne_emp
     have hopen : IsOpen (interior (closedPolygon (evalPoly c₁)) ∩
         interior (closedPolygon (evalPoly c₂))) :=
       isOpen_interior.inter isOpen_interior
@@ -701,7 +701,7 @@ theorem checkFullDissection_sound {atoms : List (List QPoint)} {tree : BspTree}
     rw [Set.disjoint_iff_inter_eq_empty]
     by_contra hne_emp
     have hnonemp : (interior (partOf atoms i) ∩ interior (partOf atoms j)).Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr hne_emp
+      Set.ne_empty_iff_nonempty.mp hne_emp
     have hopen : IsOpen (interior (partOf atoms i) ∩ interior (partOf atoms j)) :=
       isOpen_interior.inter isOpen_interior
     have hsub : interior (partOf atoms i) ∩ interior (partOf atoms j) ⊆ regularPentagon :=
