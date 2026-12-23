@@ -1,4 +1,8 @@
-import OddFour.Pairing
+module
+
+public import OddFour.Pairing
+
+@[expose] public section
 
 /-! `finite.md` lines 69–82. Iterate the decision for a pending positive
 point. A change after k+1 iterations requires a change on the reflected

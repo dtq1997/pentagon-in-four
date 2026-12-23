@@ -1,5 +1,9 @@
-import Mathlib.Data.Fintype.Card
-import Mathlib.Logic.Function.Iterate
+module
+
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Logic.Function.Iterate
+
+@[expose] public section
 
 /-! §4. Neighbours of a nonempty independent set on an odd cycle. -/
 open Finset

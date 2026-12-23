@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Order.Group.Basic
-import Mathlib.Algebra.Ring.Periodic
-import Mathlib.Tactic.Abel
-import Mathlib.Data.Finset.Max
-import Mathlib.Algebra.Order.Group.Unbundled.Basic
+module
+
+public import Mathlib.Algebra.Order.Group.Basic
+public import Mathlib.Algebra.Ring.Periodic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Algebra.Order.Group.Unbundled.Basic
+
+@[expose] public section
 
 /-! A cyclic three-term transport equation, viewed at the greatest support point. -/
 namespace RegThree
@@ -68,13 +72,17 @@ theorem rise_tie (hn : 0 < n) (hx : Periodic x n) (hr : ∃ i, x i < x (i+1))
 theorem TopRule.run (h : TopRule x m) (hn : 0 < n) (hx : Periodic x n)
     (hr : ∃ i, x i < x (i+1)) (ht : ∃ i, x i = x (i+1)) :
     ∃ (i l : ℕ) (b : ℕ → G), 0 < l ∧ b 0 = 0 ∧ b l = 0 ∧
-      (∀ j, 0 < j → j < l → 0 < b j) ∧
+      (∀ j, j ≤ l → 0 ≤ b j) ∧
       ∀ j, j < l → m (i+j) = b j + b (j+1) := by
   obtain ⟨i,l,hl,hi,he,hd⟩ := rise_tie hn hx hr ht
   let b := fun j => if j = 0 then 0 else x (i+j) - x (i+j+1)
   refine ⟨i,l,b,hl,ite_eq_left rfl,by simp [b,hl.ne',he],?_,?_⟩
-  · intro j hj hjl
-    simpa only [b, ite_eq_right hj.ne', sub_pos] using hd j hj hjl
+  · intro j hj
+    rcases eq_or_lt_of_le hj with rfl|hj
+    · simp [b,he]
+    by_cases h0 : j = 0
+    · simp [h0,b]
+    simpa [b,h0] using sub_nonneg.mpr (hd j (Nat.pos_of_ne_zero h0) hj).le
   · intro j hj
     simp only [b, Nat.add_assoc, Nat.succ_ne_zero, ↓reduceIte]
     by_cases hj0 : j = 0

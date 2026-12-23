@@ -1,4 +1,8 @@
-import OddFour.Recursion
+module
+
+public import OddFour.Recursion
+
+@[expose] public section
 
 /-! `finite.md` lines 69–82. A stable iterate gives a partial matching in the
 outer polygon. Its four-source count is at most one, and any missed upper

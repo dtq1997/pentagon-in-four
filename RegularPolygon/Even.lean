@@ -1,4 +1,8 @@
-import OddFour.Vertices
+module
+
+public import OddFour.Vertices
+
+@[expose] public section
 
 /-! An even-sided regular polygon has two perpendicular reflection axes.
 Its intersection with the first quadrant is a single closed polygon. -/

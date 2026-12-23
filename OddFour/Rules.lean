@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Complex.Module
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import Mathlib.LinearAlgebra.Complex.Module
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 /-! Finite Boolean decisions by affine inequalities on the real plane. We use
 unbundled coefficients for the two coordinates so a constant test is legal;
@@ -54,8 +58,9 @@ theorem add (hu : Flat u) (hv : Flat v) : Flat (fun z => u z + v z) :=
   ⟨hu.1.add hv.1,hu.2.add hv.2⟩
 theorem sub (hu : Flat u) (hv : Flat v) : Flat (fun z => u z - v z) :=
   ⟨hu.1.sub hv.1,hu.2.sub hv.2⟩
-theorem mul (a : ℂ) (hu : Flat u) : Flat (fun z => a * u z) :=
-  ⟨(hu.1.scale a.re).sub (hu.2.scale a.im),(hu.2.scale a.re).add (hu.1.scale a.im)⟩
+theorem mul (a : ℂ) (hu : Flat u) : Flat (fun z => a * u z) := by
+  simp only [Flat, Complex.mul_re, Complex.mul_im]
+  exact ⟨(hu.1.scale a.re).sub (hu.2.scale a.im),(hu.2.scale a.re).add (hu.1.scale a.im)⟩
 theorem smul (a : ℝ) (hu : Flat u) : Flat (fun z => a • u z) := by
   simpa only [Complex.real_smul] using hu.mul (a : ℂ)
 theorem star : Flat (fun z => conj z) := by

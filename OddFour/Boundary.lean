@@ -1,4 +1,9 @@
-import OddFour.Reduction
+module
+
+public import OddFour.Reduction
+public import Mathlib.Basic.Finite.Sigma
+
+@[expose] public section
 
 /-! `finite.md`, lines 209–231. Count edges at their outside end.
 Only the outside endpoint of a counted edge has to be in the larger ball. -/

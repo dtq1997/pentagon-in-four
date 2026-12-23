@@ -1,7 +1,11 @@
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! A rational real part forces a root of unity to be a fourth or sixth root. -/
 namespace RegThree
@@ -9,7 +13,7 @@ open Complex
 open scoped ComplexConjugate
 
 theorem rational_root {n : ℕ} {r : ℂ} (hn : 0 < n) (h : r^n = 1)
-    {q : ℚ} (hq : (q : ℝ) = r.re) : r ^ 6 = 1 ∨ r ^ 2 = -1 := by
+    {q : ℚ} (hq : (q : ℝ) = r.re) (h4 : r^4 ≠ 1) : r^6 = 1 := by
   have hu := norm_eq_one_of_pow_eq_one h hn.ne'
   have hi : IsIntegral ℤ (2*q) := by
     apply (isIntegral_algebraMap_iff (B := ℂ)).mp
@@ -36,14 +40,14 @@ theorem rational_root {n : ℕ} {r : ℂ} (hn : 0 < n) (h : r^n = 1)
   · have hr : r = -1 := by
       have hs : (r + 1)^2 = 0 := by linear_combination quad
       exact eq_neg_of_add_eq_zero_left (sq_eq_zero_iff.mp hs)
-    left; rw [hr]; norm_num
+    rw [hr]; norm_num
   · have h3 : r^3 = 1 := by linear_combination (r-1)*quad
-    left; rw [show 6 = 3*2 by rfl,pow_mul,h3,one_pow]
-  · exact .inr (eq_neg_of_add_eq_zero_left quad)
+    rw [show 6 = 3*2 by rfl,pow_mul,h3,one_pow]
+  · exact False.elim (h4 (by rw [show 4 = 2*2 by rfl,pow_mul,eq_neg_of_add_eq_zero_left quad,neg_sq,one_pow]))
   · have h3 : r^3 = -1 := by linear_combination (r+1)*quad
-    left; rw [show 6 = 3*2 by rfl,pow_mul,h3,neg_sq,one_pow]
+    rw [show 6 = 3*2 by rfl,pow_mul,h3,neg_sq,one_pow]
   · have hr : r = 1 := by
       have hs : (r - 1)^2 = 0 := by linear_combination quad
       exact sub_eq_zero.mp (sq_eq_zero_iff.mp hs)
-    left; rw [hr,one_pow]
+    rw [hr,one_pow]
 end RegThree

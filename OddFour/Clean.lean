@@ -1,5 +1,9 @@
-import OddFour.OuterRules
-import OddFour.Orbit
+module
+
+public import OddFour.OuterRules
+public import OddFour.Orbit
+
+@[expose] public section
 
 /-! Generic-orbit reasoning with a finite, extensible list of exceptional lines.
 `∀ᶠ` here is not an almost-everywhere or a measurable-selection argument. -/

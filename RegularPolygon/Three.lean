@@ -1,7 +1,11 @@
-import RegThree
-import RegularPolygon.Square
-import RegularPolygon.ThirdTurn
-import RegularPolygon.Similarity
+module
+
+public import RegThree
+public import RegularPolygon.Square
+public import RegularPolygon.ThirdTurn
+public import RegularPolygon.Similarity
+
+@[expose] public section
 
 /-!
 # When can a regular polygon be divided into three congruent parts?

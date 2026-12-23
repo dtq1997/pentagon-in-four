@@ -1,5 +1,10 @@
-import OddFour.Frame
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Mathlib.Algebra.Module.NatInt
+public import OddFour.Frame
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-! `finite.md`, lines 162–166. The coefficient box has dimension n even
 when there are additive relations among the offsets. -/

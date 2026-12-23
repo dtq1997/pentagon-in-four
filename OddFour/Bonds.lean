@@ -1,5 +1,9 @@
-import OddFour.Clean
-import OddFour.Lattice
+module
+
+public import OddFour.Clean
+public import OddFour.Lattice
+
+@[expose] public section
 
 /-! Finite sums of matched endpoints, with multiplicity in ℤ/2. A matching
 pair is recorded through the inverse image of its first patch. All generators

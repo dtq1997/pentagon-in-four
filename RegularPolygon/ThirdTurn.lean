@@ -1,6 +1,10 @@
-import OddFour.Vertices
-import RegThree.Basic
-import Mathlib.Analysis.Convex.KreinMilman
+module
+
+public import OddFour.Vertices
+public import RegThree.Basic
+public import Mathlib.Analysis.Convex.KreinMilman
+
+@[expose] public section
 
 /-! A third-turn symmetry cuts the regular polygon into three closed sectors.
 Away from the two bounding rays, an extreme point of a sector must already

@@ -1,8 +1,12 @@
-import Pentagon.Core
-import Pentagon.Algebra
-import Pentagon.Geometry
-import Pentagon.Certificate
-import Pentagon.Data
+module
+
+public import Pentagon.Core
+public import Pentagon.Algebra
+public import Pentagon.Geometry
+public import Pentagon.Certificate
+public import Pentagon.Data
+
+@[expose] public section
 
 /-!
 # Dissection of a Regular Pentagon into Four Congruent Parts

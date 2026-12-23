@@ -1,6 +1,10 @@
-import Pentagon.Plane
-import OddFour.Rules
-import Mathlib.Analysis.Convex.KreinMilman
+module
+
+public import Pentagon.Plane
+public import OddFour.Rules
+public import Mathlib.Analysis.Convex.KreinMilman
+
+@[expose] public section
 
 /-! A compact cell cut out by finitely many affine inequalities is a finite
 convex hull. An extreme point is determined by its tight inequalities: if
@@ -14,15 +18,19 @@ abbrev Cut := {f : ℂ → ℝ // Form f}
 
 def evalCut (f : Cut) (x : Plane) := f.val (complexToPlane.symm x)
 
-theorem cut_cont (f : Cut) : Continuous (evalCut f) := by
+theorem cut_form (f : Cut) : ∃ a b c : ℝ, ∀ x : Plane, evalCut f x = a*x 0 + b*x 1 + c := by
   obtain ⟨a,b,c,h⟩ := f.property
-  have he : evalCut f = fun x => a*x 0 + b*x 1 + c := funext fun x => h (complexToPlane.symm x)
-  rw [he]; fun_prop
+  refine ⟨a,b,c,fun x => ?_⟩
+  obtain ⟨z,rfl⟩ := complexToPlane.surjective x
+  rw [evalCut,LinearIsometryEquiv.symm_apply_apply,h]; rfl
+
+theorem cut_cont (f : Cut) : Continuous (evalCut f) := by
+  obtain ⟨a,b,c,h⟩ := cut_form f
+  rw [show evalCut f = _ from funext h]; fun_prop
 
 theorem cut_combo (f : Cut) (x y : Plane) {a b : ℝ} (h : a+b = 1) :
     evalCut f (a • x + b • y) = a * evalCut f x + b * evalCut f y := by
-  obtain ⟨u,v,w,he⟩ := f.property
-  have e (p : Plane) : evalCut f p = u*p 0 + v*p 1 + w := he (complexToPlane.symm p)
+  obtain ⟨u,v,w,e⟩ := cut_form f
   simp only [e,PiLp.add_apply,PiLp.smul_apply,smul_eq_mul]
   linear_combination -w * h
 

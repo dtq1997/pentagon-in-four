@@ -1,4 +1,8 @@
-import OddFour.Copies
+module
+
+public import OddFour.Copies
+
+@[expose] public section
 
 /-! The finite copy alternative in the original vertex set. -/
 open Set SimpleGraph

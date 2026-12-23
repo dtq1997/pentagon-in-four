@@ -1,4 +1,8 @@
-import OddFour.Closure
+module
+
+public import OddFour.Criterion
+
+@[expose] public section
 
 /-! The separate case n = 3. All four copies are obtained by the three
 translations and a half-turn in the midpoint dissection. -/
@@ -9,7 +13,6 @@ namespace Triangle
 
 def region (a b c : Plane) := convexHull ℝ ({a,b,c} : Set Plane)
 def half (x : Plane) := (1/2 : ℝ) • x
-def mid (x y : Plane) := half (x + y)
 
 theorem region_polygonal {a b c : Plane} (h : 0 < planeSide a b c) :
     Polygonal (region a b c) := by
@@ -54,16 +57,19 @@ theorem side_half (a b c : Plane) :
   simp only [planeSide,planeDet,half,plane_sub_apply,plane_smul_apply]
   ring
 
-theorem small_iff {a b c : Plane} (h : 0 < planeSide a b c) (x : Plane) :
+private theorem half_add_self (v : Plane) : half v + half v = v := by
+  rw [half,← add_smul, show (1/2 : ℝ) + 1/2 = 1 by norm_num, one_smul]
+
+open scoped Pointwise in
+theorem small_iff (a b c x : Plane) :
     x ∈ region (half a) (half b) (half c) ↔ x + x ∈ region a b c := by
-  have h' : 0 < planeSide (half a) (half b) (half c) := by rw [side_half]; positivity
-  have hx : half (x+x) = x := by
-    apply Pentagon.Plane.ext <;> simp [half] <;> ring
-  rw [region_iff h', region_iff h]
-  have hside (u v : Plane) : planeSide (half u) (half v) x = planeSide u v (x+x) / 4 := by
-    simpa only [hx] using side_half u v (x+x)
-  simp only [hside]
-  constructor <;> rintro ⟨h₁,h₂,h₃⟩ <;> refine ⟨?_,?_,?_⟩ <;> linarith
+  have he : region (half a) (half b) (half c) = half '' region a b c := by
+    change _ = (1/2 : ℝ) • convexHull ℝ ({a,b,c} : Set Plane)
+    rw [← convexHull_smul,Set.smul_set_insert,Set.smul_set_insert,Set.smul_set_singleton]
+    rfl
+  rw [he, Set.mem_image]
+  exact ⟨fun ⟨y,hy,hx⟩ => by rw [← hx,half_add_self]; exact hy,
+    fun hx => ⟨_,hx,by rw [half,smul_add]; exact half_add_self x⟩⟩
 
 def corner (v : Plane) : Plane ≃ᵢ Plane := IsometryEquiv.constVAdd (half v)
 def middle (a b c : Plane) : Plane ≃ᵢ Plane :=
@@ -72,63 +78,33 @@ def middle (a b c : Plane) : Plane ≃ᵢ Plane :=
 def maps (a b c : Plane) : Fin 4 → (Plane ≃ᵢ Plane) :=
   ![corner a, corner b, corner c, middle a b c]
 
-theorem corner_iff {a b c : Plane} (h : 0 < planeSide a b c) (x v : Plane) :
+theorem corner_iff (a b c : Plane) (x v : Plane) :
     x ∈ corner v '' region (half a) (half b) (half c) ↔
     x+x-v ∈ region a b c := by
-  constructor
-  · rintro ⟨y,hy,rfl⟩
-    change (half v + y) + (half v + y) - v ∈ region a b c
-    rw [show (half v + y) + (half v + y) - v = y+y by
-      apply Pentagon.Plane.ext <;> simp [half] <;> ring]
-    exact (small_iff h y).mp hy
-  · intro hx
-    refine ⟨x - half v, (small_iff h _).mpr ?_, ?_⟩
-    · rwa [show x - half v + (x - half v) = x+x-v by
-        apply Pentagon.Plane.ext <;> simp [half] <;> ring]
-    · change half v + (x - half v) = x
-      abel
+  obtain ⟨y,rfl⟩ := (corner v).surjective x
+  simp only [Set.mem_image, (corner v).injective.eq_iff, exists_eq_right, small_iff]
+  change _ ↔ half v + y + (half v + y) - v ∈ region a b c
+  rw [add_add_add_comm,half_add_self,add_sub_cancel_left]
 
-theorem middle_iff {a b c : Plane} (h : 0 < planeSide a b c) (x : Plane) :
+theorem middle_iff (a b c : Plane) (x : Plane) :
     x ∈ middle a b c '' region (half a) (half b) (half c) ↔
     a+b+c-(x+x) ∈ region a b c := by
-  constructor
-  · rintro ⟨y,hy,rfl⟩
-    change a+b+c-(half (a+b+c) + -y + (half (a+b+c) + -y)) ∈ region a b c
-    rw [show a+b+c-(half (a+b+c) + -y + (half (a+b+c) + -y)) = y+y by
-      apply Pentagon.Plane.ext <;> simp [half] <;> ring]
-    exact (small_iff h y).mp hy
-  · intro hx
-    refine ⟨half (a+b+c) - x, (small_iff h _).mpr ?_, ?_⟩
-    · rwa [show half (a+b+c) - x + (half (a+b+c) - x) = a+b+c-(x+x) by
-        apply Pentagon.Plane.ext <;> simp [half] <;> ring]
-    · change half (a+b+c) + -(half (a+b+c) - x) = x
-      abel
-
+  obtain ⟨y,rfl⟩ := (middle a b c).surjective x
+  simp only [Set.mem_image, (middle a b c).injective.eq_iff, exists_eq_right, small_iff]
+  let v := a+b+c
+  change _ ↔ v - (half v + -y + (half v + -y)) ∈ region a b c
+  rw [add_add_add_comm (half v),half_add_self,← neg_add,← sub_eq_add_neg,sub_sub_cancel]
 
 private theorem side_corner (u v x w : Plane) :
     planeSide u v (x+x-w) = 2*planeSide u v x - planeSide u v w := by
-  simp only [planeSide, planeDet, plane_add_apply, plane_sub_apply]
+  simp only [planeSide_eq, map_sub, map_add]
   ring
 
 private theorem side_center (u v a b c x : Plane) :
     planeSide u v (a+b+c-(x+x)) =
     planeSide u v a + planeSide u v b + planeSide u v c - 2 * planeSide u v x := by
-  simp only [planeSide, planeDet, plane_add_apply, plane_sub_apply]
+  simp only [planeSide_eq, map_sub, map_add]
   ring
-
-private theorem side_mid (a b c x : Plane) :
-    4 * planeSide (mid a b) (mid a c) x = 2 * planeSide b c x - planeSide a b c := by
-  simp only [planeSide, planeDet, mid, half, plane_smul_apply, plane_add_apply, plane_sub_apply]
-  ring
-
-private theorem mid_ne {a b c : Plane} (h : 0 < planeSide a b c) :
-    mid a b ≠ mid a c := by
-  intro e
-  have hh := side_mid a b c b
-  rw [e, planeSide_self_left] at hh
-  have h0 : planeSide (mid a c) (mid a c) b = 0 := by simp [planeSide,planeDet]
-  rw [h0] at hh
-  linarith
 
 def generic (a b c : Plane) : Set Plane :=
   {x | 2 * planeSide b c x ≠ planeSide a b c ∧
@@ -136,22 +112,20 @@ def generic (a b c : Plane) : Set Plane :=
        2 * planeSide a b x ≠ planeSide a b c}
 
 theorem dense_generic {a b c : Plane} (h : 0 < planeSide a b c) : Dense (generic a b c) := by
-  have hb := (planeSide_cycle a b c).symm
-  have hc := (planeSide_cycle b c a).symm.trans hb
-  rw [dense_iff_inter_open]
-  intro U hu hn
-  obtain ⟨x,hx,hlines⟩ := exists_mem_open_avoiding_lines
-      [(mid a b,mid a c),(mid b c,mid b a),(mid c a,mid c b)] (by
-        simp only [List.forall_mem_cons]
-        exact ⟨mid_ne h, mid_ne (hb.symm ▸ h), mid_ne (hc.symm ▸ h), by simp⟩) hu hn
-  simp only [List.forall_mem_cons] at hlines
-  obtain ⟨ha,hb',hc',_⟩ := hlines
-  refine ⟨x, hx, ?_, ?_, ?_⟩
-  · intro e; apply ha; linarith [side_mid a b c x]
-  · intro e; apply hb'; linarith [side_mid b c a x]
-  · intro e; apply hc'; linarith [side_mid c a b x]
+  let good (u v : Plane) := {x | 2 * planeSide u v x ≠ planeSide a b c}
+  have ho (u v) : IsOpen (good u v) :=
+    isOpen_ne_fun (continuous_const.mul (continuous_planeSide u v)) continuous_const
+  have hd (u v) : Dense (good u v) := by
+    apply dense_iff_inter_open.mpr
+    intro U hu hn
+    by_contra hnone
+    have he : ∀ x ∈ U, planeSide u v x = planeSide a b c / 2 := by
+      intro x hx
+      have hx' : 2 * planeSide u v x = planeSide a b c := not_not.mp fun e => hnone ⟨x,hx,e⟩
+      exact (eq_div_iff two_ne_zero).mpr ((mul_comm ..).trans hx')
+    exact (half_pos h).ne ((side_constant hu hn he u).symm.trans (planeSide_self_left ..)).symm
+  exact (hd b c).inter_of_isOpen_left ((hd c a).inter_of_isOpen_left (hd a b) (ho c a)) (ho b c)
 
-set_option maxHeartbeats 800000 in
 private theorem weights (p : Fin 4 → Prop) (x y z d : ℝ) (h : 0 < d) (hs : x+y+z=d)
     (ha : p 0 ↔ 0 ≤ 2*x-d ∧ 0 ≤ 2*y ∧ 0 ≤ 2*z)
     (hb : p 1 ↔ 0 ≤ 2*x ∧ 0 ≤ 2*y-d ∧ 0 ≤ 2*z)
@@ -159,28 +133,25 @@ private theorem weights (p : Fin 4 → Prop) (x y z d : ℝ) (h : 0 < d) (hs : x
     (hm : p 3 ↔ 0 ≤ d-2*x ∧ 0 ≤ d-2*y ∧ 0 ≤ d-2*z)
     (hx : 2*x ≠ d) (hy : 2*y ≠ d) (hz : 2*z ≠ d) :
     ((0 ≤ x ∧ 0 ≤ y ∧ 0 ≤ z) ↔ ∃ i, p i) ∧ ∀ i j, p i → p j → i=j := by
-  have cases4 (i : Fin 4) : i=0 ∨ i=1 ∨ i=2 ∨ i=3 := by omega
-  constructor
-  · constructor
-    · rintro ⟨u,v,w⟩
-      by_cases h₀ : d ≤ 2*x
-      · exact ⟨0,ha.mpr ⟨by linarith, by linarith, by linarith⟩⟩
-      by_cases h₁ : d ≤ 2*y
-      · exact ⟨1,hb.mpr ⟨by linarith, by linarith, by linarith⟩⟩
-      by_cases h₂ : d ≤ 2*z
-      · exact ⟨2,hc.mpr ⟨by linarith, by linarith, by linarith⟩⟩
-      exact ⟨3,hm.mpr ⟨by linarith, by linarith, by linarith⟩⟩
-    · rintro ⟨i,hi⟩
-      rcases cases4 i with rfl|rfl|rfl|rfl <;> simp only [ha,hb,hc,hm] at hi <;>
-        obtain ⟨u,v,w⟩ := hi <;> exact ⟨by linarith, by linarith, by linarith⟩
-  · intro i j hi hj
-    rcases cases4 i with rfl|rfl|rfl|rfl <;> rcases cases4 j with rfl|rfl|rfl|rfl <;> try rfl
-    all_goals
-      simp only [ha,hb,hc,hm] at hi hj
-      obtain ⟨u,v,w⟩ := hi
-      obtain ⟨u₂,v₂,w₂⟩ := hj
-      exfalso
-      first | apply hx; linarith | apply hy; linarith | apply hz; linarith
+  -- A corner owns the point if its weight exceeds half. Otherwise the centre does.
+  let owner : Fin 4 := if d ≤ 2*x then 0 else if d ≤ 2*y then 1 else if d ≤ 2*z then 2 else 3
+  have cover : 0 ≤ x ∧ 0 ≤ y ∧ 0 ≤ z → p owner := by
+    rintro ⟨u,v,w⟩
+    have a := mul_nonneg zero_le_two u
+    have b := mul_nonneg zero_le_two v
+    have c := mul_nonneg zero_le_two w
+    unfold owner
+    split_ifs with h₁ h₂ h₃
+    · exact ha.mpr ⟨sub_nonneg.mpr h₁,b,c⟩
+    · exact hb.mpr ⟨a,sub_nonneg.mpr h₂,c⟩
+    · exact hc.mpr ⟨a,b,sub_nonneg.mpr h₃⟩
+    · exact hm.mpr ⟨sub_nonneg.mpr (le_of_not_ge h₁),sub_nonneg.mpr (le_of_not_ge h₂),
+        sub_nonneg.mpr (le_of_not_ge h₃)⟩
+  have locate (i : Fin 4) (hi : p i) : (0 ≤ x ∧ 0 ≤ y ∧ 0 ≤ z) ∧ i = owner := by
+    have cases4 : ∀ i : Fin 4, i=0 ∨ i=1 ∨ i=2 ∨ i=3 := by decide
+    rcases cases4 i with rfl|rfl|rfl|rfl <;> unfold owner <;> grind
+  exact ⟨⟨fun h => ⟨owner,cover h⟩,fun ⟨i,hi⟩ => (locate i hi).1⟩,
+    fun i j hi hj => (locate i hi).2.trans (locate j hj).2.symm⟩
 
 theorem dissect {a b c : Plane} (h : 0 < planeSide a b c) :
     Dissects (region a b c) (region (half a) (half b) (half c)) (maps a b c) := by
@@ -194,16 +165,16 @@ theorem dissect {a b c : Plane} (h : 0 < planeSide a b c) :
     refine weights (fun i => x ∈ maps a b c i '' p) _ _ _ _ h (cramer_weights_sum a b c x)
       ?_ ?_ ?_ ?_ hx.1 hx.2.1 hx.2.2
     · change x ∈ corner a '' p ↔ _
-      rw [show x ∈ corner a '' p ↔ _ from corner_iff h x a, region_iff h]
+      rw [show x ∈ corner a '' p ↔ _ from corner_iff a b c x a, region_iff h]
       simp only [side_corner, planeSide_self_left, planeSide_self_right, hb, sub_zero]
     · change x ∈ corner b '' p ↔ _
-      rw [show x ∈ corner b '' p ↔ _ from corner_iff h x b, region_iff h]
+      rw [show x ∈ corner b '' p ↔ _ from corner_iff a b c x b, region_iff h]
       simp only [side_corner, planeSide_self_left, planeSide_self_right, hc, sub_zero]
     · change x ∈ corner c '' p ↔ _
-      rw [show x ∈ corner c '' p ↔ _ from corner_iff h x c, region_iff h]
+      rw [show x ∈ corner c '' p ↔ _ from corner_iff a b c x c, region_iff h]
       simp only [side_corner, planeSide_self_left, planeSide_self_right, sub_zero]
     · change x ∈ middle a b c '' p ↔ _
-      rw [show x ∈ middle a b c '' p ↔ _ from middle_iff h x, region_iff h]
+      rw [show x ∈ middle a b c '' p ↔ _ from middle_iff a b c x, region_iff h]
       simp only [side_center, planeSide_self_left, planeSide_self_right, hb, hc, add_zero, zero_add]
   exact dissects_of_dense (region_polygonal (by rw [side_half]; positivity))
     (region_polygonal h).closed (region_polygonal h).closure_interior (dense_generic h)
@@ -222,15 +193,8 @@ theorem three : Four 3 := by
       · exact ⟨0,rfl⟩
       · exact ⟨1,rfl⟩
       · exact ⟨2,rfl⟩
-  have h : 0 < planeSide (vertex 3 0) (vertex 3 1) (vertex 3 2) := by
-    have h₁ : 2 * Real.pi / 3 = Real.pi - Real.pi / 3 := by ring
-    have h₂ : 2 * Real.pi * 2 / 3 = 2 * Real.pi - (2 * Real.pi / 3) := by ring
-    norm_num [vertex, planeSide, planeDet, plane_sub_apply, h₂, Real.cos_two_pi_sub,
-      Real.sin_two_pi_sub, h₁, Real.cos_pi_sub, Real.sin_pi_sub, Real.sin_pi_div_three,
-      Real.cos_pi_div_three]
-    linarith [Real.sqrt_pos_of_pos (show (0:ℝ) < 3 by norm_num)]
   unfold Four polygon
   rw [hr]
-  exact ⟨_,_,Triangle.dissect h⟩
+  exact ⟨_,_,Triangle.dissect (neighbor_orientation (n := 3) le_rfl)⟩
 
 end OddFour

@@ -1,4 +1,8 @@
-import RegThree.Layout
+module
+
+public import RegThree.Layout
+
+@[expose] public section
 
 noncomputable section
 /-! Pull the whole regular frame, and either ray of a corner, back to the model. -/

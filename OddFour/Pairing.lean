@@ -1,4 +1,8 @@
-import OddFour.Arc
+module
+
+public import OddFour.Arc
+
+@[expose] public section
 
 /-! `finite.md` lines 69–78. One round on each circle, as a function of the
 set D of positive points still demanding a mate. If both ends of the unique

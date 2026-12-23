@@ -1,4 +1,8 @@
-import OddFour.Window
+module
+
+public import OddFour.Window
+
+@[expose] public section
 
 /-! Finite tables of local changes. A table row records all four source
 bits even at a boundary vertex. A flip must be internal and must agree at

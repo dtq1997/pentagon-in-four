@@ -1,12 +1,18 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Affine.Isometry
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Convex.Combination
+module
+
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Analysis.Complex.Isometry
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Affine.Isometry
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Convex.Combination
+
+@[expose] public section
 
 /-! Plane lemmas adapted from pentagon-in-four/Pentagon/Geometry.lean.
-Only general Euclidean geometry is needed by OddFour. The centroid uses
-the affine identity; density off a line uses coordinate directions. -/
+Only general Euclidean geometry is needed by OddFour. Affine maps are determined
+on any set with nonempty interior. -/
 
 namespace Pentagon
 
@@ -42,19 +48,7 @@ theorem plane_dist_sq (p q : Plane) : dist p q ^ 2 = (p 0 - q 0) ^ 2 + (p 1 - q 
   rfl
 
 /-- Canonical `ℝ`-linear isometric equivalence `ℂ ≃ₗᵢ[ℝ] Plane` (`z ↦ (z.re, z.im)`). -/
-noncomputable def complexToPlane : ℂ ≃ₗᵢ[ℝ] Plane where
-  toFun z := !₂[z.re, z.im]
-  map_add' z w := by apply Plane.ext <;> simp
-  map_smul' r z := by apply Plane.ext <;> simp
-  invFun p := ⟨p 0, p 1⟩
-  left_inv z := Complex.ext rfl rfl
-  right_inv p := by apply Plane.ext <;> rfl
-  norm_map' z := by
-    refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ?_
-    dsimp
-    rw [plane_norm_sq, Complex.sq_norm, Complex.normSq_apply]
-    dsimp
-    ring
+noncomputable def complexToPlane : ℂ ≃ₗᵢ[ℝ] Plane := Complex.orthonormalBasisOneI.repr
 
 @[simp] theorem complexToPlane_apply_zero (z : ℂ) : complexToPlane z 0 = z.re := rfl
 @[simp] theorem complexToPlane_apply_one (z : ℂ) : complexToPlane z 1 = z.im := rfl
@@ -66,6 +60,24 @@ def planeDet (u v : Plane) : ℝ :=
 /-- Signed 2D orientation determinant `det(b - a, c - a)` on `Plane`. -/
 def planeSide (a b c : Plane) : ℝ :=
   planeDet (b - a) (c - a)
+
+/-- With the first vector fixed, the determinant is linear. -/
+noncomputable def detForm (v : Plane) : Plane →ₗ[ℝ] ℝ :=
+  v 0 • (EuclideanSpace.proj 1).toLinearMap - v 1 • (EuclideanSpace.proj 0).toLinearMap
+
+theorem planeSide_eq (a b x : Plane) : planeSide a b x = detForm (b-a) x - detForm (b-a) a :=
+  map_sub (detForm (b-a)) x a
+
+/-- A level set containing an open set is the entire plane. -/
+theorem side_constant {a b : Plane} {c : ℝ} {s : Set Plane} (hs : IsOpen s) (hne : s.Nonempty)
+    (h : ∀ x ∈ s, planeSide a b x = c) (y : Plane) : planeSide a b y = c := by
+  let L := detForm (b-a)
+  have he : L.toAffineMap = AffineMap.const ℝ Plane (c + L a) := by
+    apply AffineMap.ext_on (hs.affineSpan_eq_top hne)
+    intro x hx
+    exact sub_eq_iff_eq_add.mp ((planeSide_eq a b x).symm.trans (h x hx))
+  rw [planeSide_eq,sub_eq_iff_eq_add]
+  exact DFunLike.congr_fun he y
 
 theorem continuous_planeSide (a b : Plane) : Continuous (fun x : Plane => planeSide a b x) := by
   unfold planeSide planeDet
@@ -91,62 +103,32 @@ theorem planeSide_self_right (a b : Plane) : planeSide a b b = 0 := by
   simp only [planeSide, planeDet, plane_sub_apply]
   ring
 
-/-- Orthogonal rotation of `Plane` counterclockwise by angle `θ` around the origin. -/
-noncomputable def linearRotate (θ : ℝ) : Plane ≃ₗᵢ[ℝ] Plane where
-  toFun p := !₂[Real.cos θ * p 0 - Real.sin θ * p 1, Real.sin θ * p 0 + Real.cos θ * p 1]
-  map_add' p q := by apply Plane.ext <;> simp <;> ring
-  map_smul' r p := by apply Plane.ext <;> simp <;> ring
-  invFun p := !₂[Real.cos θ * p 0 + Real.sin θ * p 1, -Real.sin θ * p 0 + Real.cos θ * p 1]
-  left_inv p := by
-    have hcs : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
-    apply Plane.ext
-    · simp; linear_combination (p 0) * hcs
-    · simp; linear_combination (p 1) * hcs
-  right_inv p := by
-    have hcs : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
-    apply Plane.ext
-    · simp; linear_combination (p 0) * hcs
-    · simp; linear_combination (p 1) * hcs
-  norm_map' p := by
-    have hcs : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
-    refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ?_
-    dsimp
-    rw [plane_norm_sq, plane_norm_sq]
-    dsimp
-    linear_combination (p 0 ^ 2 + p 1 ^ 2) * hcs
+/-- Transport complex multiplication and conjugation through the orthonormal basis. -/
+noncomputable def linearRotate (θ : ℝ) : Plane ≃ₗᵢ[ℝ] Plane :=
+  (complexToPlane.symm.trans (rotation (Circle.exp θ))).trans complexToPlane
 
-@[simp]
-theorem linearRotate_apply_zero (θ : ℝ) (p : Plane) :
-    linearRotate θ p 0 = Real.cos θ * p 0 - Real.sin θ * p 1 := rfl
+theorem linearRotate_complex (θ : ℝ) (z : ℂ) :
+    linearRotate θ (complexToPlane z) = complexToPlane (Complex.exp (θ * Complex.I) * z) := by
+  simp only [linearRotate, LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.symm_apply_apply,
+    rotation_apply, Circle.coe_exp]
 
-@[simp]
-theorem linearRotate_apply_one (θ : ℝ) (p : Plane) :
-    linearRotate θ p 1 = Real.sin θ * p 0 + Real.cos θ * p 1 := rfl
+@[simp] theorem linearRotate_apply_zero (θ : ℝ) (p : Plane) :
+    linearRotate θ p 0 = Real.cos θ * p 0 - Real.sin θ * p 1 := by
+  obtain ⟨z,rfl⟩ := complexToPlane.surjective p
+  simp [linearRotate_complex, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+
+@[simp] theorem linearRotate_apply_one (θ : ℝ) (p : Plane) :
+    linearRotate θ p 1 = Real.sin θ * p 0 + Real.cos θ * p 1 := by
+  obtain ⟨z,rfl⟩ := complexToPlane.surjective p
+  simp [linearRotate_complex, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, add_comm]
 
 theorem linearRotate_add (θ₁ θ₂ : ℝ) (p : Plane) :
     linearRotate θ₁ (linearRotate θ₂ p) = linearRotate (θ₁ + θ₂) p := by
-  apply Plane.ext <;> simp [Real.cos_add, Real.sin_add] <;> ring
+  obtain ⟨z,rfl⟩ := complexToPlane.surjective p
+  simp only [linearRotate_complex, Complex.ofReal_add, add_mul, Complex.exp_add, mul_assoc]
 
-/-- Reflection across the symmetry axis `(x, y) ↦ (x, -y)`. -/
-noncomputable def reflectLinear : Plane ≃ₗᵢ[ℝ] Plane where
-  toFun p := !₂[p 0, -p 1]
-  map_add' p q := by
-    apply Plane.ext
-    · simp
-    · simp; ring
-  map_smul' r p := by
-    apply Plane.ext
-    · simp
-    · simp
-  invFun p := !₂[p 0, -p 1]
-  left_inv p := by apply Plane.ext <;> simp
-  right_inv p := by apply Plane.ext <;> simp
-  norm_map' p := by
-    refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ?_
-    dsimp
-    rw [plane_norm_sq, plane_norm_sq]
-    dsimp
-    ring
+noncomputable def reflectLinear : Plane ≃ₗᵢ[ℝ] Plane :=
+  (complexToPlane.symm.trans Complex.conjLIE).trans complexToPlane
 
 noncomputable def reflectAffine : Plane ≃ᵃⁱ[ℝ] Plane :=
   reflectLinear.toAffineIsometryEquiv
@@ -155,8 +137,19 @@ noncomputable def reflectAffine : Plane ≃ᵃⁱ[ℝ] Plane :=
 noncomputable def reflectIsometry : Plane ≃ᵢ Plane :=
   reflectAffine.toIsometryEquiv
 
-@[simp] theorem reflectIsometry_apply_zero (p : Plane) : reflectIsometry p 0 = p 0 := rfl
-@[simp] theorem reflectIsometry_apply_one (p : Plane) : reflectIsometry p 1 = -p 1 := rfl
+open scoped ComplexConjugate in
+theorem reflectIsometry_complex (z : ℂ) :
+    reflectIsometry (complexToPlane z) = complexToPlane (conj z) := by
+  change complexToPlane (conj (complexToPlane.symm (complexToPlane z))) = _
+  rw [LinearIsometryEquiv.symm_apply_apply]
+
+@[simp] theorem reflectIsometry_apply_zero (p : Plane) : reflectIsometry p 0 = p 0 := by
+  obtain ⟨z,rfl⟩ := complexToPlane.surjective p
+  rw [reflectIsometry_complex]; rfl
+
+@[simp] theorem reflectIsometry_apply_one (p : Plane) : reflectIsometry p 1 = -p 1 := by
+  obtain ⟨z,rfl⟩ := complexToPlane.surjective p
+  rw [reflectIsometry_complex]; rfl
 
 theorem reflectIsometry_involutive (p : Plane) :
     reflectIsometry (reflectIsometry p) = p := by
@@ -179,10 +172,8 @@ theorem planeSide_affine_comb3 (A B p₀ p₁ p₂ : Plane) (c₀ c₁ c₂ : �
     (hsum : c₀ + c₁ + c₂ = 1) :
     planeSide A B (c₀ • p₀ + c₁ • p₁ + c₂ • p₂) =
       c₀ * planeSide A B p₀ + c₁ * planeSide A B p₁ + c₂ * planeSide A B p₂ := by
-  have hc2 : c₂ = 1 - c₀ - c₁ := by linarith
-  subst hc2
-  simp only [planeSide, planeDet, plane_sub_apply, plane_add_apply, plane_smul_apply]
-  ring
+  simp only [planeSide_eq,map_add,map_smul,smul_eq_mul]
+  linear_combination detForm (B-A) A * hsum
 
 theorem planeSide_nonneg_on_convexHull {S : Set Plane} (A B : Plane)
     (hS : ∀ p ∈ S, 0 ≤ planeSide A B p) :
@@ -265,21 +256,11 @@ theorem open_inter_compl_line_nonempty {V : Set Plane} (hV : IsOpen V) (hne : V.
   have hopen_line : IsOpen {y : Plane | planeSide A B y ≠ 0} :=
     isOpen_ne_fun (continuous_planeSide A B) continuous_const
   refine ⟨hV.inter hopen_line, ?_⟩
-  rcases hne with ⟨x₀, hx₀⟩
   by_contra h
-  have hz (x : Plane) (hx : x ∈ V) : planeSide A B x = 0 :=
-    Classical.byContradiction fun he => h ⟨x,hx,he⟩
+  have hz := side_constant (a := A) (b := B) (c := 0) hV hne fun x hx =>
+    not_not.mp fun he => h ⟨x,hx,he⟩
   have perp (v : Plane) : planeDet (B-A) v = 0 := by
-    have hc : Continuous (fun t : ℝ => x₀ + t • v) := by fun_prop
-    have ht : ∀ᶠ t : ℝ in nhds 0, x₀ + t • v ∈ V :=
-      hc.continuousAt (hV.mem_nhds (by simpa using hx₀))
-    obtain ⟨t,hv,ht'⟩ := ((ht.filter_mono nhdsWithin_le_nhds).and
-      (show ∀ᶠ t in nhdsWithin (0:ℝ) (Set.Ioi 0), 0 < t from self_mem_nhdsWithin)).exists
-    apply (mul_eq_zero.mp (show t * planeDet (B-A) v = 0 from ?_)).resolve_left ht'.ne'
-    have hs := hz _ hv
-    have h₀ := hz _ hx₀
-    simp only [planeSide,planeDet,plane_sub_apply,plane_add_apply,plane_smul_apply] at hs h₀ ⊢
-    linear_combination hs - h₀
+    simpa only [planeSide,add_sub_cancel_left] using hz (A+v)
   apply hAB
   apply Plane.ext
   · symm; simpa [planeDet,sub_eq_zero] using perp !₂[0,1]

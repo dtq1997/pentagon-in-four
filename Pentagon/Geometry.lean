@@ -1,5 +1,9 @@
-import Pentagon.Plane
-import Pentagon.Algebra
+module
+
+public import Pentagon.Plane
+public import Pentagon.Algebra
+
+@[expose] public section
 
 /-!
 # Real Euclidean Plane Geometry, Concrete Regular Pentagon, and Euclidean Isometries
@@ -280,15 +284,12 @@ theorem isClosed_regularPentagon : IsClosed regularPentagon :=
 
 theorem reflect_evalPoint (w : QPoint) :
     reflectAffine (evalPoint w) = evalPoint (qReflect w) := by
+  change reflectIsometry (evalPoint w) = _
   apply Plane.ext
-  · simp only [reflectAffine, LinearIsometryEquiv.coe_toAffineIsometryEquiv, reflectLinear,
-      LinearIsometryEquiv.coe_mk, LinearEquiv.coe_mk, LinearMap.coe_mk, AddHom.coe_mk,
-      evalPoint, qReflect, vec2_zero, evalZTau_def,
+  · simp only [reflectIsometry_apply_zero, evalPoint, qReflect, vec2_zero, evalZTau_def,
       Int.cast_add, Int.cast_sub, Int.cast_neg]
     linear_combination ((w.q.b : ℝ) / 8) * tau_sq
-  · simp only [reflectAffine, LinearIsometryEquiv.coe_toAffineIsometryEquiv, reflectLinear,
-      LinearIsometryEquiv.coe_mk, LinearEquiv.coe_mk, LinearMap.coe_mk, AddHom.coe_mk,
-      evalPoint, qReflect, vec2_one, evalZTau_def, Int.cast_neg]
+  · simp only [reflectIsometry_apply_one, evalPoint, qReflect, vec2_one, evalZTau_def, Int.cast_neg]
     ring
 
 /-- The rotation center `A = ((1 + cos(4π/5)) / 4, sin(4π/5) / 4)` from `demo.html` & `verify.py`. -/

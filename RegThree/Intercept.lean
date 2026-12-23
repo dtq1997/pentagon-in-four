@@ -1,6 +1,10 @@
-import RegThree.Support
-import RegThree.Bend
-import RegThree.Missing
+module
+
+public import RegThree.Support
+public import RegThree.Bend
+public import RegThree.Missing
+
+@[expose] public section
 
 noncomputable section
 /-! Coordinates on either traversal of a supporting side. -/

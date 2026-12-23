@@ -1,7 +1,11 @@
-import OddFour.Local
-import OddFour.Cycle
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.Tactic.Abel
+module
+
+public import OddFour.Local
+public import OddFour.Cycle
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! `finite.md`, lines 156–168. Two cyclic partitions of the same vertices.
 We work on all pairs `(a,i)`; a ball stays in its own connected component.

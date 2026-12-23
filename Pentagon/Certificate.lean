@@ -1,5 +1,9 @@
-import Pentagon.Core
-import Pentagon.Geometry
+module
+
+public import Pentagon.Core
+public import Pentagon.Geometry
+
+@[expose] public section
 
 /-!
 # Geometric Soundness Theorems for the Dissection Certificate

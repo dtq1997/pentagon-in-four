@@ -1,4 +1,8 @@
-import RegThree.Motion
+module
+
+public import RegThree.Motion
+
+@[expose] public section
 
 noncomputable section
 /-! Number the three copies. A coincidence of a centre and a corner in pulled-back

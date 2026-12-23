@@ -1,4 +1,8 @@
-import OddFour.Upper
+module
+
+public import OddFour.Upper
+
+@[expose] public section
 
 /-! `finite.md` lines 111–114. Add the endpoints of the outer matching and
 of the sector pairs. Transport both endpoints to the upper half-plane. -/

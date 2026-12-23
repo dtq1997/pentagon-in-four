@@ -1,4 +1,8 @@
-import OddFour.March
+module
+
+public import OddFour.March
+
+@[expose] public section
 
 /-! Fold intermediate positions by right translations. At each prefix `g`
 round `g⁻¹ 0` in the fixed input grid; the cost of changing offsets depends

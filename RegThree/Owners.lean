@@ -1,4 +1,8 @@
-import RegThree.Marks
+module
+
+public import RegThree.Marks
+
+@[expose] public section
 
 noncomputable section
 /-! One finite permutation for each rotated grid. There is no angle-sum argument. -/

@@ -1,5 +1,9 @@
-import RegThree.Layout
-import RegThree.Partner
+module
+
+public import RegThree.Layout
+public import RegThree.Partner
+
+@[expose] public section
 
 noncomputable section
 /-! Conjugate the literal problem to the complex plane. -/
@@ -37,32 +41,16 @@ theorem separate (hn : 5 ≤ n) (h3 : ¬3 ∣ n) : L.Separate := by
   exact no_partner hn h3 L.full hx ht _ (L.rel_part k i)
 end Layout
 
-private theorem plane_ext {u v : Plane} (h : u 0 = v 0) (h' : u 1 = v 1) : u = v := by
-  ext i; fin_cases i
-  · exact h
-  · exact h'
-
-/-- The same coordinates as in the four-piece problem, without importing it. -/
-def coords : Plane ≃ᵢ ℂ where
-  toFun p := ⟨p 0,p 1⟩
-  invFun z := !₂[z.re,z.im]
-  left_inv _ := plane_ext rfl rfl
-  right_inv _ := Complex.ext rfl rfl
-  isometry_toFun := by
-    apply Isometry.of_dist_eq
-    intro p q
-    refine (sq_eq_sq₀ dist_nonneg dist_nonneg).mp ?_
-    rw [dist_eq_norm,dist_eq_norm,EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_two,← normSq_eq_norm_sq,normSq_apply]
-    simp only [sub_re,sub_im,PiLp.sub_apply]
-    ring
+/-- Coordinates in the real orthonormal basis (1, i). -/
+def coords : Plane ≃ᵢ ℂ := Complex.orthonormalBasisOneI.repr.symm.toIsometryEquiv
 
 variable {n : ℕ} {P : Set Plane}
 
 theorem coords_vertex (i : Fin n) : coords (vertex n i) = root n ^ i.val := by
   rw [root_pow,cis,step,show (i.val:ℝ)*(2*Real.pi/n) = 2*Real.pi*i.val/n by ring]
-  apply Complex.ext
-  · rw [exp_ofReal_mul_I_re]; rfl
-  · rw [exp_ofReal_mul_I_im]; rfl
+  change Complex.orthonormalBasisOneI.repr.symm _ = _
+  rw [Complex.orthonormalBasisOneI_repr_symm_apply,exp_mul_I,← ofReal_cos,← ofReal_sin]
+  rfl
 
 theorem coords_polygon (hn : 0 < n) : coords '' polygon n = frame n 1 := by
   let : NeZero n := ⟨hn.ne'⟩

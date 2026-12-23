@@ -1,6 +1,10 @@
-import OddFour
-import RegularPolygon.Even
-import RegularPolygon.Similarity
+module
+
+public import OddFour
+public import RegularPolygon.Even
+public import RegularPolygon.Similarity
+
+@[expose] public section
 
 /-!
 # Every regular polygon can be divided into four congruent parts

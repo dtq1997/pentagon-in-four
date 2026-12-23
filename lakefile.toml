@@ -1,7 +1,6 @@
 name = "pentagon"
 version = "0.1.0"
 defaultTargets = ["RegularPolygon", "Pentagon"]
-allowNonModules = true
 
 [[require]]
 name = "mathlib"
@@ -19,3 +18,7 @@ name = "RegularPolygon"
 
 [[lean_lib]]
 name = "RegThree"
+
+[[lean_lib]]
+name = "Palomar"
+globs = ["Palomar.**"]

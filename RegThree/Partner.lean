@@ -1,5 +1,9 @@
-import RegThree.Exterior
-import RegThree.Inverse
+module
+
+public import RegThree.Exterior
+public import RegThree.Inverse
+
+@[expose] public section
 
 noncomputable section
 /-! Both orientation classes. The signs act on frames, not on coefficients. -/

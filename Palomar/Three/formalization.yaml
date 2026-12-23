@@ -1,0 +1,82 @@
+version: v0.4
+
+project:
+  name: "Dissection of Regular Polygons into Three Congruent Parts"
+  description: >-
+    A regular n-gon (n ≥ 3) can be divided into three congruent parts if and only if n
+    = 4 or 3 divides n. Each part is the image under one plane isometry of a fixed
+    nonempty finite union of closed convex polygons with nonempty interior. The parts
+    have union equal to the polygon and pairwise disjoint interiors, with reflections,
+    disconnected parts, and shared boundaries allowed.
+  authors: ["Qian Tang"]
+  responsible_maintainers: ["Qian Tang"]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.MG]
+  msc2020: [52B45, 52C20]
+
+status:
+  scope: >-
+    The result covers every integer n ≥ 3, positive circumradius, and planar placement,
+    with parts restricted to nonempty finite unions of closed convex polygons with
+    nonempty interior. The other result in the repository is checked separately.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: regularPolygon_three_congruent_dissection_iff_of_similarity
+      file: RegularPolygon/Three.lean
+      comparator_config: Palomar/Three/comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    The closed regular polygon is the convex hull of the nth roots of unity,
+    scaled by a positive radius and moved by a plane isometry. Each polygon
+    in the finite union is represented by a finite convex hull with nonempty
+    interior. No connectedness is required.
+
+sources:
+  - title: "Dissection of Regular Polygons into Three Congruent Parts"
+    authors: ["Qian Tang"]
+    id: "https://github.com/dtq1997/regular-polygons-in-four/blob/32bd0b42ad8bc43bad035909a7f729e025ee945c/RegularPolygon/Three.lean"
+    type: original-proof
+    relationship: other
+    note: >-
+      This result was developed in this Lean project. Its novelty in the
+      literature is unknown.
+  - title: "正多边形能被四等分"
+    authors: ["Qian Tang"]
+    id: "https://chaoli.club/index.php/12478"
+    type: web discussion
+    relationship: other
+    note: >-
+      Proposition 2 in the author's announcement states the same result
+      and gives the definition of dissection used here.
+
+related_formalizations:
+  - id: "https://github.com/dtq1997/regular-polygons-in-four/tree/32bd0b42ad8bc43bad035909a7f729e025ee945c"
+    relationship: supersedes
+    note: >-
+      An earlier version of this proof appears in the same Lean project. The statement
+      is unchanged.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      role: >-
+        Under Qian Tang's direction, AI agents developed mathematical arguments,
+        wrote and revised the Lean proofs, checked the formal statements and
+        prepared the submission. Gemini 4 Carbon High assisted with the English
+        text.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    AI agents checked the statements against the intended definition and
+    reviewed the proofs. The only deliberate proof holes are in the two
+    independent Challenge files. No human peer review is claimed.

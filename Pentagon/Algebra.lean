@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Pentagon.Core
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Pentagon.Core
+
+@[expose] public section
 
 /-!
 # Algebraic Structure of `ℤ[τ]` and Real Trigonometric Bridge

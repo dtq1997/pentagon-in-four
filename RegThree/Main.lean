@@ -1,5 +1,9 @@
-import RegThree.Intercept
-import RegThree.Transfer
+module
+
+public import RegThree.Intercept
+public import RegThree.Transfer
+
+@[expose] public section
 
 namespace RegThree
 

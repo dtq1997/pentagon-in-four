@@ -1,7 +1,11 @@
-import OddFour.Rules
-import Mathlib.Order.Prod.Lex.Basic
-import Mathlib.Order.SuccPred.Archimedean
-import Mathlib.Tactic.FinCases
+module
+
+public import OddFour.Rules
+public import Mathlib.Order.Prod.Lex.Basic
+public import Mathlib.Order.SuccPred.Archimedean
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! `finite.md` lines 232–239. Three colours per motion, regardless of its
 period or displacement. Compare consecutive points in lexicographic order,

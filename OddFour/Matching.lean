@@ -1,4 +1,8 @@
-import OddFour.Simultaneous
+module
+
+public import OddFour.Simultaneous
+
+@[expose] public section
 
 /-! Process each colour once. Choose a multiple of n only after fixing both
 uniform bounds (the location of the exceptional centres and the radius). -/

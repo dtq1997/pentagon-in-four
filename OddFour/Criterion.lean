@@ -1,4 +1,8 @@
-import OddFour.Generic
+module
+
+public import OddFour.Generic
+
+@[expose] public section
 
 /-! §8. A conditional criterion for the prescribed motions, in the unscaled
 polygon. The construction of a polygonal prototype satisfying the count is
@@ -8,10 +12,8 @@ open Set Pentagon
 open scoped Classical
 namespace OddFour
 
-private theorem reflect_vertex_mem {n : ℕ} (i : Fin n) :
-    reflectIsometry (vertex n i) ∈ range (vertex n) := by
-  by_cases hi : i.val = 0
-  · exact ⟨i, by apply Pentagon.Plane.ext <;> simp [vertex, hi]⟩
+private theorem vertex_mirror {n : ℕ} (i : Fin n) (hi : i.val ≠ 0) :
+    vertex n ⟨n - i.val, by omega⟩ = reflectIsometry (vertex n i) := by
   let j : Fin n := ⟨n - i.val, by omega⟩
   have ha : 2 * Real.pi * (j.val : ℝ) / n =
       2 * Real.pi - 2 * Real.pi * (i.val : ℝ) / n := by
@@ -19,13 +21,20 @@ private theorem reflect_vertex_mem {n : ℕ} (i : Fin n) :
     dsimp only [j]
     rw [Nat.cast_sub i.isLt.le]
     field_simp
-  refine ⟨j, ?_⟩
+  change vertex n j = _
   apply Pentagon.Plane.ext <;> simp [vertex, ha, Real.cos_two_pi_sub, Real.sin_two_pi_sub]
+
+private theorem reflect_vertex_mem {n : ℕ} (i : Fin n) :
+    reflectIsometry (vertex n i) ∈ range (vertex n) := by
+  by_cases hi : i.val = 0
+  · exact ⟨i, by apply Pentagon.Plane.ext <;> simp [vertex, hi]⟩
+  exact ⟨_,vertex_mirror i hi⟩
 
 /-- The vertex on the positive axis and its two neighbours span a triangle
 of positive signed area, including when `n = 3`. -/
-theorem polygon_interior_nonempty {n : ℕ} (hn : 3 ≤ n) :
-    (interior (polygon n)).Nonempty := by
+theorem neighbor_orientation {n : ℕ} (hn : 3 ≤ n) :
+    0 < planeSide (vertex n ⟨0, by omega⟩) (vertex n ⟨1, by omega⟩) (vertex n ⟨n-1, by omega⟩) := by
+  rw [vertex_mirror (n := n) ⟨1, by omega⟩ (by simp)]
   have hn₂ : (2 : ℝ) < n := by exact_mod_cast (show 2 < n from hn)
   have hn₀ : (0 : ℝ) < n := by linarith
   have h₀ : 0 < 2 * Real.pi / n := by positivity
@@ -35,11 +44,13 @@ theorem polygon_interior_nonempty {n : ℕ} (hn : 3 ≤ n) :
   have hs := Real.sin_pos_of_pos_of_lt_pi h₀ hπ
   have hc : Real.cos (2 * Real.pi / n) < 1 := by
     simpa using Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl hπ.le h₀
-  refine nonempty_interior_of_triangle
-    (mem_range_self (f := vertex n) ⟨0, by omega⟩)
-    (mem_range_self ⟨1, by omega⟩) (reflect_vertex_mem ⟨1, by omega⟩) ?_
   simp [planeSide, planeDet, vertex]
   linarith [mul_pos (sub_pos.mpr hc) hs]
+
+theorem polygon_interior_nonempty {n : ℕ} (hn : 3 ≤ n) :
+    (interior (polygon n)).Nonempty := by
+  exact nonempty_interior_of_triangle (mem_range_self _) (mem_range_self _) (mem_range_self _)
+    (neighbor_orientation hn)
 
 theorem polygon_closure_interior {n : ℕ} (hn : 3 ≤ n) :
     closure (interior (polygon n)) = polygon n :=
@@ -99,9 +110,9 @@ theorem preimageCount_of_upper {ι : Type*} {L : ι → Plane × Plane}
   have hy : x 1 ≠ 0 := by
     intro e
     apply (hx _ hS).1 hne
-    exact Pentagon.Plane.ext rfl (by simp [e])
+    exact Pentagon.Plane.ext (by simp) (by simp [e])
   rcases lt_or_gt_of_ne hy with hn | hp
-  · have h' := h (reflectIsometry x) (hx.map hS) (neg_pos.mpr hn)
+  · have h' := h (reflectIsometry x) (hx.map hS) (by simpa using hn)
     simpa only [preimageCount_reflect, Set.indicator, reflect_mem_polygon_iff] using h'
   · exact h x hx hp
 

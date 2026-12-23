@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Palomar.Four.Challenge",
+  "solution_module": "RegularPolygon.Four",
+  "theorem_names": [
+    "regularPolygon_four_congruent_dissection_of_similarity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

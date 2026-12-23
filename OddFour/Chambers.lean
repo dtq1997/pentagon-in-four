@@ -1,4 +1,8 @@
-import OddFour.Polytope
+module
+
+public import OddFour.Polytope
+
+@[expose] public section
 
 /-! A finite Boolean rule is locally constant off its walls. Each regular
 point lies inside one of finitely many closed cells on which the same

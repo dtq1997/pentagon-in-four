@@ -1,11 +1,16 @@
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Data.Nat.Periodic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.Basic.Complex.Basic
+module
+
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Data.Nat.Periodic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.Basic.Complex.Basic
+
+@[expose] public section
 
 noncomputable section
 /-! The first nonzero moment: no spectral decomposition is needed. -/

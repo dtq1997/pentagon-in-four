@@ -1,5 +1,9 @@
-import OddFour.Chambers
-import OddFour.Closure
+module
+
+public import OddFour.Chambers
+public import OddFour.Closure
+
+@[expose] public section
 
 /-! Retain the full-dimensional cells, closed up. Boundedness is needed
 only on generic points; the same density argument handles the walls. -/

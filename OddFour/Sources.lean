@@ -1,5 +1,9 @@
-import OddFour.Free
-import OddFour.Six
+module
+
+public import OddFour.Free
+public import OddFour.Six
+
+@[expose] public section
 
 /-! Each incident edge is indexed by a unique original source. The index
 order is the one used in `preimageCount`, including the reversed D direction. -/

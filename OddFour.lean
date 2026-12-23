@@ -1,1 +1,3 @@
-import OddFour.Main
+module
+
+public import OddFour.Main

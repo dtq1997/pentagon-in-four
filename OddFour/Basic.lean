@@ -1,4 +1,8 @@
-import Pentagon.Plane
+module
+
+public import Pentagon.Plane
+
+@[expose] public section
 
 /-!
 The objects in §§1 and 8 of the four-part dissection proof.

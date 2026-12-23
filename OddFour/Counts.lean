@@ -1,4 +1,9 @@
-import OddFour.Boundary
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import OddFour.Boundary
+
+@[expose] public section
 
 /-! The two growth inequalities in `finite.md`, lines 209–231. -/
 open Set SimpleGraph Function

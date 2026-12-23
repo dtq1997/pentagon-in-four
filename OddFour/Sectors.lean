@@ -1,4 +1,8 @@
-import OddFour.Clean
+module
+
+public import OddFour.Clean
+
+@[expose] public section
 
 /-! `finite.md`, lines 102–110. A radial projection to the vertical side
 identifies a sector by minimum real part. Off the tie lines, comparison with

@@ -1,5 +1,9 @@
-import OddFour.Sectors
-import OddFour.Slices
+module
+
+public import OddFour.Sectors
+public import OddFour.Slices
+
+@[expose] public section
 
 /-! Replace the rectangle and reflection steps of `finite.md` lines 102–109
 by one translation pairing per half-sector. The two vertices of the edge

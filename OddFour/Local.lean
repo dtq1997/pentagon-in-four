@@ -1,4 +1,8 @@
-import OddFour.Balls
+module
+
+public import OddFour.Balls
+
+@[expose] public section
 
 /-! Local modification: retain every edge with at least one end outside the ball. -/
 open SimpleGraph Set

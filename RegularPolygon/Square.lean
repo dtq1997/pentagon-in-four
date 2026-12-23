@@ -1,5 +1,9 @@
-import OddFour.Basic
-import RegThree.Basic
+module
+
+public import OddFour.Basic
+public import RegThree.Basic
+
+@[expose] public section
 
 /-! The square with vertices on the coordinate axes has diagonal coordinates
 u = x + y and v = x - y in [-1,1]. Cut the u interval into thirds. -/

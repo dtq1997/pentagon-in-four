@@ -304,7 +304,7 @@ def emit_chunked_trees(root_node, max_chunk=5):
         if node[0] != "leaf" and tree_size(node) > max_chunk:
             body = go(node)
             name = f"bspSub{len(defs)}"
-            defs.append(f"private def {name} : BspTree :=\n  {body}")
+            defs.append(f"def CertificateData.{name} : BspTree :=\n  {body}")
             return name
         return f"({go(node)})" if node[0] == "leaf" else go(node)
 
@@ -338,7 +338,11 @@ def main():
     n_splits, n_leaves = tree_stats(tree)
 
     lines = [
-        "import Pentagon.Core",
+        "module",
+        "",
+        "public import Pentagon.Core",
+        "",
+        "@[expose] public section",
         "",
         "/-!",
         f"# Exact Coordinate Data from `{src_path.name}` and Unified BSP Certificate",
@@ -349,12 +353,18 @@ def main():
         "",
         "namespace Pentagon",
         "",
-        "private abbrev zp := Int.ofNat",
-        "private abbrev zn := Int.negSucc",
-        "private abbrev qp (a b c d : Int) : QPoint := QPoint.mk4 a b c d",
-        "private abbrev ea (i : Nat) (d na nb : Int) : EdgeAlign := ⟨i, d, ⟨na, nb⟩⟩",
-        "private abbrev sp := BspTree.split",
-        "private abbrev lf := BspTree.leaf",
+        "namespace CertificateData",
+        "",
+        "abbrev zp := Int.ofNat",
+        "abbrev zn := Int.negSucc",
+        "abbrev qp (a b c d : Int) : QPoint := QPoint.mk4 a b c d",
+        "abbrev ea (i : Nat) (d na nb : Int) : EdgeAlign := ⟨i, d, ⟨na, nb⟩⟩",
+        "abbrev sp := BspTree.split",
+        "abbrev lf := BspTree.leaf",
+        "",
+        "end CertificateData",
+        "",
+        "open CertificateData",
         "",
         f"/-- Prototype convex polygon vertex lists ({len(atoms)} polygons). -/",
         "def prototypeRaw : List (List QPoint) := [",

@@ -1,6 +1,10 @@
-import OddFour.Counts
-import OddFour.FiniteGrowth
-import Mathlib.Combinatorics.SimpleGraph.Metric
+module
+
+public import OddFour.Counts
+public import OddFour.FiniteGrowth
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+
+@[expose] public section
 
 /-! Closed graph balls. Extended distance keeps other connected components out. -/
 open SimpleGraph Set

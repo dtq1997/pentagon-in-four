@@ -1,6 +1,11 @@
-import OddFour.Closure
-import Mathlib.Topology.Baire.CompleteMetrizable
-import Mathlib.Topology.Baire.Lemmas
+module
+
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import OddFour.Closure
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import Mathlib.Topology.Baire.Lemmas
+
+@[expose] public section
 
 /-! §§1 and 8. Free orbits avoiding all translates of the boundary lines. -/
 open Set Filter TopologicalSpace
@@ -9,31 +14,16 @@ namespace OddFour
 theorem fixedPoints_closed (g : Plane ≃ᵢ Plane) : IsClosed {x | g x = x} :=
   isClosed_eq g.continuous continuous_id
 
-open scoped RealInnerProductSpace Topology in
-/-- Distances to any open ball determine a point. Move a test point a little
-in the direction of the putative displacement and subtract squared distances. -/
+/-- A plane isometry is affine, so its restriction to an open set determines it. -/
 theorem fixedPoints_interior_eq_empty {g : Plane ≃ᵢ Plane} (hg : g ≠ 1) :
     interior {x | g x = x} = ∅ := by
   apply Set.not_nonempty_iff_eq_empty.mp
-  rintro ⟨y,hy⟩
+  intro h
+  have he : g.toRealAffineIsometryEquiv.toAffineEquiv.toAffineMap = AffineMap.id ℝ Plane :=
+    AffineMap.ext_on (isOpen_interior.affineSpan_eq_top h) fun _ hx => interior_subset hx
   apply hg
   ext x : 1
-  let v := g x - x
-  have hc : Continuous (fun t : ℝ => y + t • v) := by fun_prop
-  have near : ∀ᶠ t : ℝ in 𝓝 0, y + t • v ∈ {z | g z = z} :=
-    hc.continuousAt (show {z | g z = z} ∈ 𝓝 (y + (0:ℝ) • v) by
-      simpa using mem_interior_iff_mem_nhds.mp hy)
-  obtain ⟨t,ht,he⟩ := ((show ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t from self_mem_nhdsWithin).and
-    (near.filter_mono nhdsWithin_le_nhds)).exists
-  have eq (w : Plane) (hw : g w = w) : 2 * ⟪w, v⟫ = ‖g x‖ ^ 2 - ‖x‖ ^ 2 := by
-    have h := congrArg (· ^ 2) (g.dist_eq w x)
-    rw [hw,dist_eq_norm,dist_eq_norm,norm_sub_sq_real,norm_sub_sq_real] at h
-    rw [show v = g x - x from rfl,inner_sub_right]
-    linear_combination -h
-  have h := (eq _ he).trans (eq _ (interior_subset hy)).symm
-  rw [inner_add_left,real_inner_smul_left] at h
-  exact sub_eq_zero.mp (inner_self_eq_zero.mp ((mul_eq_zero.mp
-    (add_eq_left.mp (mul_left_cancel₀ two_ne_zero h))).resolve_left ht.ne'))
+  exact DFunLike.congr_fun he x
 
 variable {ι : Type*}
 

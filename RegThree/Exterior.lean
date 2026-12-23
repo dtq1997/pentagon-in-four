@@ -1,5 +1,9 @@
-import RegThree.Support
-import RegThree.Motion
+module
+
+public import RegThree.Support
+public import RegThree.Motion
+
+@[expose] public section
 
 noncomputable section
 /-! Evaluate the endpoint equation for a translated outer frame. -/

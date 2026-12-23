@@ -1,4 +1,8 @@
-import OddFour.Orbit
+module
+
+public import OddFour.Orbit
+
+@[expose] public section
 
 /-! The orbit of a generic point modulo mirror pairs is parametrised
 bijectively by the connected component of the identity coordinate. -/

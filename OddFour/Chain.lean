@@ -1,4 +1,8 @@
-import OddFour.Mixed
+module
+
+public import OddFour.Mixed
+
+@[expose] public section
 
 /-! `finite.md`, lines 169–186. Bypass the only other possible mixed row.
 The same argument applies with the two families interchanged. -/

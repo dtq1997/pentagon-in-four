@@ -1,4 +1,8 @@
-import OddFour.Neighbors
+module
+
+public import OddFour.Neighbors
+
+@[expose] public section
 
 /-! `finite.md` lines 43–53. Uniform angular separation. Instead of choosing
 an explicit arcsine cutoff, take the minimum slack on the compact space of

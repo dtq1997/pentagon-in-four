@@ -1,4 +1,8 @@
-import OddFour.FoldWord
+module
+
+public import OddFour.FoldWord
+
+@[expose] public section
 
 /-! Fold all endpoints by the same finite rule. On a central box the
 identity has priority. A compact cover avoids any enumeration bound. -/

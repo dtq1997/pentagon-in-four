@@ -1,4 +1,8 @@
-import RegThree.Owners
+module
+
+public import RegThree.Owners
+
+@[expose] public section
 
 noncomputable section
 /-! At a corner all the other endpoint contributions vanish. The identity is

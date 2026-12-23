@@ -1,5 +1,9 @@
-import OddFour.Turn
-import OddFour.Frame
+module
+
+public import OddFour.Turn
+public import OddFour.Frame
+
+@[expose] public section
 
 /-! `finite.md`, lines 32–38, 156–164. The connected component of the
 identity coordinate is precisely the orbit of the orientation-preserving

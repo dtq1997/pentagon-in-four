@@ -1,4 +1,8 @@
-import OddFour.Paint
+module
+
+public import OddFour.Paint
+
+@[expose] public section
 
 /-! Lower every active centre of one colour simultaneously. Only the two
 endpoints (and their mirrors) can see a changed source. -/

@@ -1,4 +1,8 @@
-import OddFour.Grid
+module
+
+public import OddFour.Grid
+
+@[expose] public section
 
 /-! March along a rectangular grid in the *input* coordinates. On the
 output side these are exactly the transported lattices of `finite.md`. -/

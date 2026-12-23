@@ -1,5 +1,9 @@
-import OddFour.Colour
-import OddFour.Grid
+module
+
+public import OddFour.Colour
+public import OddFour.Grid
+
+@[expose] public section
 
 /-! The linear parts form a finite dihedral group. Thus on the closed unit
 polygon an orbit either returns at a fixed time or leaves at a fixed time.

@@ -1,6 +1,10 @@
-import OddFour.Chain
-import OddFour.Size
-import OddFour.Gain
+module
+
+public import OddFour.Chain
+public import OddFour.Size
+public import OddFour.Gain
+
+@[expose] public section
 
 /-! `finite.md`, lines 180–186. With fewer than six exits, the intersection
 of two mixed rows would have no neighbour of its own colour. -/

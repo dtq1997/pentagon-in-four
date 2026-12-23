@@ -1,5 +1,9 @@
-import OddFour.Fan
-import OddFour.Rules
+module
+
+public import OddFour.Fan
+public import OddFour.Rules
+
+@[expose] public section
 
 /-! `finite.md` lines 75–82: neither radius comparisons nor infinitely many
 branches are needed for the final selection. -/

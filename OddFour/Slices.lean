@@ -1,4 +1,8 @@
-import OddFour.Bonds
+module
+
+public import OddFour.Bonds
+
+@[expose] public section
 
 /-! A half-open triangle in affine coordinates. In the basis given by its two
 vertices the coefficients are x-y and y. Pair the two corners with each other,

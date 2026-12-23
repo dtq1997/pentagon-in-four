@@ -1,4 +1,8 @@
-import OddFour.Route
+module
+
+public import OddFour.Route
+
+@[expose] public section
 
 /-! A rectangular sublattice. The two periods are the sum and difference
 of the SGSG translation and its conjugate. Each costs at most six units,

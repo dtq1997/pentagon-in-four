@@ -1,5 +1,9 @@
-import OddFour.Bonds
-import OddFour.Free
+module
+
+public import OddFour.Bonds
+public import OddFour.Free
+
+@[expose] public section
 
 /-! `finite.md` lines 115–136. Paths are words with bounds on the actual
 intermediate positions, not bounds on word length. We keep the factors as

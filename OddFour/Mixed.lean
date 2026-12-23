@@ -1,4 +1,8 @@
-import OddFour.Frame
+module
+
+public import OddFour.Frame
+
+@[expose] public section
 
 /-! Two exits per mixed row. An oriented exit determines its row and
 whether it is a forward or backward step in that row. -/

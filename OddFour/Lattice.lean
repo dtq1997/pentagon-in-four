@@ -1,5 +1,9 @@
-import OddFour.Outer
-import OddFour.Orbit
+module
+
+public import OddFour.Outer
+public import OddFour.Orbit
+
+@[expose] public section
 
 /-! `finite.md` lines 83–100. The translation subgroup of the actual motion
  group. Pair opposite exponents in the geometric sum for the primitive root r². -/

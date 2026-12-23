@@ -1,6 +1,10 @@
-import RegThree.Endpoint
-import RegThree.Moments
-import RegThree.Six
+module
+
+public import RegThree.Endpoint
+public import RegThree.Moments
+public import RegThree.Six
+
+@[expose] public section
 
 /-! Feed an actual nonzero point-mass kernel to the rotation and transport tests. -/
 namespace RegThree
@@ -46,7 +50,7 @@ theorem Kernel.period (hw : Kernel b.symm b 0 t W) {y} (hy : W y ≠ 0) :
 /-- Inverse rotations with a nonzero relative shift. Periodicity follows from
     finite support, not from any rational-angle assumption. -/
 theorem Kernel.six {r : ℂ} (hw : Kernel b.symm b 0 t W)
-    (ht : ∀ y, t y ≠ 0) (hr : ∀ y, t (b y) = r * t y) : r^6 = 1 := by
+    (ht : ∀ y, t y ≠ 0) (hr : ∀ y, t (b y) = r * t y) (h4 : r^4 ≠ 1) : r^6 = 1 := by
   classical
   obtain ⟨y,hy⟩ := Function.ne_iff.mp hw.live
   obtain ⟨n,hn,hny⟩ := hw.period hy
@@ -58,7 +62,7 @@ theorem Kernel.six {r : ℂ} (hw : Kernel b.symm b 0 t W)
   rw [hny] at he
   have hpow : r^n = 1 := mul_right_cancel₀ (ht y) (he.symm.trans (one_mul _).symm)
   let w := fun i z => (W (b^[i] y)).coeff z
-  apply Transport.six (w := w) _ hn hpow (ht (b y))
+  apply Transport.six (w := w) _ hn hpow (ht (b y)) h4
   constructor
   · intro i; dsimp only [w]; rw [iterate_add_apply,hny]
   · have hf := hw.finite.biUnion (t := fun z => support (⇑(W z).coeff))

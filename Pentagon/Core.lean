@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Pure Computable Coordinate & BSP Certificate Verifier (Mathlib-Free)
 

@@ -1,4 +1,10 @@
-import Pentagon
+module
+
+public import Pentagon
+meta import Pentagon.Core
+meta import Pentagon.Data
+meta import Pentagon
+
 open Pentagon
 #eval IO.println <| String.intercalate "\n" <|
   (List.finRange 4).flatMap fun i =>

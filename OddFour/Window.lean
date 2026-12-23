@@ -1,5 +1,9 @@
-import OddFour.OddSelection
-import OddFour.Incidence
+module
+
+public import OddFour.OddSelection
+public import OddFour.Incidence
+
+@[expose] public section
 
 /-! Coordinates for a finite ball over a variable centre. Its vertices and
 source darts are indexed by a fixed finite type, independent of the centre. -/

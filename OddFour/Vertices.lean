@@ -1,4 +1,8 @@
-import OddFour.Turn
+module
+
+public import OddFour.Turn
+
+@[expose] public section
 
 /-! `finite.md`, lines 19–29 and 55–68. Vertex coordinates, left support
 line and invariance under rotations about the origin. -/
@@ -86,10 +90,7 @@ theorem rotate_mem {z : Plane} (hz : z ∈ polygon n) {θ : ℝ}
   rintro _ ⟨i,rfl⟩
   apply subset_convexHull ℝ _
   change linearRotate θ (vertex n i) ∈ range (vertex n)
-  rw [vertex_root]
-  have h (w : ℂ) : linearRotate θ (complexToPlane w) = complexToPlane (exp ((θ : ℂ)*I)*w) := by
-    apply Pentagon.Plane.ext <;> simp [exp_ofReal_mul_I_re,exp_ofReal_mul_I_im]; ring
-  rw [h]
+  rw [vertex_root,linearRotate_complex]
   have hn : 0 < n := i.pos
   apply root_vertex hn
   rw [mul_pow,hr,one_mul,← pow_mul,Nat.mul_comm,pow_mul]
@@ -98,9 +99,7 @@ theorem rotate_mem {z : Plane} (hz : z ∈ polygon n) {θ : ℝ}
 
 theorem mul_rot_mem {z : ℂ} (hz : complexToPlane z ∈ polygon n)
     (hn : 5 ≤ n) (ho : Odd n) : complexToPlane (rot n * z) ∈ polygon n := by
-  have h : complexToPlane (rot n * z) = linearRotate (angle n) (complexToPlane z) := by
-    apply Pentagon.Plane.ext <;> simp; ring
-  rw [h]
+  rw [rot,← linearRotate_complex]
   exact rotate_mem hz (rot_primitive (by omega) ho).pow_eq_one
 
 theorem inv_rot_mem {z : ℂ} (hz : complexToPlane z ∈ polygon n)

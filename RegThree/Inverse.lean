@@ -1,5 +1,9 @@
-import RegThree.Frame
-import RegThree.Projection
+module
+
+public import RegThree.Frame
+public import RegThree.Projection
+
+@[expose] public section
 
 /-! The complete endpoint obstruction for mutually inverse linear parts. -/
 namespace RegThree
@@ -14,7 +18,7 @@ private theorem projected (h3 : ¬3 ∣ n) (hρ : Tripled ρ) (h6 : (ρ:ℂ)^6 =
   have h (k : ℕ) : quad p (F j (ρ^k)) + quad p (F j (ρ^k*ρ⁻¹)) + quad p (F j (ρ^k*ρ)) = C k := by
     have h0 : p (↑(ρ^k : Circle)*t) = 0 := by
       rw [← LinearMap.mem_ker,hk]
-      exact ⟨_,by rw [Circle.coe_pow]; exact (Eis.sixth h6).pow k,rfl⟩
+      exact ⟨_,by rw [Circle.coe_pow]; exact pow_mem (sixth_mem h6) k,rfl⟩
     unfold C; rw [← he j (ρ^k),map_add,map_add,quad_shift h0]
   have hs := orbit_sum (F := quad p ∘ F j) (C := C) hp h fun i => by
     unfold C; rw [off_row h3 hρ,map_zero]
@@ -49,8 +53,10 @@ theorem inverse_obstruction (hn : 5 ≤ n) (h3 : ¬3 ∣ n) (hr : IsPrimitiveRoo
     have hh : ρ^k = 1 := mul_left_cancel (hkp.trans (mul_one _).symm)
     obtain ⟨m,rfl⟩ := hρ k hh
     exact concentric (o := o) hn h3 hr hρ (by omega) hh F (by simpa [hz] using he)
+  have h4 : (ρ:ℂ)^4 ≠ 1 := fun h => (by decide : ¬3 ∣ 4)
+    (hρ 4 (Circle.ext (by rw [Circle.coe_pow,Circle.coe_one,h])))
   have h6 : (ρ:ℂ)^6 = 1 := hw.six (fun y => mul_ne_zero (Circle.coe_ne_zero y) hz) (fun y => by
     change ↑(y*ρ) * t = _
-    rw [Circle.coe_mul,mul_comm (y:ℂ),mul_assoc])
+    rw [Circle.coe_mul,mul_comm (y:ℂ),mul_assoc]) h4
   exact quad_obstruction hn h3 hr (projected h3 hρ h6 he)
 end RegThree

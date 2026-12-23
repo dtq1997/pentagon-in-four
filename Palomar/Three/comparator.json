@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Palomar.Three.Challenge",
+  "solution_module": "RegularPolygon.Three",
+  "theorem_names": [
+    "regularPolygon_three_congruent_dissection_iff_of_similarity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

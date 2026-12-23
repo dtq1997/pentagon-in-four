@@ -1,4 +1,8 @@
-import OddFour.Basic
+module
+
+public import OddFour.Basic
+
+@[expose] public section
 
 /-! §8. Dense-set agreement suffices for closed polygonal pieces, including boundaries. -/
 noncomputable section

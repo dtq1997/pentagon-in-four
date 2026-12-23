@@ -1,4 +1,8 @@
-import OddFour.Sources
+module
+
+public import OddFour.Sources
+
+@[expose] public section
 
 /-! Each original point determines a unique unoriented edge, and conversely
 no two source points give the same edge in a generic orbit. -/

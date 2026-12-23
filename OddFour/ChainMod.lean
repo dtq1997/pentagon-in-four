@@ -1,5 +1,9 @@
-import OddFour.Defect
-import OddFour.Folder
+module
+
+public import OddFour.Defect
+public import OddFour.Folder
+
+@[expose] public section
 
 /-! Add the edge sources of bounded paths modulo two. The boundary of each
 chain is counted on the mirror quotient; a mirror step contributes zero. -/

@@ -1,5 +1,9 @@
-import OddFour.Triangle
-import OddFour.General
+module
+
+public import OddFour.Triangle
+public import OddFour.General
+
+@[expose] public section
 
 namespace OddFour
 

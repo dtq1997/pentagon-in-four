@@ -1,5 +1,9 @@
-import Mathlib.Tactic.FieldSimp
-import RegThree.Basic
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import RegThree.Basic
+
+@[expose] public section
 
 noncomputable section
 /-! Approach a ray from a specified side. The transverse limit is taken first. -/

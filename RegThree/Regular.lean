@@ -1,5 +1,9 @@
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import RegThree.Face
+module
+
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import RegThree.Face
+
+@[expose] public section
 
 noncomputable section
 /-! The vertices to the left of a regular side. -/

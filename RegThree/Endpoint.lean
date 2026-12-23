@@ -1,7 +1,11 @@
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Analysis.Complex.Circle
-import RegThree.Mass
+module
+
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Analysis.Complex.Circle
+public import RegThree.Mass
+
+@[expose] public section
 
 noncomputable section
 /-! A direction is encoded by twice its angle, so reversing a segment does not change it. -/

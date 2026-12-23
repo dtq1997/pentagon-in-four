@@ -1,4 +1,8 @@
-import RegThree.Owners
+module
+
+public import RegThree.Owners
+
+@[expose] public section
 
 noncomputable section
 /-! If one copy held all the corners, its convex hull could not move strictly

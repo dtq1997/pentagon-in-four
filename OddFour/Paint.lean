@@ -1,5 +1,9 @@
-import OddFour.Period
-import OddFour.Pattern
+module
+
+public import OddFour.Period
+public import OddFour.Pattern
+
+@[expose] public section
 
 /-! Separate centres just when their lists of incident sources intersect.
 Every change at an interior edge is then well defined, regardless of which

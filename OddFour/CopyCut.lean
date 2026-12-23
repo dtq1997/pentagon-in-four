@@ -1,4 +1,8 @@
-import Mathlib.Combinatorics.SimpleGraph.Tutte
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Tutte
+
+@[expose] public section
 
 /-! `finite.md`, lines 188–206. Counting components against a fixed matching.
 We keep the original mates, including the mates of the two removed copies.

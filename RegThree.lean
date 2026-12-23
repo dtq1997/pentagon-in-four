@@ -1,1 +1,3 @@
-import RegThree.Main
+module
+
+public import RegThree.Main

@@ -1,5 +1,9 @@
-import RegThree.Face
-import RegThree.Endpoint
+module
+
+public import RegThree.Face
+public import RegThree.Endpoint
+
+@[expose] public section
 
 noncomputable section
 /-! Finiteness in both the angular and spatial variables. -/

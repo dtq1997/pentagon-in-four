@@ -1,5 +1,9 @@
-import OddFour.Cells
-import OddFour.Matching
+module
+
+public import OddFour.Cells
+public import OddFour.Matching
+
+@[expose] public section
 
 /-! End of `finite.md`. All coordinates already use the unit circumradius:
 the displacement, not the target polygon, was scaled in `turn n M`. -/

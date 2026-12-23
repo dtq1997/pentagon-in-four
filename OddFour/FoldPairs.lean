@@ -1,4 +1,8 @@
-import OddFour.ChainMod
+module
+
+public import OddFour.ChainMod
+
+@[expose] public section
 
 /-! The common fold is linear on endpoint multiplicities. Split each pair
 according to the two cells, and use one bounded word per nonempty patch. -/

@@ -1,6 +1,10 @@
-import OddFour.Criterion
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.RingTheory.RootsOfUnity.Complex
+module
+
+public import OddFour.Criterion
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+
+@[expose] public section
 
 /-! The complex coordinates of `finite.md`, lines 20–38. We divide all
 coordinates by M from the start, so the motions are precisely `motions n M`.
@@ -34,13 +38,12 @@ theorem pivot_eq (n M : ℕ) : complexToPlane (pivot n M) = center n M := by
     complexToPlane_apply_one,mul_re,mul_im,ofReal_re,ofReal_im,add_re,add_im,one_re,one_im,
     rot_re,rot_im,mul_zero,sub_zero,zero_add,div_eq_mul_inv]
 
-theorem reflect_complex (z : ℂ) : reflectIsometry (complexToPlane z) = complexToPlane (conj z) := by
-  apply Pentagon.Plane.ext <;> simp
+theorem reflect_complex (z : ℂ) : reflectIsometry (complexToPlane z) = complexToPlane (conj z) :=
+  reflectIsometry_complex z
 
 theorem turn_complex (n M : ℕ) (z : ℂ) : turn n M (complexToPlane z) =
     complexToPlane (pivot n M + rot n * (z - pivot n M)) := by
-  rw [turn_apply,← pivot_eq]
-  apply Pentagon.Plane.ext <;> simp <;> ring
+  rw [turn_apply,← pivot_eq,← map_sub,linearRotate_complex,map_add]; rfl
 
 theorem turn_delta (n M : ℕ) (z : ℂ) : turn n M (complexToPlane z) =
     complexToPlane (rot n * (z - delta n M)) := by

@@ -1,4 +1,8 @@
-import RegThree.Jump
+module
+
+public import RegThree.Jump
+
+@[expose] public section
 
 noncomputable section
 /-! A nonzero ray jump exhibits a nontrivial supporting face of one cell. -/

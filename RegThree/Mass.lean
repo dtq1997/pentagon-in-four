@@ -1,12 +1,18 @@
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
-import Mathlib.Algebra.MonoidAlgebra.Lift
-import Mathlib.Algebra.Order.Monoid.Prod
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+public import Mathlib.Algebra.MonoidAlgebra.Lift
+public import Mathlib.Algebra.Order.Monoid.Prod
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 noncomputable section
 /-! Integer point masses in the additive group of the plane. No choice of lattice. -/

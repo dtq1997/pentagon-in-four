@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Convex.Combination
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Convex.Combination
+
+@[expose] public section
 
 /-! Three congruent finite polygonal unions. No connectedness or orientation restriction. -/
 noncomputable section

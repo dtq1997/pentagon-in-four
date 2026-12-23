@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import Mathlib.Analysis.Complex.Isometry
-import RegThree.Regular
+module
+
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Analysis.Complex.Isometry
+public import RegThree.Regular
+
+@[expose] public section
 
 noncomputable section
 /-! Move whole regions, never their individual components. -/

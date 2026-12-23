@@ -1,4 +1,8 @@
-import OddFour.Basic
+module
+
+public import OddFour.Basic
+
+@[expose] public section
 
 /-! A common change of scale preserves a dissection. Each motion of the
 prototype is conjugated by the same dilation, so it is still an isometry. -/
