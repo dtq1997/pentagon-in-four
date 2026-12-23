@@ -1,6 +1,6 @@
 <div align="center">
 
-# Regular Polygons Split into Four Congruent Parts
+# Regular Polygons Can Be Divided into Four Congruent Parts
 
 [中文](README.zh-CN.md) · [Demo](https://pentagon-in-four.ilovekgms.chatgpt.site/) · [Lean](Pentagon.lean) · [PNG](pentagon.png)
 
