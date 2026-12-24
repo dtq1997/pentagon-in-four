@@ -18,8 +18,4 @@
 
 附带的 Lean 代码证明了[正 *n* 边形能被三等分当且仅当 *n* = 4 或 *n* 是 3 的倍数](RegularPolygon/Three.lean), 同时非构造性地证明了[任意正多边形都能四等分](RegularPolygon/Four.lean).
 
-本仓库还提供了[正五边形](pentagon.zh-CN.svg), [正七边形](heptagon/heptagon.zh-CN.svg), [正九边形](nonagon/nonagon.zh-CN.svg)的具体四等分构造, 以及[正十二边形的九等分构造](dodecagon/dodecagon.zh-CN.svg).
-
-<p align="center">
-  <a href="dodecagon/dodecagon.zh-CN.svg"><img src="dodecagon/dodecagon.gif" width="344" alt="通过旋转和翻面, 可以看出正十二边形的九个部分彼此全等."></a>
-</p>
+本仓库还提供了[正五边形](pentagon.zh-CN.svg), [正七边形](heptagon/heptagon.zh-CN.svg), [正九边形](nonagon/nonagon.zh-CN.svg)的具体四等分构造, 以及[正十二边形的九等分构造](dodecagon/README.zh-CN.md).
