@@ -15,3 +15,5 @@ python3 update.py /path/to/prototype.txt
 正七边形的坐标表在 [heptagon/prototype.txt](../heptagon/prototype.txt). 在仓库根目录运行 `python3 heptagon/verify.py` 可用整数运算复核这份构造.
 
 正九边形的坐标表在 [nonagon/prototype.txt](../nonagon/prototype.txt). 在仓库根目录运行 `c++ -std=c++17 -O3 nonagon/verify.cpp -o nonagon/verify && nonagon/verify < nonagon/prototype.txt` 可用整数运算复核这份构造.
+
+正十二边形九等分的坐标表在 [dodecagon/prototype.txt](../dodecagon/prototype.txt). 在仓库根目录运行 `python3 dodecagon/verify.py` 可用整数运算复核这份构造.
