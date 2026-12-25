@@ -16,6 +16,13 @@
 
 [Fedor Kuyanov](https://kvantik.com/issue/pdf/2025-05.pdf#page=10) 给出了将正六边形分成任意偶数个全等部分的构造. 2024 年, 他利用 [SAT 求解器](https://github.com/kuyanov/mathpuz-solver/tree/main/shape-dividing) 找到了五等分与七等分的构造.
 
-附带的 Lean 代码证明了[正 *n* 边形能被三等分当且仅当 *n* = 4 或 *n* 是 3 的倍数](RegularPolygon/Three.lean), 同时非构造性地证明了[任意正多边形都能四等分](RegularPolygon/Four.lean).
+附带的 Lean 代码证明了:
 
-本仓库还提供了[正五边形](pentagon.zh-CN.svg), [正七边形](heptagon/heptagon.zh-CN.svg), [正九边形](nonagon/nonagon.zh-CN.svg)的具体四等分构造, 以及[正十二边形的九等分构造](dodecagon/README.zh-CN.md).
+1. [正 *n* 边形能被三等分当且仅当 *n* = 4 或 *n* 是 3 的倍数](RegularPolygon/Three.lean).
+2. [任意正多边形都能四等分](RegularPolygon/Four.lean) (非构造性证明).
+
+本仓库还提供了如下精确构造:
+
+1. [正五边形](pentagon.zh-CN.svg), [正七边形](heptagon/heptagon.zh-CN.svg), [正九边形](nonagon/nonagon.zh-CN.svg)的四等分.
+2. [正十二边形的九等分](dodecagon/README.zh-CN.md).
+3. [正八边形的六等分](octagon/README.zh-CN.md).
