@@ -3,7 +3,7 @@ name: Publish the demo
 on:
   push:
     branches: [main]
-    paths: [demo.html, .github/workflows/pages.yml]
+    paths: [demo.html, table/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: install -Dm644 demo.html _site/index.html
+      - run: |
+          install -Dm644 demo.html _site/index.html
+          install -Dm644 table/table.zh-CN.png _site/table/table.zh-CN.png
+          install -Dm644 table/table.zh-CN.svg _site/table/table.zh-CN.svg
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
