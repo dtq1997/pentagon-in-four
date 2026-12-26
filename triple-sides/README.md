@@ -2,16 +2,67 @@
 
 # Dividing a Regular $n$-Gon into $3n$ Congruent Parts
 
-[中文](README.zh-CN.md) · [Decagon in 30 parts](decagon-30.svg) · [Decagon single part](decagon-30-focus.svg) · [Pentagon in 15 parts](../pentagon-15/pentagon-15.svg) · [Pentagon single part](../pentagon-15/pentagon-15-focus.svg) · [Symbolic verifier](verify.py)
+[中文](README.zh-CN.md) · [Pentagon in 15 parts](../pentagon-15/pentagon-15.svg) · [Pentagon single part](../pentagon-15/pentagon-15-focus.svg) · [Decagon in 30 parts](decagon-30.svg) · [Decagon single part](decagon-30-focus.svg) · [Symbolic verifier](verify.py)
+
+<p>
+  <a href="../pentagon-15/pentagon-15.svg"><img src="../pentagon-15/pentagon-15.svg" width="400" alt="Regular pentagon dissected into fifteen congruent parts."></a>
+  <a href="../pentagon-15/pentagon-15-focus.svg"><img src="../pentagon-15/pentagon-15-focus.svg" width="400" alt="Regular pentagon in fifteen congruent parts with one part highlighted."></a>
+  <br>
+  <sub>A regular pentagon in fifteen congruent parts, with one part highlighted</sub>
+</p>
 
 </div>
 
 **Proposition.** Every regular $n$-gon with $n \geqslant 3$ can be dissected into $3n$ congruent parts. Each part is a finite union of closed polygons with pairwise disjoint interiors across parts, and all parts are mutually congruent under planar isometries allowing reflections.
-- When $n = 3$, dividing the equilateral triangle by lines parallel to its sides gives $9$ congruent equilateral triangles.
-- When $n \geqslant 4$ is even, each part can be chosen as the union of one right triangle and one right trapezoid, forming $2$ pairwise disjoint closed convex polygons with $7$ vertices in total independently of $n$.
 - When $n \geqslant 5$ is odd, each part can be chosen as the union of $4$ pairwise disjoint simple closed polygons having $6, 4, 5, 6$ vertices respectively, giving $21$ vertices in total independently of $n$.
+- When $n \geqslant 4$ is even, each part can be chosen as the union of one right triangle and one right trapezoid, forming $2$ pairwise disjoint closed convex polygons with $7$ vertices in total independently of $n$.
+- When $n = 3$, dividing the equilateral triangle by lines parallel to its sides gives $9$ congruent equilateral triangles.
 
-We present elementary geometric constructions below and conclude with exact coordinates and a symbolic verification script. No claim is made that these component counts are minimal.
+We first present the direct geometric construction for odd $n \geqslant 5$, then the two-piece construction for even $n \geqslant 4$, and conclude with exact coordinates and a symbolic verification script. No claim is made that these component counts are minimal.
+
+## Odd $n \geqslant 5$: Direct Geometric Construction
+
+### 1. Concentric Regular $2n$-Gon Decomposition
+
+Draw a regular $2n$-gon of circumradius $3$ centered at $O$. On every second edge, complete the rhombus of side length $3$ determined by $O$ and the two endpoints of that edge. The $n$ newly created outer vertices form the target regular $n$-gon $P_n$.
+
+Connecting $O$ to every vertex of the regular $2n$-gon partitions $P_n$ into $4n$ symmetric regions, all with legs of length $3$: the $2n$ inner isosceles triangles inside the $2n$-gon, the $n$ outer congruent isosceles triangles completing the alternating rhombi, and the $n$ outer isosceles trapezoids filling the gaps between consecutive outer triangles. The symmetry axis of every one of these $4n$ regions is also a symmetry axis of $P_n$.
+
+### 2. Leg Trisection and Sliding
+
+<p align="center">
+  <img src="odd-slide.en.svg" width="840" alt="Trisecting the legs of an isosceles triangle and an isosceles trapezoid to match opposite ends.">
+</p>
+
+In each isosceles triangle or isosceles trapezoid, trisect both legs into three segments of length $1$ by lines parallel to the bases, forming a narrow end, a middle layer, and a wide end. Bisect both ends along the region's symmetry axis. Translating one half of the wide end inward by $1$ along its adjacent leg and translating the opposite half of the narrow end outward by $1$ along the other leg partitions the middle layer without overlap.
+
+To check this directly, denote the unit narrow-to-wide leg vectors by $v_A$ and $v_B$, and write the midline point at leg parameter $t \in [0, 3]$ as $m(t) = m(0) + t(v_A + v_B)/2$. Over the middle band $s \in [1, 2]$, the shifted inner boundary of the wide half is $m(s + 1) - v_A$ while that of the narrow half is $m(s - 1) + v_B$. The identity
+
+$$
+m(s + 1) - v_A = m(s - 1) + v_B
+$$
+
+shows that both pieces meet along the same straight segment parallel to the midline. Reversing these two translations splits the middle layer into two cells with unit translation arrows: one pointing along $+v_A$ onto half of the wide end and one pointing along $-v_B$ onto half of the narrow end. Reflection across the region's symmetry axis sends these two translated halves onto the remaining halves of both ends.
+
+### 3. Radius Parity and Merging into Four Polygons
+
+<p align="center">
+  <a href="../pentagon-15/pentagon-15.svg"><img src="odd-pentagon.en.svg" width="880" alt="Geometric construction of the fifteen-part regular pentagon in three steps."></a>
+</p>
+
+Number the $2n$ unit radii of the regular $2n$-gon consecutively as $u_0, u_1, \dots, u_{2n-1}$. In every one of the $4n$ regions, the two legs are parallel to one even-indexed radius and one odd-indexed radius: consecutive radii $u_k$ and $u_{k+1}$ for each inner triangle, opposite radii $-u_{2j}$ and $-u_{2j-1}$ for each outer triangle, and $u_{2j-1}$ and $u_{2j+2}$ for each outer trapezoid.
+
+Because $n$ is odd, reversing an odd-indexed radius yields $-u_{2m+1} = u_{2m+1+n}$, which is an even-indexed radius. Hence every region admits a unique left-right orientation in which the wide-end arrow follows its even-indexed leg positively and the narrow-end arrow follows its odd-indexed leg negatively. All $8n$ arrows across the polygon therefore point along the $n$ even-indexed directions $u_0, u_2, \dots, u_{2n-2}$.
+
+Collect all cells whose arrow equals $u_0$ into a prototype $X$. By $n$-fold rotational symmetry, the prototype $X$ consists of $8$ convex cells. Applying the $n$ rotations of $P_n$ to $X$ tiles the middle layer of every region, and applying them to $X + u_0$ covers one half of every wide and narrow end. Because every region's symmetry axis belongs to the symmetry group of $P_n$ and all $n$ reflections of $P_n$ are generated from a single reflection $S$ by the $n$ rotations, rotating $S(X + u_0)$ covers all remaining mirror halves and yields all $3n$ congruent parts.
+
+There are exactly $4$ internal shared legs of length $3$ parallel to $u_0$, and the two regions adjacent to each shared leg each contribute one cell of $X$ meeting along its middle third of length $1$:
+1. Along the inner radius $[0, 3u_0]$, both adjacent inner triangles send their wide half along $+u_0$, merging two quadrilaterals along $[u_0, 2u_0]$ into a hexagon.
+2. Along the opposite inner radius $[0, -3u_0]$, both adjacent inner triangles send their narrow half along $-(-u_0) = +u_0$, merging two triangles along $[-2u_0, -u_0]$ into a quadrilateral.
+3. Along the outer shared leg pointing in $+u_0$ from the $2n$-gon to a vertex of $P_n$, the adjacent trapezoid sends a quadrilateral toward its wide end while the adjacent outer triangle sends a triangle toward its apex, merging into a pentagon.
+4. Along the opposite outer shared leg pointing in $-u_0$, the outer triangle sends a quadrilateral toward its wide base while the trapezoid sends a quadrilateral toward its positive-width narrow base, merging into a hexagon.
+
+These four shared seams are strictly separated and have non-collinear adjacent boundary edges at every endpoint. Thus $X$ consists of $4$ pairwise disjoint simple closed polygons with $6, 4, 5, 6$ vertices respectively, totaling $21$ vertices.
 
 ## Even $n \geqslant 4$: Two Convex Pieces
 
@@ -47,55 +98,9 @@ From $2M = 1 + r$ it follows directly that $2M - 1 = r$ and $3M - 1 = r + M = (1
 
 For even-sided regular polygons, [4454aa's three-cell board construction](https://github.com/4454aa/even-sided-regular-polygons-in-eight/blob/58164fb0e1e9445e7ec496ec8349800b1ea84c4a/proof/sector3.md) handles both the $6m$-part dissection of regular $2m$-gons using $54$ triangles per part and the $6m$-part dissection of regular $4m$-gons using $108$ triangles per part. The radial-layer construction above is specialized to the $3n$-part family and reduces each part to $2$ convex polygons with $7$ vertices.
 
-## Odd $n \geqslant 5$: Direct Geometric Construction
-
-### 1. Concentric Regular $2n$-Gon Decomposition
-
-Draw a regular $2n$-gon of circumradius $3$ centered at $O$. On every second edge, complete the rhombus of side length $3$ determined by $O$ and the two endpoints of that edge. The $n$ newly created outer vertices form the target regular $n$-gon $P_n$.
-
-Connecting $O$ to every vertex of the regular $2n$-gon partitions $P_n$ into $4n$ symmetric regions, all with legs of length $3$: the $2n$ inner isosceles triangles inside the $2n$-gon, the $n$ outer congruent isosceles triangles completing the alternating rhombi, and the $n$ outer isosceles trapezoids filling the gaps between consecutive outer triangles. The symmetry axis of every one of these $4n$ regions is also a symmetry axis of $P_n$.
-
-### 2. Leg Trisection and Sliding
-
-<p align="center">
-  <img src="odd-slide.en.svg" width="840" alt="Trisecting the legs of an isosceles triangle and an isosceles trapezoid: translating the two middle pieces by one step along opposite legs covers half of each end.">
-</p>
-
-In each isosceles triangle or isosceles trapezoid, trisect both legs into three segments of length $1$ by lines parallel to the bases, forming a narrow end, a middle layer, and a wide end. Bisect both ends along the region's symmetry axis. Translating one half of the wide end inward by $1$ along its adjacent leg and translating the opposite half of the narrow end outward by $1$ along the other leg partitions the middle layer without overlap.
-
-To check this directly, denote the unit narrow-to-wide leg vectors by $v_A$ and $v_B$, and write the midline point at leg parameter $t \in [0, 3]$ as $m(t) = m(0) + t(v_A + v_B)/2$. Over the middle band $s \in [1, 2]$, the shifted inner boundary of the wide half is $m(s + 1) - v_A$ while that of the narrow half is $m(s - 1) + v_B$. The identity
-
-$$
-m(s + 1) - v_A = m(s - 1) + v_B
-$$
-
-shows that both pieces meet along the same straight segment parallel to the midline. Reversing these two translations splits the middle layer into two cells with unit translation arrows: one pointing along $+v_A$ onto half of the wide end and one pointing along $-v_B$ onto half of the narrow end. Reflection across the region's symmetry axis sends these two translated halves onto the remaining halves of both ends.
-
-### 3. Radius Parity and Merging into Four Polygons
-
-<p align="center">
-  <a href="../pentagon-15/pentagon-15.svg"><img src="odd-pentagon.en.svg" width="880" alt="Geometric construction of the fifteen-part regular pentagon in three steps."></a>
-</p>
-
-Number the $2n$ unit radii of the regular $2n$-gon consecutively as $u_0, u_1, \dots, u_{2n-1}$. In every one of the $4n$ regions, the two legs are parallel to one even-indexed radius and one odd-indexed radius: consecutive radii $u_k$ and $u_{k+1}$ for each inner triangle, opposite radii $-u_{2j}$ and $-u_{2j-1}$ for each outer triangle, and $u_{2j-1}$ and $u_{2j+2}$ for each outer trapezoid.
-
-Because $n$ is odd, reversing an odd-indexed radius yields $-u_{2m+1} = u_{2m+1+n}$, which is an even-indexed radius. Hence every region admits a unique left-right orientation in which the wide-end arrow follows its even-indexed leg positively and the narrow-end arrow follows its odd-indexed leg negatively. All $8n$ arrows across the polygon therefore point along the $n$ even-indexed directions $u_0, u_2, \dots, u_{2n-2}$.
-
-Collect all cells whose arrow equals $u_0$ into a prototype $X$. By $n$-fold rotational symmetry, the prototype $X$ consists of $8$ convex cells. Applying the $n$ rotations of $P_n$ to $X$ tiles the middle layer of every region, and applying them to $X + u_0$ covers one half of every wide and narrow end. Because every region's symmetry axis belongs to the symmetry group of $P_n$ and all $n$ reflections of $P_n$ are generated from a single reflection $S$ by the $n$ rotations, rotating $S(X + u_0)$ covers all remaining mirror halves and yields all $3n$ congruent parts.
-
-There are exactly $4$ internal shared legs of length $3$ parallel to $u_0$, and the two regions adjacent to each shared leg each contribute one cell of $X$ meeting along its middle third of length $1$:
-1. Along the inner radius $[0, 3u_0]$, both adjacent inner triangles send their wide half along $+u_0$, merging two quadrilaterals along $[u_0, 2u_0]$ into a hexagon.
-2. Along the opposite inner radius $[0, -3u_0]$, both adjacent inner triangles send their narrow half along $-(-u_0) = +u_0$, merging two triangles along $[-2u_0, -u_0]$ into a quadrilateral.
-3. Along the outer shared leg pointing in $+u_0$ from the $2n$-gon to a vertex of $P_n$, the adjacent trapezoid sends a quadrilateral toward its wide end while the adjacent outer triangle sends a triangle toward its apex, merging into a pentagon.
-4. Along the opposite outer shared leg pointing in $-u_0$, the outer triangle sends a quadrilateral toward its wide base while the trapezoid sends a quadrilateral toward its positive-width narrow base, merging into a hexagon.
-
-These four shared seams are strictly separated and have non-collinear adjacent boundary edges at every endpoint. Thus $X$ consists of $4$ pairwise disjoint simple closed polygons with $6, 4, 5, 6$ vertices respectively, totaling $21$ vertices.
-
 ## Exact Coordinates and Symbolic Verification
 
 The script [verify.py](verify.py) runs with Python 3 standard library only via `python3 verify.py` and proves oriented boundary cancellation symbolically in integer Laurent polynomial rings without fixing $n$.
-
-For even $n \geqslant 4$, working in $\mathbb{Z}[r, r^{-1}]$ with doubled coordinates modulo $\langle r \rangle$, the script verifies that all $20$ formal boundary jump orbits vanish identically.
 
 For odd $n \geqslant 5$, introduce the parameters
 
@@ -112,4 +117,4 @@ Taking vertices $3(1 + r^{-1})\rho^j$ for $P_n$, the $3n$ copies are $\rho^j X$ 
 | $X_3$ | $[3\bar r + s + (\bar r^3 - 1)u]_{A + L/2}$ | $[3\bar r + 3 - s + (1 - \bar r)u]_B$ |
 | $X_4$ | $[-3r - s + (1 - r^3)u]_{B + L/2}$ | $[-3r - 3 + s + (r - 1)u]_A$ |
 
-Doubling all coordinates and eliminating $L$ via $L(r^{\pm 3} - 1) = 3r^{\pm 1}(r^{\pm 1} - 1)$ places every vertex in $\mathbb{Z}[w, w^{-1}]$. The script verifies that all $74$ formal boundary jump orbits vanish identically, while deleting any cell or changing the translation produces nonzero residuals. By the winding-number criterion, both families tile $P_n$ with pairwise disjoint interiors for every admissible $n$.
+Doubling all coordinates and eliminating $L$ via $L(r^{\pm 3} - 1) = 3r^{\pm 1}(r^{\pm 1} - 1)$ places every vertex in $\mathbb{Z}[w, w^{-1}]$. The script verifies that all $74$ formal boundary jump orbits in the odd case and all $20$ formal boundary jump orbits in $\mathbb{Z}[r, r^{-1}]$ for the even case vanish identically, while deleting any cell or changing the translation produces nonzero residuals. By the winding-number criterion, both families tile $P_n$ with pairwise disjoint interiors for every admissible $n$.
