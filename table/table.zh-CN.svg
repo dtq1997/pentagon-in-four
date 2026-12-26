@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3120" height="3022" viewBox="0 0 3120 3022" text-anchor="middle" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,sans-serif">
-<title>正多边形的全等分割</title>
-<desc>左列为边数 n, 上行为份数 k. 绿勾为平凡构造或已有构造的直接细分, 黄勾为非平凡构造, 红叉为不可能, 问号为本表未定.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3840" height="4700" viewBox="0 0 3840 4700" text-anchor="middle" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,sans-serif">
+<title>正多边形的全等分割 · 边数与份数均至 30</title>
+<desc>横轴 k 为份数, 纵轴 n 为边数. n 为 1 和 2 时约定打绿勾, 不计入统计. 其余 840 格有常规构造或直接细分 225 格, 非平凡构造 56 格, 不可分 17 格, 本表未定 542 格.</desc>
 <defs>
 <g id="yes"><rect x="-59" y="-59" width="118" height="118" rx="20" fill="#d2e9e5"/><path d="M-28 0l20 20 36-40" stroke="#137269" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
 <g id="special"><rect x="-57" y="-57" width="114" height="114" rx="18" fill="#ffbd41" stroke="#d68106" stroke-width="4"/><path d="M-28 0l20 20 36-40" stroke="#162f44" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
 <g id="no"><rect x="-59" y="-59" width="118" height="118" rx="20" fill="#c14042"/><path d="M-21 -21l42 42m-42 0l42-42" stroke="white" stroke-linecap="round" stroke-width="15"/></g>
 <g id="unknown"><path d="M-15 -18C-13 -40 23 -37 16 -15C13 -6 0 -6 0 7" stroke="#8c9fab" stroke-width="11.5" stroke-linecap="round" fill="none"/><circle cy="27" r="6.8" fill="#8c9fab"/></g>
 </defs>
-<rect x="0" y="0" width="3120" height="3022" rx="0" fill="#fcfbf7"/>
-<g transform="translate(444 290)" stroke-linejoin="round" stroke-width="1.25">
+<rect width="3840" height="4700" fill="#fcfbf7"/>
+<g transform="translate(48 0) scale(1.2)"><g transform="translate(444 290)" stroke-linejoin="round" stroke-width="1.25">
 <polygon points="-257.0000,222.5685 -205.6000,222.5685 -205.6000,192.8927" fill="#183f67" stroke="#183f67"/>
 <polygon points="-154.2000,222.5685 -205.6000,222.5685 -205.6000,192.8927" fill="#183f67" stroke="#183f67"/>
 <polygon points="-154.2000,222.5685 -179.9000,178.0548 -205.6000,192.8927" fill="#183f67" stroke="#183f67"/>
@@ -474,262 +474,1001 @@
 <text x="1932" y="620" font-size="58" fill="#162f44" font-weight="600" font-family="PingFang SC,Microsoft YaHei,sans-serif" style="font-feature-settings: &quot;halt&quot;">正六边形的七等分</text>
 <text x="1932" y="699" font-size="46" fill="#526e7e" font-weight="600" >Fedor Kuyanov (2024)</text>
 <text x="2676" y="620" font-size="58" fill="#162f44" font-weight="600" font-family="PingFang SC,Microsoft YaHei,sans-serif" style="font-feature-settings: &quot;halt&quot;">正十二边形的九等分</text>
-<rect x="88" y="796" width="2944" height="2146" rx="22" fill="#eaf0f1"/>
-<rect x="272" y="940" width="2760" height="2002" rx="0" fill="#ffffff"/>
-<path d="M114 817L246 919" stroke="#95aab6" stroke-width="3"/>
-<text x="135" y="908" font-size="60" fill="#162f44" font-weight="400" font-family="Times New Roman,serif" font-style="italic">n</text>
-<text x="225" y="863" font-size="60" fill="#162f44" font-weight="400" font-family="Times New Roman,serif" font-style="italic">k</text>
-<path d="M272 940L272 2942" stroke="#c4d3d8" stroke-width="3"/>
-<text x="364" y="892" font-size="68" fill="#162f44" font-weight="700" >1</text>
-<path d="M456 940L456 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="548" y="892" font-size="68" fill="#162f44" font-weight="700" >2</text>
-<path d="M640 940L640 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="732" y="892" font-size="68" fill="#162f44" font-weight="700" >3</text>
-<path d="M824 940L824 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="916" y="892" font-size="68" fill="#162f44" font-weight="700" >4</text>
-<path d="M1008 940L1008 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="1100" y="892" font-size="68" fill="#162f44" font-weight="700" >5</text>
-<path d="M1192 940L1192 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="1284" y="892" font-size="68" fill="#162f44" font-weight="700" >6</text>
-<path d="M1376 940L1376 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="1468" y="892" font-size="68" fill="#162f44" font-weight="700" >7</text>
-<path d="M1560 940L1560 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="1652" y="892" font-size="68" fill="#162f44" font-weight="700" >8</text>
-<path d="M1744 940L1744 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="1836" y="892" font-size="68" fill="#162f44" font-weight="700" >9</text>
-<path d="M1928 940L1928 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="2020" y="892" font-size="68" fill="#162f44" font-weight="700" >10</text>
-<path d="M2112 940L2112 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="2204" y="892" font-size="68" fill="#162f44" font-weight="700" >11</text>
-<path d="M2296 940L2296 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="2388" y="892" font-size="68" fill="#162f44" font-weight="700" >12</text>
-<path d="M2480 940L2480 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="2572" y="892" font-size="68" fill="#162f44" font-weight="700" >13</text>
-<path d="M2664 940L2664 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="2756" y="892" font-size="68" fill="#162f44" font-weight="700" >14</text>
-<path d="M2848 940L2848 2942" stroke="#dbe4e7" stroke-width="2"/>
-<text x="2940" y="892" font-size="68" fill="#162f44" font-weight="700" >15</text>
-<path d="M3032 940L3032 2942" stroke="#c4d3d8" stroke-width="3"/>
-<path d="M272 940L3032 940" stroke="#c4d3d8" stroke-width="3"/>
-<text x="180" y="1041" font-size="68" fill="#162f44" font-weight="700" >3</text>
-<use xlink:href="#yes" x="364" y="1017" data-n="3" data-k="1"/>
-<use xlink:href="#yes" x="548" y="1017" data-n="3" data-k="2"/>
-<use xlink:href="#yes" x="732" y="1017" data-n="3" data-k="3"/>
-<use xlink:href="#yes" x="916" y="1017" data-n="3" data-k="4"/>
-<use xlink:href="#special" x="1100" y="1017" data-n="3" data-k="5"/>
-<use xlink:href="#yes" x="1284" y="1017" data-n="3" data-k="6"/>
-<use xlink:href="#unknown" x="1468" y="1017" data-n="3" data-k="7"/>
-<use xlink:href="#yes" x="1652" y="1017" data-n="3" data-k="8"/>
-<use xlink:href="#yes" x="1836" y="1017" data-n="3" data-k="9"/>
-<use xlink:href="#yes" x="2020" y="1017" data-n="3" data-k="10"/>
-<use xlink:href="#unknown" x="2204" y="1017" data-n="3" data-k="11"/>
-<use xlink:href="#yes" x="2388" y="1017" data-n="3" data-k="12"/>
-<use xlink:href="#unknown" x="2572" y="1017" data-n="3" data-k="13"/>
-<use xlink:href="#unknown" x="2756" y="1017" data-n="3" data-k="14"/>
-<use xlink:href="#special" x="2940" y="1017" data-n="3" data-k="15"/>
-<path d="M272 1094L3032 1094" stroke="#dbe4e7" stroke-width="2"/>
-<text x="180" y="1195" font-size="68" fill="#162f44" font-weight="700" >4</text>
-<use xlink:href="#yes" x="364" y="1171" data-n="4" data-k="1"/>
-<use xlink:href="#yes" x="548" y="1171" data-n="4" data-k="2"/>
-<use xlink:href="#yes" x="732" y="1171" data-n="4" data-k="3"/>
-<use xlink:href="#yes" x="916" y="1171" data-n="4" data-k="4"/>
-<use xlink:href="#yes" x="1100" y="1171" data-n="4" data-k="5"/>
-<use xlink:href="#yes" x="1284" y="1171" data-n="4" data-k="6"/>
-<use xlink:href="#yes" x="1468" y="1171" data-n="4" data-k="7"/>
-<use xlink:href="#yes" x="1652" y="1171" data-n="4" data-k="8"/>
-<use xlink:href="#yes" x="1836" y="1171" data-n="4" data-k="9"/>
-<use xlink:href="#yes" x="2020" y="1171" data-n="4" data-k="10"/>
-<use xlink:href="#yes" x="2204" y="1171" data-n="4" data-k="11"/>
-<use xlink:href="#yes" x="2388" y="1171" data-n="4" data-k="12"/>
-<use xlink:href="#yes" x="2572" y="1171" data-n="4" data-k="13"/>
-<use xlink:href="#yes" x="2756" y="1171" data-n="4" data-k="14"/>
-<use xlink:href="#yes" x="2940" y="1171" data-n="4" data-k="15"/>
-<path d="M272 1248L3032 1248" stroke="#dbe4e7" stroke-width="2"/>
-<text x="180" y="1349" font-size="68" fill="#162f44" font-weight="700" >5</text>
-<use xlink:href="#yes" x="364" y="1325" data-n="5" data-k="1"/>
-<use xlink:href="#yes" x="548" y="1325" data-n="5" data-k="2"/>
-<use xlink:href="#no" x="732" y="1325" data-n="5" data-k="3"/>
-<use xlink:href="#special" x="916" y="1325" data-n="5" data-k="4"/>
-<use xlink:href="#yes" x="1100" y="1325" data-n="5" data-k="5"/>
-<use xlink:href="#unknown" x="1284" y="1325" data-n="5" data-k="6"/>
-<use xlink:href="#unknown" x="1468" y="1325" data-n="5" data-k="7"/>
-<use xlink:href="#unknown" x="1652" y="1325" data-n="5" data-k="8"/>
-<use xlink:href="#unknown" x="1836" y="1325" data-n="5" data-k="9"/>
-<use xlink:href="#yes" x="2020" y="1325" data-n="5" data-k="10"/>
-<use xlink:href="#unknown" x="2204" y="1325" data-n="5" data-k="11"/>
-<use xlink:href="#unknown" x="2388" y="1325" data-n="5" data-k="12"/>
-<use xlink:href="#unknown" x="2572" y="1325" data-n="5" data-k="13"/>
-<use xlink:href="#unknown" x="2756" y="1325" data-n="5" data-k="14"/>
-<use xlink:href="#special" x="2940" y="1325" data-n="5" data-k="15"/>
-<path d="M272 1402L3032 1402" stroke="#dbe4e7" stroke-width="2"/>
-<text x="180" y="1503" font-size="68" fill="#162f44" font-weight="700" >6</text>
-<use xlink:href="#yes" x="364" y="1479" data-n="6" data-k="1"/>
-<use xlink:href="#yes" x="548" y="1479" data-n="6" data-k="2"/>
-<use xlink:href="#yes" x="732" y="1479" data-n="6" data-k="3"/>
-<use xlink:href="#yes" x="916" y="1479" data-n="6" data-k="4"/>
-<use xlink:href="#special" x="1100" y="1479" data-n="6" data-k="5"/>
-<use xlink:href="#yes" x="1284" y="1479" data-n="6" data-k="6"/>
-<use xlink:href="#special" x="1468" y="1479" data-n="6" data-k="7"/>
-<use xlink:href="#yes" x="1652" y="1479" data-n="6" data-k="8"/>
-<use xlink:href="#yes" x="1836" y="1479" data-n="6" data-k="9"/>
-<use xlink:href="#yes" x="2020" y="1479" data-n="6" data-k="10"/>
-<use xlink:href="#unknown" x="2204" y="1479" data-n="6" data-k="11"/>
-<use xlink:href="#yes" x="2388" y="1479" data-n="6" data-k="12"/>
-<use xlink:href="#unknown" x="2572" y="1479" data-n="6" data-k="13"/>
-<use xlink:href="#yes" x="2756" y="1479" data-n="6" data-k="14"/>
-<use xlink:href="#yes" x="2940" y="1479" data-n="6" data-k="15"/>
-<path d="M272 1556L3032 1556" stroke="#dbe4e7" stroke-width="2"/>
-<text x="180" y="1657" font-size="68" fill="#162f44" font-weight="700" >7</text>
-<use xlink:href="#yes" x="364" y="1633" data-n="7" data-k="1"/>
-<use xlink:href="#yes" x="548" y="1633" data-n="7" data-k="2"/>
-<use xlink:href="#no" x="732" y="1633" data-n="7" data-k="3"/>
-<use xlink:href="#special" x="916" y="1633" data-n="7" data-k="4"/>
-<use xlink:href="#unknown" x="1100" y="1633" data-n="7" data-k="5"/>
-<use xlink:href="#unknown" x="1284" y="1633" data-n="7" data-k="6"/>
-<use xlink:href="#yes" x="1468" y="1633" data-n="7" data-k="7"/>
-<use xlink:href="#unknown" x="1652" y="1633" data-n="7" data-k="8"/>
-<use xlink:href="#unknown" x="1836" y="1633" data-n="7" data-k="9"/>
-<use xlink:href="#unknown" x="2020" y="1633" data-n="7" data-k="10"/>
-<use xlink:href="#unknown" x="2204" y="1633" data-n="7" data-k="11"/>
-<use xlink:href="#unknown" x="2388" y="1633" data-n="7" data-k="12"/>
-<use xlink:href="#unknown" x="2572" y="1633" data-n="7" data-k="13"/>
-<use xlink:href="#yes" x="2756" y="1633" data-n="7" data-k="14"/>
-<use xlink:href="#unknown" x="2940" y="1633" data-n="7" data-k="15"/>
-<path d="M272 1710L3032 1710" stroke="#dbe4e7" stroke-width="2"/>
-<text x="180" y="1811" font-size="68" fill="#162f44" font-weight="700" >8</text>
-<use xlink:href="#yes" x="364" y="1787" data-n="8" data-k="1"/>
-<use xlink:href="#yes" x="548" y="1787" data-n="8" data-k="2"/>
-<use xlink:href="#no" x="732" y="1787" data-n="8" data-k="3"/>
-<use xlink:href="#yes" x="916" y="1787" data-n="8" data-k="4"/>
-<use xlink:href="#unknown" x="1100" y="1787" data-n="8" data-k="5"/>
-<use xlink:href="#special" x="1284" y="1787" data-n="8" data-k="6"/>
-<use xlink:href="#unknown" x="1468" y="1787" data-n="8" data-k="7"/>
-<use xlink:href="#yes" x="1652" y="1787" data-n="8" data-k="8"/>
-<use xlink:href="#unknown" x="1836" y="1787" data-n="8" data-k="9"/>
-<use xlink:href="#unknown" x="2020" y="1787" data-n="8" data-k="10"/>
-<use xlink:href="#unknown" x="2204" y="1787" data-n="8" data-k="11"/>
-<use xlink:href="#yes" x="2388" y="1787" data-n="8" data-k="12"/>
-<use xlink:href="#unknown" x="2572" y="1787" data-n="8" data-k="13"/>
-<use xlink:href="#unknown" x="2756" y="1787" data-n="8" data-k="14"/>
-<use xlink:href="#unknown" x="2940" y="1787" data-n="8" data-k="15"/>
-<path d="M272 1864L3032 1864" stroke="#dbe4e7" stroke-width="2"/>
-<text x="180" y="1965" font-size="68" fill="#162f44" font-weight="700" >9</text>
-<use xlink:href="#yes" x="364" y="1941" data-n="9" data-k="1"/>
-<use xlink:href="#yes" x="548" y="1941" data-n="9" data-k="2"/>
-<use xlink:href="#yes" x="732" y="1941" data-n="9" data-k="3"/>
-<use xlink:href="#special" x="916" y="1941" data-n="9" data-k="4"/>
-<use xlink:href="#unknown" x="1100" y="1941" data-n="9" data-k="5"/>
-<use xlink:href="#yes" x="1284" y="1941" data-n="9" data-k="6"/>
-<use xlink:href="#unknown" x="1468" y="1941" data-n="9" data-k="7"/>
-<use xlink:href="#unknown" x="1652" y="1941" data-n="9" data-k="8"/>
-<use xlink:href="#yes" x="1836" y="1941" data-n="9" data-k="9"/>
-<use xlink:href="#unknown" x="2020" y="1941" data-n="9" data-k="10"/>
-<use xlink:href="#unknown" x="2204" y="1941" data-n="9" data-k="11"/>
-<use xlink:href="#special" x="2388" y="1941" data-n="9" data-k="12"/>
-<use xlink:href="#unknown" x="2572" y="1941" data-n="9" data-k="13"/>
-<use xlink:href="#unknown" x="2756" y="1941" data-n="9" data-k="14"/>
-<use xlink:href="#unknown" x="2940" y="1941" data-n="9" data-k="15"/>
-<path d="M272 2018L3032 2018" stroke="#dbe4e7" stroke-width="2"/>
-<text x="180" y="2119" font-size="68" fill="#162f44" font-weight="700" >10</text>
-<use xlink:href="#yes" x="364" y="2095" data-n="10" data-k="1"/>
-<use xlink:href="#yes" x="548" y="2095" data-n="10" data-k="2"/>
-<use xlink:href="#no" x="732" y="2095" data-n="10" data-k="3"/>
-<use xlink:href="#yes" x="916" y="2095" data-n="10" data-k="4"/>
-<use xlink:href="#yes" x="1100" y="2095" data-n="10" data-k="5"/>
-<use xlink:href="#special" x="1284" y="2095" data-n="10" data-k="6"/>
-<use xlink:href="#unknown" x="1468" y="2095" data-n="10" data-k="7"/>
-<use xlink:href="#special" x="1652" y="2095" data-n="10" data-k="8"/>
-<use xlink:href="#unknown" x="1836" y="2095" data-n="10" data-k="9"/>
-<use xlink:href="#yes" x="2020" y="2095" data-n="10" data-k="10"/>
-<use xlink:href="#unknown" x="2204" y="2095" data-n="10" data-k="11"/>
-<use xlink:href="#special" x="2388" y="2095" data-n="10" data-k="12"/>
-<use xlink:href="#unknown" x="2572" y="2095" data-n="10" data-k="13"/>
-<use xlink:href="#unknown" x="2756" y="2095" data-n="10" data-k="14"/>
-<use xlink:href="#yes" x="2940" y="2095" data-n="10" data-k="15"/>
-<path d="M272 2172L3032 2172" stroke="#dbe4e7" stroke-width="2"/>
-<text x="180" y="2273" font-size="68" fill="#162f44" font-weight="700" >11</text>
-<use xlink:href="#yes" x="364" y="2249" data-n="11" data-k="1"/>
-<use xlink:href="#yes" x="548" y="2249" data-n="11" data-k="2"/>
-<use xlink:href="#no" x="732" y="2249" data-n="11" data-k="3"/>
-<use xlink:href="#special" x="916" y="2249" data-n="11" data-k="4"/>
-<use xlink:href="#unknown" x="1100" y="2249" data-n="11" data-k="5"/>
-<use xlink:href="#unknown" x="1284" y="2249" data-n="11" data-k="6"/>
-<use xlink:href="#unknown" x="1468" y="2249" data-n="11" data-k="7"/>
-<use xlink:href="#unknown" x="1652" y="2249" data-n="11" data-k="8"/>
-<use xlink:href="#unknown" x="1836" y="2249" data-n="11" data-k="9"/>
-<use xlink:href="#unknown" x="2020" y="2249" data-n="11" data-k="10"/>
-<use xlink:href="#yes" x="2204" y="2249" data-n="11" data-k="11"/>
-<use xlink:href="#unknown" x="2388" y="2249" data-n="11" data-k="12"/>
-<use xlink:href="#unknown" x="2572" y="2249" data-n="11" data-k="13"/>
-<use xlink:href="#unknown" x="2756" y="2249" data-n="11" data-k="14"/>
-<use xlink:href="#unknown" x="2940" y="2249" data-n="11" data-k="15"/>
-<path d="M272 2326L3032 2326" stroke="#dbe4e7" stroke-width="2"/>
-<text x="180" y="2427" font-size="68" fill="#162f44" font-weight="700" >12</text>
-<use xlink:href="#yes" x="364" y="2403" data-n="12" data-k="1"/>
-<use xlink:href="#yes" x="548" y="2403" data-n="12" data-k="2"/>
-<use xlink:href="#yes" x="732" y="2403" data-n="12" data-k="3"/>
-<use xlink:href="#yes" x="916" y="2403" data-n="12" data-k="4"/>
-<use xlink:href="#unknown" x="1100" y="2403" data-n="12" data-k="5"/>
-<use xlink:href="#yes" x="1284" y="2403" data-n="12" data-k="6"/>
-<use xlink:href="#unknown" x="1468" y="2403" data-n="12" data-k="7"/>
-<use xlink:href="#yes" x="1652" y="2403" data-n="12" data-k="8"/>
-<use xlink:href="#special" x="1836" y="2403" data-n="12" data-k="9"/>
-<use xlink:href="#special" x="2020" y="2403" data-n="12" data-k="10"/>
-<use xlink:href="#unknown" x="2204" y="2403" data-n="12" data-k="11"/>
-<use xlink:href="#yes" x="2388" y="2403" data-n="12" data-k="12"/>
-<use xlink:href="#unknown" x="2572" y="2403" data-n="12" data-k="13"/>
-<use xlink:href="#unknown" x="2756" y="2403" data-n="12" data-k="14"/>
-<use xlink:href="#unknown" x="2940" y="2403" data-n="12" data-k="15"/>
-<path d="M272 2480L3032 2480" stroke="#dbe4e7" stroke-width="2"/>
-<text x="180" y="2581" font-size="68" fill="#162f44" font-weight="700" >13</text>
-<use xlink:href="#yes" x="364" y="2557" data-n="13" data-k="1"/>
-<use xlink:href="#yes" x="548" y="2557" data-n="13" data-k="2"/>
-<use xlink:href="#no" x="732" y="2557" data-n="13" data-k="3"/>
-<use xlink:href="#special" x="916" y="2557" data-n="13" data-k="4"/>
-<use xlink:href="#unknown" x="1100" y="2557" data-n="13" data-k="5"/>
-<use xlink:href="#unknown" x="1284" y="2557" data-n="13" data-k="6"/>
-<use xlink:href="#unknown" x="1468" y="2557" data-n="13" data-k="7"/>
-<use xlink:href="#unknown" x="1652" y="2557" data-n="13" data-k="8"/>
-<use xlink:href="#unknown" x="1836" y="2557" data-n="13" data-k="9"/>
-<use xlink:href="#unknown" x="2020" y="2557" data-n="13" data-k="10"/>
-<use xlink:href="#unknown" x="2204" y="2557" data-n="13" data-k="11"/>
-<use xlink:href="#unknown" x="2388" y="2557" data-n="13" data-k="12"/>
-<use xlink:href="#yes" x="2572" y="2557" data-n="13" data-k="13"/>
-<use xlink:href="#unknown" x="2756" y="2557" data-n="13" data-k="14"/>
-<use xlink:href="#unknown" x="2940" y="2557" data-n="13" data-k="15"/>
-<path d="M272 2634L3032 2634" stroke="#dbe4e7" stroke-width="2"/>
-<text x="180" y="2735" font-size="68" fill="#162f44" font-weight="700" >14</text>
-<use xlink:href="#yes" x="364" y="2711" data-n="14" data-k="1"/>
-<use xlink:href="#yes" x="548" y="2711" data-n="14" data-k="2"/>
-<use xlink:href="#no" x="732" y="2711" data-n="14" data-k="3"/>
-<use xlink:href="#yes" x="916" y="2711" data-n="14" data-k="4"/>
-<use xlink:href="#unknown" x="1100" y="2711" data-n="14" data-k="5"/>
-<use xlink:href="#unknown" x="1284" y="2711" data-n="14" data-k="6"/>
-<use xlink:href="#yes" x="1468" y="2711" data-n="14" data-k="7"/>
-<use xlink:href="#special" x="1652" y="2711" data-n="14" data-k="8"/>
-<use xlink:href="#unknown" x="1836" y="2711" data-n="14" data-k="9"/>
-<use xlink:href="#unknown" x="2020" y="2711" data-n="14" data-k="10"/>
-<use xlink:href="#unknown" x="2204" y="2711" data-n="14" data-k="11"/>
-<use xlink:href="#unknown" x="2388" y="2711" data-n="14" data-k="12"/>
-<use xlink:href="#unknown" x="2572" y="2711" data-n="14" data-k="13"/>
-<use xlink:href="#yes" x="2756" y="2711" data-n="14" data-k="14"/>
-<use xlink:href="#unknown" x="2940" y="2711" data-n="14" data-k="15"/>
-<path d="M272 2788L3032 2788" stroke="#dbe4e7" stroke-width="2"/>
-<text x="180" y="2889" font-size="68" fill="#162f44" font-weight="700" >15</text>
-<use xlink:href="#yes" x="364" y="2865" data-n="15" data-k="1"/>
-<use xlink:href="#yes" x="548" y="2865" data-n="15" data-k="2"/>
-<use xlink:href="#yes" x="732" y="2865" data-n="15" data-k="3"/>
-<use xlink:href="#special" x="916" y="2865" data-n="15" data-k="4"/>
-<use xlink:href="#yes" x="1100" y="2865" data-n="15" data-k="5"/>
-<use xlink:href="#yes" x="1284" y="2865" data-n="15" data-k="6"/>
-<use xlink:href="#unknown" x="1468" y="2865" data-n="15" data-k="7"/>
-<use xlink:href="#unknown" x="1652" y="2865" data-n="15" data-k="8"/>
-<use xlink:href="#special" x="1836" y="2865" data-n="15" data-k="9"/>
-<use xlink:href="#yes" x="2020" y="2865" data-n="15" data-k="10"/>
-<use xlink:href="#unknown" x="2204" y="2865" data-n="15" data-k="11"/>
-<use xlink:href="#special" x="2388" y="2865" data-n="15" data-k="12"/>
-<use xlink:href="#unknown" x="2572" y="2865" data-n="15" data-k="13"/>
-<use xlink:href="#unknown" x="2756" y="2865" data-n="15" data-k="14"/>
-<use xlink:href="#yes" x="2940" y="2865" data-n="15" data-k="15"/>
-<path d="M272 2942L3032 2942" stroke="#c4d3d8" stroke-width="3"/>
+</g>
+<rect x="60" y="920" width="3720" height="3720" rx="26" fill="#eaf0f1"/>
+<rect x="180" y="1040" width="3600" height="3600" fill="#fff"/>
+<path d="M180 1040v3600 M180 1040h3600" fill="none" stroke="#b7cbd0" stroke-width="4"/>
+<path d="M300 1040v3600 M180 1160h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M420 1040v3600 M180 1280h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M540 1040v3600 M180 1400h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M660 1040v3600 M180 1520h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M780 1040v3600 M180 1640h3600" fill="none" stroke="#b7cbd0" stroke-width="4"/>
+<path d="M900 1040v3600 M180 1760h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M1020 1040v3600 M180 1880h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M1140 1040v3600 M180 2000h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M1260 1040v3600 M180 2120h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M1380 1040v3600 M180 2240h3600" fill="none" stroke="#b7cbd0" stroke-width="4"/>
+<path d="M1500 1040v3600 M180 2360h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M1620 1040v3600 M180 2480h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M1740 1040v3600 M180 2600h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M1860 1040v3600 M180 2720h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M1980 1040v3600 M180 2840h3600" fill="none" stroke="#b7cbd0" stroke-width="4"/>
+<path d="M2100 1040v3600 M180 2960h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M2220 1040v3600 M180 3080h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M2340 1040v3600 M180 3200h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M2460 1040v3600 M180 3320h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M2580 1040v3600 M180 3440h3600" fill="none" stroke="#b7cbd0" stroke-width="4"/>
+<path d="M2700 1040v3600 M180 3560h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M2820 1040v3600 M180 3680h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M2940 1040v3600 M180 3800h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M3060 1040v3600 M180 3920h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M3180 1040v3600 M180 4040h3600" fill="none" stroke="#b7cbd0" stroke-width="4"/>
+<path d="M3300 1040v3600 M180 4160h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M3420 1040v3600 M180 4280h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M3540 1040v3600 M180 4400h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M3660 1040v3600 M180 4520h3600" fill="none" stroke="#dce6e9" stroke-width="2"/>
+<path d="M3780 1040v3600 M180 4640h3600" fill="none" stroke="#b7cbd0" stroke-width="4"/>
+<text x="240" y="1000" fill="#162f44" font-size="55" font-weight="600" >1</text>
+<text x="120" y="1120" fill="#162f44" font-size="55" font-weight="600" >1</text>
+<text x="360" y="1000" fill="#162f44" font-size="55" font-weight="600" >2</text>
+<text x="120" y="1240" fill="#162f44" font-size="55" font-weight="600" >2</text>
+<text x="480" y="1000" fill="#162f44" font-size="55" font-weight="600" >3</text>
+<text x="120" y="1360" fill="#162f44" font-size="55" font-weight="600" >3</text>
+<text x="600" y="1000" fill="#162f44" font-size="55" font-weight="600" >4</text>
+<text x="120" y="1480" fill="#162f44" font-size="55" font-weight="600" >4</text>
+<text x="720" y="1000" fill="#0f3448" font-size="55" font-weight="750" >5</text>
+<text x="120" y="1600" fill="#0f3448" font-size="55" font-weight="750" >5</text>
+<text x="840" y="1000" fill="#162f44" font-size="55" font-weight="600" >6</text>
+<text x="120" y="1720" fill="#162f44" font-size="55" font-weight="600" >6</text>
+<text x="960" y="1000" fill="#162f44" font-size="55" font-weight="600" >7</text>
+<text x="120" y="1840" fill="#162f44" font-size="55" font-weight="600" >7</text>
+<text x="1080" y="1000" fill="#162f44" font-size="55" font-weight="600" >8</text>
+<text x="120" y="1960" fill="#162f44" font-size="55" font-weight="600" >8</text>
+<text x="1200" y="1000" fill="#162f44" font-size="55" font-weight="600" >9</text>
+<text x="120" y="2080" fill="#162f44" font-size="55" font-weight="600" >9</text>
+<text x="1320" y="1000" fill="#0f3448" font-size="55" font-weight="750" >10</text>
+<text x="120" y="2200" fill="#0f3448" font-size="55" font-weight="750" >10</text>
+<text x="1440" y="1000" fill="#162f44" font-size="55" font-weight="600" >11</text>
+<text x="120" y="2320" fill="#162f44" font-size="55" font-weight="600" >11</text>
+<text x="1560" y="1000" fill="#162f44" font-size="55" font-weight="600" >12</text>
+<text x="120" y="2440" fill="#162f44" font-size="55" font-weight="600" >12</text>
+<text x="1680" y="1000" fill="#162f44" font-size="55" font-weight="600" >13</text>
+<text x="120" y="2560" fill="#162f44" font-size="55" font-weight="600" >13</text>
+<text x="1800" y="1000" fill="#162f44" font-size="55" font-weight="600" >14</text>
+<text x="120" y="2680" fill="#162f44" font-size="55" font-weight="600" >14</text>
+<text x="1920" y="1000" fill="#0f3448" font-size="55" font-weight="750" >15</text>
+<text x="120" y="2800" fill="#0f3448" font-size="55" font-weight="750" >15</text>
+<text x="2040" y="1000" fill="#162f44" font-size="55" font-weight="600" >16</text>
+<text x="120" y="2920" fill="#162f44" font-size="55" font-weight="600" >16</text>
+<text x="2160" y="1000" fill="#162f44" font-size="55" font-weight="600" >17</text>
+<text x="120" y="3040" fill="#162f44" font-size="55" font-weight="600" >17</text>
+<text x="2280" y="1000" fill="#162f44" font-size="55" font-weight="600" >18</text>
+<text x="120" y="3160" fill="#162f44" font-size="55" font-weight="600" >18</text>
+<text x="2400" y="1000" fill="#162f44" font-size="55" font-weight="600" >19</text>
+<text x="120" y="3280" fill="#162f44" font-size="55" font-weight="600" >19</text>
+<text x="2520" y="1000" fill="#0f3448" font-size="55" font-weight="750" >20</text>
+<text x="120" y="3400" fill="#0f3448" font-size="55" font-weight="750" >20</text>
+<text x="2640" y="1000" fill="#162f44" font-size="55" font-weight="600" >21</text>
+<text x="120" y="3520" fill="#162f44" font-size="55" font-weight="600" >21</text>
+<text x="2760" y="1000" fill="#162f44" font-size="55" font-weight="600" >22</text>
+<text x="120" y="3640" fill="#162f44" font-size="55" font-weight="600" >22</text>
+<text x="2880" y="1000" fill="#162f44" font-size="55" font-weight="600" >23</text>
+<text x="120" y="3760" fill="#162f44" font-size="55" font-weight="600" >23</text>
+<text x="3000" y="1000" fill="#162f44" font-size="55" font-weight="600" >24</text>
+<text x="120" y="3880" fill="#162f44" font-size="55" font-weight="600" >24</text>
+<text x="3120" y="1000" fill="#0f3448" font-size="55" font-weight="750" >25</text>
+<text x="120" y="4000" fill="#0f3448" font-size="55" font-weight="750" >25</text>
+<text x="3240" y="1000" fill="#162f44" font-size="55" font-weight="600" >26</text>
+<text x="120" y="4120" fill="#162f44" font-size="55" font-weight="600" >26</text>
+<text x="3360" y="1000" fill="#162f44" font-size="55" font-weight="600" >27</text>
+<text x="120" y="4240" fill="#162f44" font-size="55" font-weight="600" >27</text>
+<text x="3480" y="1000" fill="#162f44" font-size="55" font-weight="600" >28</text>
+<text x="120" y="4360" fill="#162f44" font-size="55" font-weight="600" >28</text>
+<text x="3600" y="1000" fill="#162f44" font-size="55" font-weight="600" >29</text>
+<text x="120" y="4480" fill="#162f44" font-size="55" font-weight="600" >29</text>
+<text x="3720" y="1000" fill="#0f3448" font-size="55" font-weight="750" >30</text>
+<text x="120" y="4600" fill="#0f3448" font-size="55" font-weight="750" >30</text>
+<path d="M74 936l92 88" stroke="#8ba7b3" stroke-width="3"/>
+<text x="96" y="1015" fill="#162f44" font-size="52" font-weight="500" font-family="Times New Roman,serif" font-style="italic">n</text>
+<text x="143" y="975" fill="#162f44" font-size="52" font-weight="500" font-family="Times New Roman,serif" font-style="italic">k</text>
+<g><title>n = 1, k = 1 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="1" x="240" y="1100" transform="translate(240 1100) scale(0.67) translate(-240 -1100)"/></g>
+<g><title>n = 1, k = 2 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="2" x="360" y="1100" transform="translate(360 1100) scale(0.67) translate(-360 -1100)"/></g>
+<g><title>n = 1, k = 3 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="3" x="480" y="1100" transform="translate(480 1100) scale(0.67) translate(-480 -1100)"/></g>
+<g><title>n = 1, k = 4 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="4" x="600" y="1100" transform="translate(600 1100) scale(0.67) translate(-600 -1100)"/></g>
+<g><title>n = 1, k = 5 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="5" x="720" y="1100" transform="translate(720 1100) scale(0.67) translate(-720 -1100)"/></g>
+<g><title>n = 1, k = 6 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="6" x="840" y="1100" transform="translate(840 1100) scale(0.67) translate(-840 -1100)"/></g>
+<g><title>n = 1, k = 7 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="7" x="960" y="1100" transform="translate(960 1100) scale(0.67) translate(-960 -1100)"/></g>
+<g><title>n = 1, k = 8 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="8" x="1080" y="1100" transform="translate(1080 1100) scale(0.67) translate(-1080 -1100)"/></g>
+<g><title>n = 1, k = 9 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="9" x="1200" y="1100" transform="translate(1200 1100) scale(0.67) translate(-1200 -1100)"/></g>
+<g><title>n = 1, k = 10 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="10" x="1320" y="1100" transform="translate(1320 1100) scale(0.67) translate(-1320 -1100)"/></g>
+<g><title>n = 1, k = 11 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="11" x="1440" y="1100" transform="translate(1440 1100) scale(0.67) translate(-1440 -1100)"/></g>
+<g><title>n = 1, k = 12 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="12" x="1560" y="1100" transform="translate(1560 1100) scale(0.67) translate(-1560 -1100)"/></g>
+<g><title>n = 1, k = 13 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="13" x="1680" y="1100" transform="translate(1680 1100) scale(0.67) translate(-1680 -1100)"/></g>
+<g><title>n = 1, k = 14 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="14" x="1800" y="1100" transform="translate(1800 1100) scale(0.67) translate(-1800 -1100)"/></g>
+<g><title>n = 1, k = 15 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="15" x="1920" y="1100" transform="translate(1920 1100) scale(0.67) translate(-1920 -1100)"/></g>
+<g><title>n = 1, k = 16 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="16" x="2040" y="1100" transform="translate(2040 1100) scale(0.67) translate(-2040 -1100)"/></g>
+<g><title>n = 1, k = 17 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="17" x="2160" y="1100" transform="translate(2160 1100) scale(0.67) translate(-2160 -1100)"/></g>
+<g><title>n = 1, k = 18 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="18" x="2280" y="1100" transform="translate(2280 1100) scale(0.67) translate(-2280 -1100)"/></g>
+<g><title>n = 1, k = 19 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="19" x="2400" y="1100" transform="translate(2400 1100) scale(0.67) translate(-2400 -1100)"/></g>
+<g><title>n = 1, k = 20 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="20" x="2520" y="1100" transform="translate(2520 1100) scale(0.67) translate(-2520 -1100)"/></g>
+<g><title>n = 1, k = 21 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="21" x="2640" y="1100" transform="translate(2640 1100) scale(0.67) translate(-2640 -1100)"/></g>
+<g><title>n = 1, k = 22 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="22" x="2760" y="1100" transform="translate(2760 1100) scale(0.67) translate(-2760 -1100)"/></g>
+<g><title>n = 1, k = 23 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="23" x="2880" y="1100" transform="translate(2880 1100) scale(0.67) translate(-2880 -1100)"/></g>
+<g><title>n = 1, k = 24 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="24" x="3000" y="1100" transform="translate(3000 1100) scale(0.67) translate(-3000 -1100)"/></g>
+<g><title>n = 1, k = 25 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="25" x="3120" y="1100" transform="translate(3120 1100) scale(0.67) translate(-3120 -1100)"/></g>
+<g><title>n = 1, k = 26 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="26" x="3240" y="1100" transform="translate(3240 1100) scale(0.67) translate(-3240 -1100)"/></g>
+<g><title>n = 1, k = 27 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="27" x="3360" y="1100" transform="translate(3360 1100) scale(0.67) translate(-3360 -1100)"/></g>
+<g><title>n = 1, k = 28 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="28" x="3480" y="1100" transform="translate(3480 1100) scale(0.67) translate(-3480 -1100)"/></g>
+<g><title>n = 1, k = 29 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="29" x="3600" y="1100" transform="translate(3600 1100) scale(0.67) translate(-3600 -1100)"/></g>
+<g><title>n = 1, k = 30 · 按约定标绿</title><use xlink:href="#yes" data-n="1" data-k="30" x="3720" y="1100" transform="translate(3720 1100) scale(0.67) translate(-3720 -1100)"/></g>
+<g><title>n = 2, k = 1 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="1" x="240" y="1220" transform="translate(240 1220) scale(0.67) translate(-240 -1220)"/></g>
+<g><title>n = 2, k = 2 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="2" x="360" y="1220" transform="translate(360 1220) scale(0.67) translate(-360 -1220)"/></g>
+<g><title>n = 2, k = 3 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="3" x="480" y="1220" transform="translate(480 1220) scale(0.67) translate(-480 -1220)"/></g>
+<g><title>n = 2, k = 4 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="4" x="600" y="1220" transform="translate(600 1220) scale(0.67) translate(-600 -1220)"/></g>
+<g><title>n = 2, k = 5 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="5" x="720" y="1220" transform="translate(720 1220) scale(0.67) translate(-720 -1220)"/></g>
+<g><title>n = 2, k = 6 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="6" x="840" y="1220" transform="translate(840 1220) scale(0.67) translate(-840 -1220)"/></g>
+<g><title>n = 2, k = 7 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="7" x="960" y="1220" transform="translate(960 1220) scale(0.67) translate(-960 -1220)"/></g>
+<g><title>n = 2, k = 8 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="8" x="1080" y="1220" transform="translate(1080 1220) scale(0.67) translate(-1080 -1220)"/></g>
+<g><title>n = 2, k = 9 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="9" x="1200" y="1220" transform="translate(1200 1220) scale(0.67) translate(-1200 -1220)"/></g>
+<g><title>n = 2, k = 10 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="10" x="1320" y="1220" transform="translate(1320 1220) scale(0.67) translate(-1320 -1220)"/></g>
+<g><title>n = 2, k = 11 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="11" x="1440" y="1220" transform="translate(1440 1220) scale(0.67) translate(-1440 -1220)"/></g>
+<g><title>n = 2, k = 12 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="12" x="1560" y="1220" transform="translate(1560 1220) scale(0.67) translate(-1560 -1220)"/></g>
+<g><title>n = 2, k = 13 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="13" x="1680" y="1220" transform="translate(1680 1220) scale(0.67) translate(-1680 -1220)"/></g>
+<g><title>n = 2, k = 14 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="14" x="1800" y="1220" transform="translate(1800 1220) scale(0.67) translate(-1800 -1220)"/></g>
+<g><title>n = 2, k = 15 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="15" x="1920" y="1220" transform="translate(1920 1220) scale(0.67) translate(-1920 -1220)"/></g>
+<g><title>n = 2, k = 16 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="16" x="2040" y="1220" transform="translate(2040 1220) scale(0.67) translate(-2040 -1220)"/></g>
+<g><title>n = 2, k = 17 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="17" x="2160" y="1220" transform="translate(2160 1220) scale(0.67) translate(-2160 -1220)"/></g>
+<g><title>n = 2, k = 18 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="18" x="2280" y="1220" transform="translate(2280 1220) scale(0.67) translate(-2280 -1220)"/></g>
+<g><title>n = 2, k = 19 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="19" x="2400" y="1220" transform="translate(2400 1220) scale(0.67) translate(-2400 -1220)"/></g>
+<g><title>n = 2, k = 20 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="20" x="2520" y="1220" transform="translate(2520 1220) scale(0.67) translate(-2520 -1220)"/></g>
+<g><title>n = 2, k = 21 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="21" x="2640" y="1220" transform="translate(2640 1220) scale(0.67) translate(-2640 -1220)"/></g>
+<g><title>n = 2, k = 22 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="22" x="2760" y="1220" transform="translate(2760 1220) scale(0.67) translate(-2760 -1220)"/></g>
+<g><title>n = 2, k = 23 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="23" x="2880" y="1220" transform="translate(2880 1220) scale(0.67) translate(-2880 -1220)"/></g>
+<g><title>n = 2, k = 24 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="24" x="3000" y="1220" transform="translate(3000 1220) scale(0.67) translate(-3000 -1220)"/></g>
+<g><title>n = 2, k = 25 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="25" x="3120" y="1220" transform="translate(3120 1220) scale(0.67) translate(-3120 -1220)"/></g>
+<g><title>n = 2, k = 26 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="26" x="3240" y="1220" transform="translate(3240 1220) scale(0.67) translate(-3240 -1220)"/></g>
+<g><title>n = 2, k = 27 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="27" x="3360" y="1220" transform="translate(3360 1220) scale(0.67) translate(-3360 -1220)"/></g>
+<g><title>n = 2, k = 28 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="28" x="3480" y="1220" transform="translate(3480 1220) scale(0.67) translate(-3480 -1220)"/></g>
+<g><title>n = 2, k = 29 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="29" x="3600" y="1220" transform="translate(3600 1220) scale(0.67) translate(-3600 -1220)"/></g>
+<g><title>n = 2, k = 30 · 按约定标绿</title><use xlink:href="#yes" data-n="2" data-k="30" x="3720" y="1220" transform="translate(3720 1220) scale(0.67) translate(-3720 -1220)"/></g>
+<g><title>n = 3, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="1" x="240" y="1340" transform="translate(240 1340) scale(0.67) translate(-240 -1340)"/></g>
+<g><title>n = 3, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="2" x="360" y="1340" transform="translate(360 1340) scale(0.67) translate(-360 -1340)"/></g>
+<g><title>n = 3, k = 3 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="3" x="480" y="1340" transform="translate(480 1340) scale(0.67) translate(-480 -1340)"/></g>
+<g><title>n = 3, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="4" x="600" y="1340" transform="translate(600 1340) scale(0.67) translate(-600 -1340)"/></g>
+<g><title>n = 3, k = 5 · 非平凡构造</title><use xlink:href="#special" data-n="3" data-k="5" x="720" y="1340" transform="translate(720 1340) scale(0.67) translate(-720 -1340)"/></g>
+<g><title>n = 3, k = 6 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="6" x="840" y="1340" transform="translate(840 1340) scale(0.67) translate(-840 -1340)"/></g>
+<g><title>n = 3, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="3" data-k="7" x="960" y="1340" transform="translate(960 1340) scale(0.63) translate(-960 -1340)"/></g>
+<g><title>n = 3, k = 8 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="8" x="1080" y="1340" transform="translate(1080 1340) scale(0.67) translate(-1080 -1340)"/></g>
+<g><title>n = 3, k = 9 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="9" x="1200" y="1340" transform="translate(1200 1340) scale(0.67) translate(-1200 -1340)"/></g>
+<g><title>n = 3, k = 10 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="10" x="1320" y="1340" transform="translate(1320 1340) scale(0.67) translate(-1320 -1340)"/></g>
+<g><title>n = 3, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="3" data-k="11" x="1440" y="1340" transform="translate(1440 1340) scale(0.63) translate(-1440 -1340)"/></g>
+<g><title>n = 3, k = 12 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="12" x="1560" y="1340" transform="translate(1560 1340) scale(0.67) translate(-1560 -1340)"/></g>
+<g><title>n = 3, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="3" data-k="13" x="1680" y="1340" transform="translate(1680 1340) scale(0.63) translate(-1680 -1340)"/></g>
+<g><title>n = 3, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="3" data-k="14" x="1800" y="1340" transform="translate(1800 1340) scale(0.63) translate(-1800 -1340)"/></g>
+<g><title>n = 3, k = 15 · 非平凡构造</title><use xlink:href="#special" data-n="3" data-k="15" x="1920" y="1340" transform="translate(1920 1340) scale(0.67) translate(-1920 -1340)"/></g>
+<g><title>n = 3, k = 16 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="16" x="2040" y="1340" transform="translate(2040 1340) scale(0.67) translate(-2040 -1340)"/></g>
+<g><title>n = 3, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="3" data-k="17" x="2160" y="1340" transform="translate(2160 1340) scale(0.63) translate(-2160 -1340)"/></g>
+<g><title>n = 3, k = 18 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="18" x="2280" y="1340" transform="translate(2280 1340) scale(0.67) translate(-2280 -1340)"/></g>
+<g><title>n = 3, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="3" data-k="19" x="2400" y="1340" transform="translate(2400 1340) scale(0.63) translate(-2400 -1340)"/></g>
+<g><title>n = 3, k = 20 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="20" x="2520" y="1340" transform="translate(2520 1340) scale(0.67) translate(-2520 -1340)"/></g>
+<g><title>n = 3, k = 21 · 非平凡构造</title><use xlink:href="#special" data-n="3" data-k="21" x="2640" y="1340" transform="translate(2640 1340) scale(0.67) translate(-2640 -1340)"/></g>
+<g><title>n = 3, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="3" data-k="22" x="2760" y="1340" transform="translate(2760 1340) scale(0.63) translate(-2760 -1340)"/></g>
+<g><title>n = 3, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="3" data-k="23" x="2880" y="1340" transform="translate(2880 1340) scale(0.63) translate(-2880 -1340)"/></g>
+<g><title>n = 3, k = 24 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="24" x="3000" y="1340" transform="translate(3000 1340) scale(0.67) translate(-3000 -1340)"/></g>
+<g><title>n = 3, k = 25 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="25" x="3120" y="1340" transform="translate(3120 1340) scale(0.67) translate(-3120 -1340)"/></g>
+<g><title>n = 3, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="3" data-k="26" x="3240" y="1340" transform="translate(3240 1340) scale(0.63) translate(-3240 -1340)"/></g>
+<g><title>n = 3, k = 27 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="27" x="3360" y="1340" transform="translate(3360 1340) scale(0.67) translate(-3360 -1340)"/></g>
+<g><title>n = 3, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="3" data-k="28" x="3480" y="1340" transform="translate(3480 1340) scale(0.63) translate(-3480 -1340)"/></g>
+<g><title>n = 3, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="3" data-k="29" x="3600" y="1340" transform="translate(3600 1340) scale(0.63) translate(-3600 -1340)"/></g>
+<g><title>n = 3, k = 30 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="3" data-k="30" x="3720" y="1340" transform="translate(3720 1340) scale(0.67) translate(-3720 -1340)"/></g>
+<g><title>n = 4, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="1" x="240" y="1460" transform="translate(240 1460) scale(0.67) translate(-240 -1460)"/></g>
+<g><title>n = 4, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="2" x="360" y="1460" transform="translate(360 1460) scale(0.67) translate(-360 -1460)"/></g>
+<g><title>n = 4, k = 3 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="3" x="480" y="1460" transform="translate(480 1460) scale(0.67) translate(-480 -1460)"/></g>
+<g><title>n = 4, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="4" x="600" y="1460" transform="translate(600 1460) scale(0.67) translate(-600 -1460)"/></g>
+<g><title>n = 4, k = 5 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="5" x="720" y="1460" transform="translate(720 1460) scale(0.67) translate(-720 -1460)"/></g>
+<g><title>n = 4, k = 6 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="6" x="840" y="1460" transform="translate(840 1460) scale(0.67) translate(-840 -1460)"/></g>
+<g><title>n = 4, k = 7 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="7" x="960" y="1460" transform="translate(960 1460) scale(0.67) translate(-960 -1460)"/></g>
+<g><title>n = 4, k = 8 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="8" x="1080" y="1460" transform="translate(1080 1460) scale(0.67) translate(-1080 -1460)"/></g>
+<g><title>n = 4, k = 9 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="9" x="1200" y="1460" transform="translate(1200 1460) scale(0.67) translate(-1200 -1460)"/></g>
+<g><title>n = 4, k = 10 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="10" x="1320" y="1460" transform="translate(1320 1460) scale(0.67) translate(-1320 -1460)"/></g>
+<g><title>n = 4, k = 11 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="11" x="1440" y="1460" transform="translate(1440 1460) scale(0.67) translate(-1440 -1460)"/></g>
+<g><title>n = 4, k = 12 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="12" x="1560" y="1460" transform="translate(1560 1460) scale(0.67) translate(-1560 -1460)"/></g>
+<g><title>n = 4, k = 13 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="13" x="1680" y="1460" transform="translate(1680 1460) scale(0.67) translate(-1680 -1460)"/></g>
+<g><title>n = 4, k = 14 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="14" x="1800" y="1460" transform="translate(1800 1460) scale(0.67) translate(-1800 -1460)"/></g>
+<g><title>n = 4, k = 15 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="15" x="1920" y="1460" transform="translate(1920 1460) scale(0.67) translate(-1920 -1460)"/></g>
+<g><title>n = 4, k = 16 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="16" x="2040" y="1460" transform="translate(2040 1460) scale(0.67) translate(-2040 -1460)"/></g>
+<g><title>n = 4, k = 17 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="17" x="2160" y="1460" transform="translate(2160 1460) scale(0.67) translate(-2160 -1460)"/></g>
+<g><title>n = 4, k = 18 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="18" x="2280" y="1460" transform="translate(2280 1460) scale(0.67) translate(-2280 -1460)"/></g>
+<g><title>n = 4, k = 19 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="19" x="2400" y="1460" transform="translate(2400 1460) scale(0.67) translate(-2400 -1460)"/></g>
+<g><title>n = 4, k = 20 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="20" x="2520" y="1460" transform="translate(2520 1460) scale(0.67) translate(-2520 -1460)"/></g>
+<g><title>n = 4, k = 21 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="21" x="2640" y="1460" transform="translate(2640 1460) scale(0.67) translate(-2640 -1460)"/></g>
+<g><title>n = 4, k = 22 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="22" x="2760" y="1460" transform="translate(2760 1460) scale(0.67) translate(-2760 -1460)"/></g>
+<g><title>n = 4, k = 23 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="23" x="2880" y="1460" transform="translate(2880 1460) scale(0.67) translate(-2880 -1460)"/></g>
+<g><title>n = 4, k = 24 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="24" x="3000" y="1460" transform="translate(3000 1460) scale(0.67) translate(-3000 -1460)"/></g>
+<g><title>n = 4, k = 25 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="25" x="3120" y="1460" transform="translate(3120 1460) scale(0.67) translate(-3120 -1460)"/></g>
+<g><title>n = 4, k = 26 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="26" x="3240" y="1460" transform="translate(3240 1460) scale(0.67) translate(-3240 -1460)"/></g>
+<g><title>n = 4, k = 27 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="27" x="3360" y="1460" transform="translate(3360 1460) scale(0.67) translate(-3360 -1460)"/></g>
+<g><title>n = 4, k = 28 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="28" x="3480" y="1460" transform="translate(3480 1460) scale(0.67) translate(-3480 -1460)"/></g>
+<g><title>n = 4, k = 29 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="29" x="3600" y="1460" transform="translate(3600 1460) scale(0.67) translate(-3600 -1460)"/></g>
+<g><title>n = 4, k = 30 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="4" data-k="30" x="3720" y="1460" transform="translate(3720 1460) scale(0.67) translate(-3720 -1460)"/></g>
+<g><title>n = 5, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="5" data-k="1" x="240" y="1580" transform="translate(240 1580) scale(0.67) translate(-240 -1580)"/></g>
+<g><title>n = 5, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="5" data-k="2" x="360" y="1580" transform="translate(360 1580) scale(0.67) translate(-360 -1580)"/></g>
+<g><title>n = 5, k = 3 · 不可分</title><use xlink:href="#no" data-n="5" data-k="3" x="480" y="1580" transform="translate(480 1580) scale(0.67) translate(-480 -1580)"/></g>
+<g><title>n = 5, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="5" data-k="4" x="600" y="1580" transform="translate(600 1580) scale(0.67) translate(-600 -1580)"/></g>
+<g><title>n = 5, k = 5 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="5" data-k="5" x="720" y="1580" transform="translate(720 1580) scale(0.67) translate(-720 -1580)"/></g>
+<g><title>n = 5, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="6" x="840" y="1580" transform="translate(840 1580) scale(0.63) translate(-840 -1580)"/></g>
+<g><title>n = 5, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="7" x="960" y="1580" transform="translate(960 1580) scale(0.63) translate(-960 -1580)"/></g>
+<g><title>n = 5, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="8" x="1080" y="1580" transform="translate(1080 1580) scale(0.63) translate(-1080 -1580)"/></g>
+<g><title>n = 5, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="9" x="1200" y="1580" transform="translate(1200 1580) scale(0.63) translate(-1200 -1580)"/></g>
+<g><title>n = 5, k = 10 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="5" data-k="10" x="1320" y="1580" transform="translate(1320 1580) scale(0.67) translate(-1320 -1580)"/></g>
+<g><title>n = 5, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="11" x="1440" y="1580" transform="translate(1440 1580) scale(0.63) translate(-1440 -1580)"/></g>
+<g><title>n = 5, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="12" x="1560" y="1580" transform="translate(1560 1580) scale(0.63) translate(-1560 -1580)"/></g>
+<g><title>n = 5, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="13" x="1680" y="1580" transform="translate(1680 1580) scale(0.63) translate(-1680 -1580)"/></g>
+<g><title>n = 5, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="14" x="1800" y="1580" transform="translate(1800 1580) scale(0.63) translate(-1800 -1580)"/></g>
+<g><title>n = 5, k = 15 · 非平凡构造</title><use xlink:href="#special" data-n="5" data-k="15" x="1920" y="1580" transform="translate(1920 1580) scale(0.67) translate(-1920 -1580)"/></g>
+<g><title>n = 5, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="16" x="2040" y="1580" transform="translate(2040 1580) scale(0.63) translate(-2040 -1580)"/></g>
+<g><title>n = 5, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="17" x="2160" y="1580" transform="translate(2160 1580) scale(0.63) translate(-2160 -1580)"/></g>
+<g><title>n = 5, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="18" x="2280" y="1580" transform="translate(2280 1580) scale(0.63) translate(-2280 -1580)"/></g>
+<g><title>n = 5, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="19" x="2400" y="1580" transform="translate(2400 1580) scale(0.63) translate(-2400 -1580)"/></g>
+<g><title>n = 5, k = 20 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="5" data-k="20" x="2520" y="1580" transform="translate(2520 1580) scale(0.67) translate(-2520 -1580)"/></g>
+<g><title>n = 5, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="21" x="2640" y="1580" transform="translate(2640 1580) scale(0.63) translate(-2640 -1580)"/></g>
+<g><title>n = 5, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="22" x="2760" y="1580" transform="translate(2760 1580) scale(0.63) translate(-2760 -1580)"/></g>
+<g><title>n = 5, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="23" x="2880" y="1580" transform="translate(2880 1580) scale(0.63) translate(-2880 -1580)"/></g>
+<g><title>n = 5, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="24" x="3000" y="1580" transform="translate(3000 1580) scale(0.63) translate(-3000 -1580)"/></g>
+<g><title>n = 5, k = 25 · 非平凡构造</title><use xlink:href="#special" data-n="5" data-k="25" x="3120" y="1580" transform="translate(3120 1580) scale(0.67) translate(-3120 -1580)"/></g>
+<g><title>n = 5, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="26" x="3240" y="1580" transform="translate(3240 1580) scale(0.63) translate(-3240 -1580)"/></g>
+<g><title>n = 5, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="27" x="3360" y="1580" transform="translate(3360 1580) scale(0.63) translate(-3360 -1580)"/></g>
+<g><title>n = 5, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="28" x="3480" y="1580" transform="translate(3480 1580) scale(0.63) translate(-3480 -1580)"/></g>
+<g><title>n = 5, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="5" data-k="29" x="3600" y="1580" transform="translate(3600 1580) scale(0.63) translate(-3600 -1580)"/></g>
+<g><title>n = 5, k = 30 · 非平凡构造</title><use xlink:href="#special" data-n="5" data-k="30" x="3720" y="1580" transform="translate(3720 1580) scale(0.67) translate(-3720 -1580)"/></g>
+<g><title>n = 6, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="1" x="240" y="1700" transform="translate(240 1700) scale(0.67) translate(-240 -1700)"/></g>
+<g><title>n = 6, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="2" x="360" y="1700" transform="translate(360 1700) scale(0.67) translate(-360 -1700)"/></g>
+<g><title>n = 6, k = 3 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="3" x="480" y="1700" transform="translate(480 1700) scale(0.67) translate(-480 -1700)"/></g>
+<g><title>n = 6, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="4" x="600" y="1700" transform="translate(600 1700) scale(0.67) translate(-600 -1700)"/></g>
+<g><title>n = 6, k = 5 · 非平凡构造</title><use xlink:href="#special" data-n="6" data-k="5" x="720" y="1700" transform="translate(720 1700) scale(0.67) translate(-720 -1700)"/></g>
+<g><title>n = 6, k = 6 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="6" x="840" y="1700" transform="translate(840 1700) scale(0.67) translate(-840 -1700)"/></g>
+<g><title>n = 6, k = 7 · 非平凡构造</title><use xlink:href="#special" data-n="6" data-k="7" x="960" y="1700" transform="translate(960 1700) scale(0.67) translate(-960 -1700)"/></g>
+<g><title>n = 6, k = 8 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="8" x="1080" y="1700" transform="translate(1080 1700) scale(0.67) translate(-1080 -1700)"/></g>
+<g><title>n = 6, k = 9 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="9" x="1200" y="1700" transform="translate(1200 1700) scale(0.67) translate(-1200 -1700)"/></g>
+<g><title>n = 6, k = 10 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="10" x="1320" y="1700" transform="translate(1320 1700) scale(0.67) translate(-1320 -1700)"/></g>
+<g><title>n = 6, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="6" data-k="11" x="1440" y="1700" transform="translate(1440 1700) scale(0.63) translate(-1440 -1700)"/></g>
+<g><title>n = 6, k = 12 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="12" x="1560" y="1700" transform="translate(1560 1700) scale(0.67) translate(-1560 -1700)"/></g>
+<g><title>n = 6, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="6" data-k="13" x="1680" y="1700" transform="translate(1680 1700) scale(0.63) translate(-1680 -1700)"/></g>
+<g><title>n = 6, k = 14 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="14" x="1800" y="1700" transform="translate(1800 1700) scale(0.67) translate(-1800 -1700)"/></g>
+<g><title>n = 6, k = 15 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="15" x="1920" y="1700" transform="translate(1920 1700) scale(0.67) translate(-1920 -1700)"/></g>
+<g><title>n = 6, k = 16 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="16" x="2040" y="1700" transform="translate(2040 1700) scale(0.67) translate(-2040 -1700)"/></g>
+<g><title>n = 6, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="6" data-k="17" x="2160" y="1700" transform="translate(2160 1700) scale(0.63) translate(-2160 -1700)"/></g>
+<g><title>n = 6, k = 18 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="18" x="2280" y="1700" transform="translate(2280 1700) scale(0.67) translate(-2280 -1700)"/></g>
+<g><title>n = 6, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="6" data-k="19" x="2400" y="1700" transform="translate(2400 1700) scale(0.63) translate(-2400 -1700)"/></g>
+<g><title>n = 6, k = 20 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="20" x="2520" y="1700" transform="translate(2520 1700) scale(0.67) translate(-2520 -1700)"/></g>
+<g><title>n = 6, k = 21 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="21" x="2640" y="1700" transform="translate(2640 1700) scale(0.67) translate(-2640 -1700)"/></g>
+<g><title>n = 6, k = 22 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="22" x="2760" y="1700" transform="translate(2760 1700) scale(0.67) translate(-2760 -1700)"/></g>
+<g><title>n = 6, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="6" data-k="23" x="2880" y="1700" transform="translate(2880 1700) scale(0.63) translate(-2880 -1700)"/></g>
+<g><title>n = 6, k = 24 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="24" x="3000" y="1700" transform="translate(3000 1700) scale(0.67) translate(-3000 -1700)"/></g>
+<g><title>n = 6, k = 25 · 非平凡构造</title><use xlink:href="#special" data-n="6" data-k="25" x="3120" y="1700" transform="translate(3120 1700) scale(0.67) translate(-3120 -1700)"/></g>
+<g><title>n = 6, k = 26 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="26" x="3240" y="1700" transform="translate(3240 1700) scale(0.67) translate(-3240 -1700)"/></g>
+<g><title>n = 6, k = 27 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="27" x="3360" y="1700" transform="translate(3360 1700) scale(0.67) translate(-3360 -1700)"/></g>
+<g><title>n = 6, k = 28 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="28" x="3480" y="1700" transform="translate(3480 1700) scale(0.67) translate(-3480 -1700)"/></g>
+<g><title>n = 6, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="6" data-k="29" x="3600" y="1700" transform="translate(3600 1700) scale(0.63) translate(-3600 -1700)"/></g>
+<g><title>n = 6, k = 30 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="6" data-k="30" x="3720" y="1700" transform="translate(3720 1700) scale(0.67) translate(-3720 -1700)"/></g>
+<g><title>n = 7, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="7" data-k="1" x="240" y="1820" transform="translate(240 1820) scale(0.67) translate(-240 -1820)"/></g>
+<g><title>n = 7, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="7" data-k="2" x="360" y="1820" transform="translate(360 1820) scale(0.67) translate(-360 -1820)"/></g>
+<g><title>n = 7, k = 3 · 不可分</title><use xlink:href="#no" data-n="7" data-k="3" x="480" y="1820" transform="translate(480 1820) scale(0.67) translate(-480 -1820)"/></g>
+<g><title>n = 7, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="7" data-k="4" x="600" y="1820" transform="translate(600 1820) scale(0.67) translate(-600 -1820)"/></g>
+<g><title>n = 7, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="5" x="720" y="1820" transform="translate(720 1820) scale(0.63) translate(-720 -1820)"/></g>
+<g><title>n = 7, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="6" x="840" y="1820" transform="translate(840 1820) scale(0.63) translate(-840 -1820)"/></g>
+<g><title>n = 7, k = 7 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="7" data-k="7" x="960" y="1820" transform="translate(960 1820) scale(0.67) translate(-960 -1820)"/></g>
+<g><title>n = 7, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="8" x="1080" y="1820" transform="translate(1080 1820) scale(0.63) translate(-1080 -1820)"/></g>
+<g><title>n = 7, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="9" x="1200" y="1820" transform="translate(1200 1820) scale(0.63) translate(-1200 -1820)"/></g>
+<g><title>n = 7, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="10" x="1320" y="1820" transform="translate(1320 1820) scale(0.63) translate(-1320 -1820)"/></g>
+<g><title>n = 7, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="11" x="1440" y="1820" transform="translate(1440 1820) scale(0.63) translate(-1440 -1820)"/></g>
+<g><title>n = 7, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="12" x="1560" y="1820" transform="translate(1560 1820) scale(0.63) translate(-1560 -1820)"/></g>
+<g><title>n = 7, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="13" x="1680" y="1820" transform="translate(1680 1820) scale(0.63) translate(-1680 -1820)"/></g>
+<g><title>n = 7, k = 14 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="7" data-k="14" x="1800" y="1820" transform="translate(1800 1820) scale(0.67) translate(-1800 -1820)"/></g>
+<g><title>n = 7, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="15" x="1920" y="1820" transform="translate(1920 1820) scale(0.63) translate(-1920 -1820)"/></g>
+<g><title>n = 7, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="16" x="2040" y="1820" transform="translate(2040 1820) scale(0.63) translate(-2040 -1820)"/></g>
+<g><title>n = 7, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="17" x="2160" y="1820" transform="translate(2160 1820) scale(0.63) translate(-2160 -1820)"/></g>
+<g><title>n = 7, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="18" x="2280" y="1820" transform="translate(2280 1820) scale(0.63) translate(-2280 -1820)"/></g>
+<g><title>n = 7, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="19" x="2400" y="1820" transform="translate(2400 1820) scale(0.63) translate(-2400 -1820)"/></g>
+<g><title>n = 7, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="20" x="2520" y="1820" transform="translate(2520 1820) scale(0.63) translate(-2520 -1820)"/></g>
+<g><title>n = 7, k = 21 · 非平凡构造</title><use xlink:href="#special" data-n="7" data-k="21" x="2640" y="1820" transform="translate(2640 1820) scale(0.67) translate(-2640 -1820)"/></g>
+<g><title>n = 7, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="22" x="2760" y="1820" transform="translate(2760 1820) scale(0.63) translate(-2760 -1820)"/></g>
+<g><title>n = 7, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="23" x="2880" y="1820" transform="translate(2880 1820) scale(0.63) translate(-2880 -1820)"/></g>
+<g><title>n = 7, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="24" x="3000" y="1820" transform="translate(3000 1820) scale(0.63) translate(-3000 -1820)"/></g>
+<g><title>n = 7, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="25" x="3120" y="1820" transform="translate(3120 1820) scale(0.63) translate(-3120 -1820)"/></g>
+<g><title>n = 7, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="26" x="3240" y="1820" transform="translate(3240 1820) scale(0.63) translate(-3240 -1820)"/></g>
+<g><title>n = 7, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="27" x="3360" y="1820" transform="translate(3360 1820) scale(0.63) translate(-3360 -1820)"/></g>
+<g><title>n = 7, k = 28 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="7" data-k="28" x="3480" y="1820" transform="translate(3480 1820) scale(0.67) translate(-3480 -1820)"/></g>
+<g><title>n = 7, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="29" x="3600" y="1820" transform="translate(3600 1820) scale(0.63) translate(-3600 -1820)"/></g>
+<g><title>n = 7, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="7" data-k="30" x="3720" y="1820" transform="translate(3720 1820) scale(0.63) translate(-3720 -1820)"/></g>
+<g><title>n = 8, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="8" data-k="1" x="240" y="1940" transform="translate(240 1940) scale(0.67) translate(-240 -1940)"/></g>
+<g><title>n = 8, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="8" data-k="2" x="360" y="1940" transform="translate(360 1940) scale(0.67) translate(-360 -1940)"/></g>
+<g><title>n = 8, k = 3 · 不可分</title><use xlink:href="#no" data-n="8" data-k="3" x="480" y="1940" transform="translate(480 1940) scale(0.67) translate(-480 -1940)"/></g>
+<g><title>n = 8, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="8" data-k="4" x="600" y="1940" transform="translate(600 1940) scale(0.67) translate(-600 -1940)"/></g>
+<g><title>n = 8, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="5" x="720" y="1940" transform="translate(720 1940) scale(0.63) translate(-720 -1940)"/></g>
+<g><title>n = 8, k = 6 · 非平凡构造</title><use xlink:href="#special" data-n="8" data-k="6" x="840" y="1940" transform="translate(840 1940) scale(0.67) translate(-840 -1940)"/></g>
+<g><title>n = 8, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="7" x="960" y="1940" transform="translate(960 1940) scale(0.63) translate(-960 -1940)"/></g>
+<g><title>n = 8, k = 8 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="8" data-k="8" x="1080" y="1940" transform="translate(1080 1940) scale(0.67) translate(-1080 -1940)"/></g>
+<g><title>n = 8, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="9" x="1200" y="1940" transform="translate(1200 1940) scale(0.63) translate(-1200 -1940)"/></g>
+<g><title>n = 8, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="10" x="1320" y="1940" transform="translate(1320 1940) scale(0.63) translate(-1320 -1940)"/></g>
+<g><title>n = 8, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="11" x="1440" y="1940" transform="translate(1440 1940) scale(0.63) translate(-1440 -1940)"/></g>
+<g><title>n = 8, k = 12 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="8" data-k="12" x="1560" y="1940" transform="translate(1560 1940) scale(0.67) translate(-1560 -1940)"/></g>
+<g><title>n = 8, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="13" x="1680" y="1940" transform="translate(1680 1940) scale(0.63) translate(-1680 -1940)"/></g>
+<g><title>n = 8, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="14" x="1800" y="1940" transform="translate(1800 1940) scale(0.63) translate(-1800 -1940)"/></g>
+<g><title>n = 8, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="15" x="1920" y="1940" transform="translate(1920 1940) scale(0.63) translate(-1920 -1940)"/></g>
+<g><title>n = 8, k = 16 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="8" data-k="16" x="2040" y="1940" transform="translate(2040 1940) scale(0.67) translate(-2040 -1940)"/></g>
+<g><title>n = 8, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="17" x="2160" y="1940" transform="translate(2160 1940) scale(0.63) translate(-2160 -1940)"/></g>
+<g><title>n = 8, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="18" x="2280" y="1940" transform="translate(2280 1940) scale(0.63) translate(-2280 -1940)"/></g>
+<g><title>n = 8, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="19" x="2400" y="1940" transform="translate(2400 1940) scale(0.63) translate(-2400 -1940)"/></g>
+<g><title>n = 8, k = 20 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="8" data-k="20" x="2520" y="1940" transform="translate(2520 1940) scale(0.67) translate(-2520 -1940)"/></g>
+<g><title>n = 8, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="21" x="2640" y="1940" transform="translate(2640 1940) scale(0.63) translate(-2640 -1940)"/></g>
+<g><title>n = 8, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="22" x="2760" y="1940" transform="translate(2760 1940) scale(0.63) translate(-2760 -1940)"/></g>
+<g><title>n = 8, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="23" x="2880" y="1940" transform="translate(2880 1940) scale(0.63) translate(-2880 -1940)"/></g>
+<g><title>n = 8, k = 24 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="8" data-k="24" x="3000" y="1940" transform="translate(3000 1940) scale(0.67) translate(-3000 -1940)"/></g>
+<g><title>n = 8, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="25" x="3120" y="1940" transform="translate(3120 1940) scale(0.63) translate(-3120 -1940)"/></g>
+<g><title>n = 8, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="26" x="3240" y="1940" transform="translate(3240 1940) scale(0.63) translate(-3240 -1940)"/></g>
+<g><title>n = 8, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="27" x="3360" y="1940" transform="translate(3360 1940) scale(0.63) translate(-3360 -1940)"/></g>
+<g><title>n = 8, k = 28 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="8" data-k="28" x="3480" y="1940" transform="translate(3480 1940) scale(0.67) translate(-3480 -1940)"/></g>
+<g><title>n = 8, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="29" x="3600" y="1940" transform="translate(3600 1940) scale(0.63) translate(-3600 -1940)"/></g>
+<g><title>n = 8, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="8" data-k="30" x="3720" y="1940" transform="translate(3720 1940) scale(0.63) translate(-3720 -1940)"/></g>
+<g><title>n = 9, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="9" data-k="1" x="240" y="2060" transform="translate(240 2060) scale(0.67) translate(-240 -2060)"/></g>
+<g><title>n = 9, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="9" data-k="2" x="360" y="2060" transform="translate(360 2060) scale(0.67) translate(-360 -2060)"/></g>
+<g><title>n = 9, k = 3 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="9" data-k="3" x="480" y="2060" transform="translate(480 2060) scale(0.67) translate(-480 -2060)"/></g>
+<g><title>n = 9, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="9" data-k="4" x="600" y="2060" transform="translate(600 2060) scale(0.67) translate(-600 -2060)"/></g>
+<g><title>n = 9, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="5" x="720" y="2060" transform="translate(720 2060) scale(0.63) translate(-720 -2060)"/></g>
+<g><title>n = 9, k = 6 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="9" data-k="6" x="840" y="2060" transform="translate(840 2060) scale(0.67) translate(-840 -2060)"/></g>
+<g><title>n = 9, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="7" x="960" y="2060" transform="translate(960 2060) scale(0.63) translate(-960 -2060)"/></g>
+<g><title>n = 9, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="8" x="1080" y="2060" transform="translate(1080 2060) scale(0.63) translate(-1080 -2060)"/></g>
+<g><title>n = 9, k = 9 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="9" data-k="9" x="1200" y="2060" transform="translate(1200 2060) scale(0.67) translate(-1200 -2060)"/></g>
+<g><title>n = 9, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="10" x="1320" y="2060" transform="translate(1320 2060) scale(0.63) translate(-1320 -2060)"/></g>
+<g><title>n = 9, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="11" x="1440" y="2060" transform="translate(1440 2060) scale(0.63) translate(-1440 -2060)"/></g>
+<g><title>n = 9, k = 12 · 非平凡构造</title><use xlink:href="#special" data-n="9" data-k="12" x="1560" y="2060" transform="translate(1560 2060) scale(0.67) translate(-1560 -2060)"/></g>
+<g><title>n = 9, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="13" x="1680" y="2060" transform="translate(1680 2060) scale(0.63) translate(-1680 -2060)"/></g>
+<g><title>n = 9, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="14" x="1800" y="2060" transform="translate(1800 2060) scale(0.63) translate(-1800 -2060)"/></g>
+<g><title>n = 9, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="15" x="1920" y="2060" transform="translate(1920 2060) scale(0.63) translate(-1920 -2060)"/></g>
+<g><title>n = 9, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="16" x="2040" y="2060" transform="translate(2040 2060) scale(0.63) translate(-2040 -2060)"/></g>
+<g><title>n = 9, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="17" x="2160" y="2060" transform="translate(2160 2060) scale(0.63) translate(-2160 -2060)"/></g>
+<g><title>n = 9, k = 18 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="9" data-k="18" x="2280" y="2060" transform="translate(2280 2060) scale(0.67) translate(-2280 -2060)"/></g>
+<g><title>n = 9, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="19" x="2400" y="2060" transform="translate(2400 2060) scale(0.63) translate(-2400 -2060)"/></g>
+<g><title>n = 9, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="20" x="2520" y="2060" transform="translate(2520 2060) scale(0.63) translate(-2520 -2060)"/></g>
+<g><title>n = 9, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="21" x="2640" y="2060" transform="translate(2640 2060) scale(0.63) translate(-2640 -2060)"/></g>
+<g><title>n = 9, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="22" x="2760" y="2060" transform="translate(2760 2060) scale(0.63) translate(-2760 -2060)"/></g>
+<g><title>n = 9, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="23" x="2880" y="2060" transform="translate(2880 2060) scale(0.63) translate(-2880 -2060)"/></g>
+<g><title>n = 9, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="24" x="3000" y="2060" transform="translate(3000 2060) scale(0.63) translate(-3000 -2060)"/></g>
+<g><title>n = 9, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="25" x="3120" y="2060" transform="translate(3120 2060) scale(0.63) translate(-3120 -2060)"/></g>
+<g><title>n = 9, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="26" x="3240" y="2060" transform="translate(3240 2060) scale(0.63) translate(-3240 -2060)"/></g>
+<g><title>n = 9, k = 27 · 非平凡构造</title><use xlink:href="#special" data-n="9" data-k="27" x="3360" y="2060" transform="translate(3360 2060) scale(0.67) translate(-3360 -2060)"/></g>
+<g><title>n = 9, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="28" x="3480" y="2060" transform="translate(3480 2060) scale(0.63) translate(-3480 -2060)"/></g>
+<g><title>n = 9, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="29" x="3600" y="2060" transform="translate(3600 2060) scale(0.63) translate(-3600 -2060)"/></g>
+<g><title>n = 9, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="9" data-k="30" x="3720" y="2060" transform="translate(3720 2060) scale(0.63) translate(-3720 -2060)"/></g>
+<g><title>n = 10, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="10" data-k="1" x="240" y="2180" transform="translate(240 2180) scale(0.67) translate(-240 -2180)"/></g>
+<g><title>n = 10, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="10" data-k="2" x="360" y="2180" transform="translate(360 2180) scale(0.67) translate(-360 -2180)"/></g>
+<g><title>n = 10, k = 3 · 不可分</title><use xlink:href="#no" data-n="10" data-k="3" x="480" y="2180" transform="translate(480 2180) scale(0.67) translate(-480 -2180)"/></g>
+<g><title>n = 10, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="10" data-k="4" x="600" y="2180" transform="translate(600 2180) scale(0.67) translate(-600 -2180)"/></g>
+<g><title>n = 10, k = 5 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="10" data-k="5" x="720" y="2180" transform="translate(720 2180) scale(0.67) translate(-720 -2180)"/></g>
+<g><title>n = 10, k = 6 · 非平凡构造</title><use xlink:href="#special" data-n="10" data-k="6" x="840" y="2180" transform="translate(840 2180) scale(0.67) translate(-840 -2180)"/></g>
+<g><title>n = 10, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="7" x="960" y="2180" transform="translate(960 2180) scale(0.63) translate(-960 -2180)"/></g>
+<g><title>n = 10, k = 8 · 非平凡构造</title><use xlink:href="#special" data-n="10" data-k="8" x="1080" y="2180" transform="translate(1080 2180) scale(0.67) translate(-1080 -2180)"/></g>
+<g><title>n = 10, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="9" x="1200" y="2180" transform="translate(1200 2180) scale(0.63) translate(-1200 -2180)"/></g>
+<g><title>n = 10, k = 10 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="10" data-k="10" x="1320" y="2180" transform="translate(1320 2180) scale(0.67) translate(-1320 -2180)"/></g>
+<g><title>n = 10, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="11" x="1440" y="2180" transform="translate(1440 2180) scale(0.63) translate(-1440 -2180)"/></g>
+<g><title>n = 10, k = 12 · 非平凡构造</title><use xlink:href="#special" data-n="10" data-k="12" x="1560" y="2180" transform="translate(1560 2180) scale(0.67) translate(-1560 -2180)"/></g>
+<g><title>n = 10, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="13" x="1680" y="2180" transform="translate(1680 2180) scale(0.63) translate(-1680 -2180)"/></g>
+<g><title>n = 10, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="14" x="1800" y="2180" transform="translate(1800 2180) scale(0.63) translate(-1800 -2180)"/></g>
+<g><title>n = 10, k = 15 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="10" data-k="15" x="1920" y="2180" transform="translate(1920 2180) scale(0.67) translate(-1920 -2180)"/></g>
+<g><title>n = 10, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="16" x="2040" y="2180" transform="translate(2040 2180) scale(0.63) translate(-2040 -2180)"/></g>
+<g><title>n = 10, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="17" x="2160" y="2180" transform="translate(2160 2180) scale(0.63) translate(-2160 -2180)"/></g>
+<g><title>n = 10, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="18" x="2280" y="2180" transform="translate(2280 2180) scale(0.63) translate(-2280 -2180)"/></g>
+<g><title>n = 10, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="19" x="2400" y="2180" transform="translate(2400 2180) scale(0.63) translate(-2400 -2180)"/></g>
+<g><title>n = 10, k = 20 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="10" data-k="20" x="2520" y="2180" transform="translate(2520 2180) scale(0.67) translate(-2520 -2180)"/></g>
+<g><title>n = 10, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="21" x="2640" y="2180" transform="translate(2640 2180) scale(0.63) translate(-2640 -2180)"/></g>
+<g><title>n = 10, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="22" x="2760" y="2180" transform="translate(2760 2180) scale(0.63) translate(-2760 -2180)"/></g>
+<g><title>n = 10, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="23" x="2880" y="2180" transform="translate(2880 2180) scale(0.63) translate(-2880 -2180)"/></g>
+<g><title>n = 10, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="24" x="3000" y="2180" transform="translate(3000 2180) scale(0.63) translate(-3000 -2180)"/></g>
+<g><title>n = 10, k = 25 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="10" data-k="25" x="3120" y="2180" transform="translate(3120 2180) scale(0.67) translate(-3120 -2180)"/></g>
+<g><title>n = 10, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="26" x="3240" y="2180" transform="translate(3240 2180) scale(0.63) translate(-3240 -2180)"/></g>
+<g><title>n = 10, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="27" x="3360" y="2180" transform="translate(3360 2180) scale(0.63) translate(-3360 -2180)"/></g>
+<g><title>n = 10, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="28" x="3480" y="2180" transform="translate(3480 2180) scale(0.63) translate(-3480 -2180)"/></g>
+<g><title>n = 10, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="29" x="3600" y="2180" transform="translate(3600 2180) scale(0.63) translate(-3600 -2180)"/></g>
+<g><title>n = 10, k = 30 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="10" data-k="30" x="3720" y="2180" transform="translate(3720 2180) scale(0.67) translate(-3720 -2180)"/></g>
+<g><title>n = 11, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="11" data-k="1" x="240" y="2300" transform="translate(240 2300) scale(0.67) translate(-240 -2300)"/></g>
+<g><title>n = 11, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="11" data-k="2" x="360" y="2300" transform="translate(360 2300) scale(0.67) translate(-360 -2300)"/></g>
+<g><title>n = 11, k = 3 · 不可分</title><use xlink:href="#no" data-n="11" data-k="3" x="480" y="2300" transform="translate(480 2300) scale(0.67) translate(-480 -2300)"/></g>
+<g><title>n = 11, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="11" data-k="4" x="600" y="2300" transform="translate(600 2300) scale(0.67) translate(-600 -2300)"/></g>
+<g><title>n = 11, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="5" x="720" y="2300" transform="translate(720 2300) scale(0.63) translate(-720 -2300)"/></g>
+<g><title>n = 11, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="6" x="840" y="2300" transform="translate(840 2300) scale(0.63) translate(-840 -2300)"/></g>
+<g><title>n = 11, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="7" x="960" y="2300" transform="translate(960 2300) scale(0.63) translate(-960 -2300)"/></g>
+<g><title>n = 11, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="8" x="1080" y="2300" transform="translate(1080 2300) scale(0.63) translate(-1080 -2300)"/></g>
+<g><title>n = 11, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="9" x="1200" y="2300" transform="translate(1200 2300) scale(0.63) translate(-1200 -2300)"/></g>
+<g><title>n = 11, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="10" x="1320" y="2300" transform="translate(1320 2300) scale(0.63) translate(-1320 -2300)"/></g>
+<g><title>n = 11, k = 11 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="11" data-k="11" x="1440" y="2300" transform="translate(1440 2300) scale(0.67) translate(-1440 -2300)"/></g>
+<g><title>n = 11, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="12" x="1560" y="2300" transform="translate(1560 2300) scale(0.63) translate(-1560 -2300)"/></g>
+<g><title>n = 11, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="13" x="1680" y="2300" transform="translate(1680 2300) scale(0.63) translate(-1680 -2300)"/></g>
+<g><title>n = 11, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="14" x="1800" y="2300" transform="translate(1800 2300) scale(0.63) translate(-1800 -2300)"/></g>
+<g><title>n = 11, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="15" x="1920" y="2300" transform="translate(1920 2300) scale(0.63) translate(-1920 -2300)"/></g>
+<g><title>n = 11, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="16" x="2040" y="2300" transform="translate(2040 2300) scale(0.63) translate(-2040 -2300)"/></g>
+<g><title>n = 11, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="17" x="2160" y="2300" transform="translate(2160 2300) scale(0.63) translate(-2160 -2300)"/></g>
+<g><title>n = 11, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="18" x="2280" y="2300" transform="translate(2280 2300) scale(0.63) translate(-2280 -2300)"/></g>
+<g><title>n = 11, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="19" x="2400" y="2300" transform="translate(2400 2300) scale(0.63) translate(-2400 -2300)"/></g>
+<g><title>n = 11, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="20" x="2520" y="2300" transform="translate(2520 2300) scale(0.63) translate(-2520 -2300)"/></g>
+<g><title>n = 11, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="21" x="2640" y="2300" transform="translate(2640 2300) scale(0.63) translate(-2640 -2300)"/></g>
+<g><title>n = 11, k = 22 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="11" data-k="22" x="2760" y="2300" transform="translate(2760 2300) scale(0.67) translate(-2760 -2300)"/></g>
+<g><title>n = 11, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="23" x="2880" y="2300" transform="translate(2880 2300) scale(0.63) translate(-2880 -2300)"/></g>
+<g><title>n = 11, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="24" x="3000" y="2300" transform="translate(3000 2300) scale(0.63) translate(-3000 -2300)"/></g>
+<g><title>n = 11, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="25" x="3120" y="2300" transform="translate(3120 2300) scale(0.63) translate(-3120 -2300)"/></g>
+<g><title>n = 11, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="26" x="3240" y="2300" transform="translate(3240 2300) scale(0.63) translate(-3240 -2300)"/></g>
+<g><title>n = 11, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="27" x="3360" y="2300" transform="translate(3360 2300) scale(0.63) translate(-3360 -2300)"/></g>
+<g><title>n = 11, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="28" x="3480" y="2300" transform="translate(3480 2300) scale(0.63) translate(-3480 -2300)"/></g>
+<g><title>n = 11, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="29" x="3600" y="2300" transform="translate(3600 2300) scale(0.63) translate(-3600 -2300)"/></g>
+<g><title>n = 11, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="11" data-k="30" x="3720" y="2300" transform="translate(3720 2300) scale(0.63) translate(-3720 -2300)"/></g>
+<g><title>n = 12, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="12" data-k="1" x="240" y="2420" transform="translate(240 2420) scale(0.67) translate(-240 -2420)"/></g>
+<g><title>n = 12, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="12" data-k="2" x="360" y="2420" transform="translate(360 2420) scale(0.67) translate(-360 -2420)"/></g>
+<g><title>n = 12, k = 3 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="12" data-k="3" x="480" y="2420" transform="translate(480 2420) scale(0.67) translate(-480 -2420)"/></g>
+<g><title>n = 12, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="12" data-k="4" x="600" y="2420" transform="translate(600 2420) scale(0.67) translate(-600 -2420)"/></g>
+<g><title>n = 12, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="5" x="720" y="2420" transform="translate(720 2420) scale(0.63) translate(-720 -2420)"/></g>
+<g><title>n = 12, k = 6 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="12" data-k="6" x="840" y="2420" transform="translate(840 2420) scale(0.67) translate(-840 -2420)"/></g>
+<g><title>n = 12, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="7" x="960" y="2420" transform="translate(960 2420) scale(0.63) translate(-960 -2420)"/></g>
+<g><title>n = 12, k = 8 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="12" data-k="8" x="1080" y="2420" transform="translate(1080 2420) scale(0.67) translate(-1080 -2420)"/></g>
+<g><title>n = 12, k = 9 · 非平凡构造</title><use xlink:href="#special" data-n="12" data-k="9" x="1200" y="2420" transform="translate(1200 2420) scale(0.67) translate(-1200 -2420)"/></g>
+<g><title>n = 12, k = 10 · 非平凡构造</title><use xlink:href="#special" data-n="12" data-k="10" x="1320" y="2420" transform="translate(1320 2420) scale(0.67) translate(-1320 -2420)"/></g>
+<g><title>n = 12, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="11" x="1440" y="2420" transform="translate(1440 2420) scale(0.63) translate(-1440 -2420)"/></g>
+<g><title>n = 12, k = 12 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="12" data-k="12" x="1560" y="2420" transform="translate(1560 2420) scale(0.67) translate(-1560 -2420)"/></g>
+<g><title>n = 12, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="13" x="1680" y="2420" transform="translate(1680 2420) scale(0.63) translate(-1680 -2420)"/></g>
+<g><title>n = 12, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="14" x="1800" y="2420" transform="translate(1800 2420) scale(0.63) translate(-1800 -2420)"/></g>
+<g><title>n = 12, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="15" x="1920" y="2420" transform="translate(1920 2420) scale(0.63) translate(-1920 -2420)"/></g>
+<g><title>n = 12, k = 16 · 非平凡构造</title><use xlink:href="#special" data-n="12" data-k="16" x="2040" y="2420" transform="translate(2040 2420) scale(0.67) translate(-2040 -2420)"/></g>
+<g><title>n = 12, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="17" x="2160" y="2420" transform="translate(2160 2420) scale(0.63) translate(-2160 -2420)"/></g>
+<g><title>n = 12, k = 18 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="12" data-k="18" x="2280" y="2420" transform="translate(2280 2420) scale(0.67) translate(-2280 -2420)"/></g>
+<g><title>n = 12, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="19" x="2400" y="2420" transform="translate(2400 2420) scale(0.63) translate(-2400 -2420)"/></g>
+<g><title>n = 12, k = 20 · 非平凡构造</title><use xlink:href="#special" data-n="12" data-k="20" x="2520" y="2420" transform="translate(2520 2420) scale(0.67) translate(-2520 -2420)"/></g>
+<g><title>n = 12, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="21" x="2640" y="2420" transform="translate(2640 2420) scale(0.63) translate(-2640 -2420)"/></g>
+<g><title>n = 12, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="22" x="2760" y="2420" transform="translate(2760 2420) scale(0.63) translate(-2760 -2420)"/></g>
+<g><title>n = 12, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="23" x="2880" y="2420" transform="translate(2880 2420) scale(0.63) translate(-2880 -2420)"/></g>
+<g><title>n = 12, k = 24 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="12" data-k="24" x="3000" y="2420" transform="translate(3000 2420) scale(0.67) translate(-3000 -2420)"/></g>
+<g><title>n = 12, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="25" x="3120" y="2420" transform="translate(3120 2420) scale(0.63) translate(-3120 -2420)"/></g>
+<g><title>n = 12, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="26" x="3240" y="2420" transform="translate(3240 2420) scale(0.63) translate(-3240 -2420)"/></g>
+<g><title>n = 12, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="27" x="3360" y="2420" transform="translate(3360 2420) scale(0.63) translate(-3360 -2420)"/></g>
+<g><title>n = 12, k = 28 · 非平凡构造</title><use xlink:href="#special" data-n="12" data-k="28" x="3480" y="2420" transform="translate(3480 2420) scale(0.67) translate(-3480 -2420)"/></g>
+<g><title>n = 12, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="29" x="3600" y="2420" transform="translate(3600 2420) scale(0.63) translate(-3600 -2420)"/></g>
+<g><title>n = 12, k = 30 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="12" data-k="30" x="3720" y="2420" transform="translate(3720 2420) scale(0.67) translate(-3720 -2420)"/></g>
+<g><title>n = 13, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="13" data-k="1" x="240" y="2540" transform="translate(240 2540) scale(0.67) translate(-240 -2540)"/></g>
+<g><title>n = 13, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="13" data-k="2" x="360" y="2540" transform="translate(360 2540) scale(0.67) translate(-360 -2540)"/></g>
+<g><title>n = 13, k = 3 · 不可分</title><use xlink:href="#no" data-n="13" data-k="3" x="480" y="2540" transform="translate(480 2540) scale(0.67) translate(-480 -2540)"/></g>
+<g><title>n = 13, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="13" data-k="4" x="600" y="2540" transform="translate(600 2540) scale(0.67) translate(-600 -2540)"/></g>
+<g><title>n = 13, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="5" x="720" y="2540" transform="translate(720 2540) scale(0.63) translate(-720 -2540)"/></g>
+<g><title>n = 13, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="6" x="840" y="2540" transform="translate(840 2540) scale(0.63) translate(-840 -2540)"/></g>
+<g><title>n = 13, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="7" x="960" y="2540" transform="translate(960 2540) scale(0.63) translate(-960 -2540)"/></g>
+<g><title>n = 13, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="8" x="1080" y="2540" transform="translate(1080 2540) scale(0.63) translate(-1080 -2540)"/></g>
+<g><title>n = 13, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="9" x="1200" y="2540" transform="translate(1200 2540) scale(0.63) translate(-1200 -2540)"/></g>
+<g><title>n = 13, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="10" x="1320" y="2540" transform="translate(1320 2540) scale(0.63) translate(-1320 -2540)"/></g>
+<g><title>n = 13, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="11" x="1440" y="2540" transform="translate(1440 2540) scale(0.63) translate(-1440 -2540)"/></g>
+<g><title>n = 13, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="12" x="1560" y="2540" transform="translate(1560 2540) scale(0.63) translate(-1560 -2540)"/></g>
+<g><title>n = 13, k = 13 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="13" data-k="13" x="1680" y="2540" transform="translate(1680 2540) scale(0.67) translate(-1680 -2540)"/></g>
+<g><title>n = 13, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="14" x="1800" y="2540" transform="translate(1800 2540) scale(0.63) translate(-1800 -2540)"/></g>
+<g><title>n = 13, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="15" x="1920" y="2540" transform="translate(1920 2540) scale(0.63) translate(-1920 -2540)"/></g>
+<g><title>n = 13, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="16" x="2040" y="2540" transform="translate(2040 2540) scale(0.63) translate(-2040 -2540)"/></g>
+<g><title>n = 13, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="17" x="2160" y="2540" transform="translate(2160 2540) scale(0.63) translate(-2160 -2540)"/></g>
+<g><title>n = 13, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="18" x="2280" y="2540" transform="translate(2280 2540) scale(0.63) translate(-2280 -2540)"/></g>
+<g><title>n = 13, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="19" x="2400" y="2540" transform="translate(2400 2540) scale(0.63) translate(-2400 -2540)"/></g>
+<g><title>n = 13, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="20" x="2520" y="2540" transform="translate(2520 2540) scale(0.63) translate(-2520 -2540)"/></g>
+<g><title>n = 13, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="21" x="2640" y="2540" transform="translate(2640 2540) scale(0.63) translate(-2640 -2540)"/></g>
+<g><title>n = 13, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="22" x="2760" y="2540" transform="translate(2760 2540) scale(0.63) translate(-2760 -2540)"/></g>
+<g><title>n = 13, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="23" x="2880" y="2540" transform="translate(2880 2540) scale(0.63) translate(-2880 -2540)"/></g>
+<g><title>n = 13, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="24" x="3000" y="2540" transform="translate(3000 2540) scale(0.63) translate(-3000 -2540)"/></g>
+<g><title>n = 13, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="25" x="3120" y="2540" transform="translate(3120 2540) scale(0.63) translate(-3120 -2540)"/></g>
+<g><title>n = 13, k = 26 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="13" data-k="26" x="3240" y="2540" transform="translate(3240 2540) scale(0.67) translate(-3240 -2540)"/></g>
+<g><title>n = 13, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="27" x="3360" y="2540" transform="translate(3360 2540) scale(0.63) translate(-3360 -2540)"/></g>
+<g><title>n = 13, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="28" x="3480" y="2540" transform="translate(3480 2540) scale(0.63) translate(-3480 -2540)"/></g>
+<g><title>n = 13, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="29" x="3600" y="2540" transform="translate(3600 2540) scale(0.63) translate(-3600 -2540)"/></g>
+<g><title>n = 13, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="13" data-k="30" x="3720" y="2540" transform="translate(3720 2540) scale(0.63) translate(-3720 -2540)"/></g>
+<g><title>n = 14, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="14" data-k="1" x="240" y="2660" transform="translate(240 2660) scale(0.67) translate(-240 -2660)"/></g>
+<g><title>n = 14, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="14" data-k="2" x="360" y="2660" transform="translate(360 2660) scale(0.67) translate(-360 -2660)"/></g>
+<g><title>n = 14, k = 3 · 不可分</title><use xlink:href="#no" data-n="14" data-k="3" x="480" y="2660" transform="translate(480 2660) scale(0.67) translate(-480 -2660)"/></g>
+<g><title>n = 14, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="14" data-k="4" x="600" y="2660" transform="translate(600 2660) scale(0.67) translate(-600 -2660)"/></g>
+<g><title>n = 14, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="5" x="720" y="2660" transform="translate(720 2660) scale(0.63) translate(-720 -2660)"/></g>
+<g><title>n = 14, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="6" x="840" y="2660" transform="translate(840 2660) scale(0.63) translate(-840 -2660)"/></g>
+<g><title>n = 14, k = 7 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="14" data-k="7" x="960" y="2660" transform="translate(960 2660) scale(0.67) translate(-960 -2660)"/></g>
+<g><title>n = 14, k = 8 · 非平凡构造</title><use xlink:href="#special" data-n="14" data-k="8" x="1080" y="2660" transform="translate(1080 2660) scale(0.67) translate(-1080 -2660)"/></g>
+<g><title>n = 14, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="9" x="1200" y="2660" transform="translate(1200 2660) scale(0.63) translate(-1200 -2660)"/></g>
+<g><title>n = 14, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="10" x="1320" y="2660" transform="translate(1320 2660) scale(0.63) translate(-1320 -2660)"/></g>
+<g><title>n = 14, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="11" x="1440" y="2660" transform="translate(1440 2660) scale(0.63) translate(-1440 -2660)"/></g>
+<g><title>n = 14, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="12" x="1560" y="2660" transform="translate(1560 2660) scale(0.63) translate(-1560 -2660)"/></g>
+<g><title>n = 14, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="13" x="1680" y="2660" transform="translate(1680 2660) scale(0.63) translate(-1680 -2660)"/></g>
+<g><title>n = 14, k = 14 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="14" data-k="14" x="1800" y="2660" transform="translate(1800 2660) scale(0.67) translate(-1800 -2660)"/></g>
+<g><title>n = 14, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="15" x="1920" y="2660" transform="translate(1920 2660) scale(0.63) translate(-1920 -2660)"/></g>
+<g><title>n = 14, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="16" x="2040" y="2660" transform="translate(2040 2660) scale(0.63) translate(-2040 -2660)"/></g>
+<g><title>n = 14, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="17" x="2160" y="2660" transform="translate(2160 2660) scale(0.63) translate(-2160 -2660)"/></g>
+<g><title>n = 14, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="18" x="2280" y="2660" transform="translate(2280 2660) scale(0.63) translate(-2280 -2660)"/></g>
+<g><title>n = 14, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="19" x="2400" y="2660" transform="translate(2400 2660) scale(0.63) translate(-2400 -2660)"/></g>
+<g><title>n = 14, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="20" x="2520" y="2660" transform="translate(2520 2660) scale(0.63) translate(-2520 -2660)"/></g>
+<g><title>n = 14, k = 21 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="14" data-k="21" x="2640" y="2660" transform="translate(2640 2660) scale(0.67) translate(-2640 -2660)"/></g>
+<g><title>n = 14, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="22" x="2760" y="2660" transform="translate(2760 2660) scale(0.63) translate(-2760 -2660)"/></g>
+<g><title>n = 14, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="23" x="2880" y="2660" transform="translate(2880 2660) scale(0.63) translate(-2880 -2660)"/></g>
+<g><title>n = 14, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="24" x="3000" y="2660" transform="translate(3000 2660) scale(0.63) translate(-3000 -2660)"/></g>
+<g><title>n = 14, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="25" x="3120" y="2660" transform="translate(3120 2660) scale(0.63) translate(-3120 -2660)"/></g>
+<g><title>n = 14, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="26" x="3240" y="2660" transform="translate(3240 2660) scale(0.63) translate(-3240 -2660)"/></g>
+<g><title>n = 14, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="27" x="3360" y="2660" transform="translate(3360 2660) scale(0.63) translate(-3360 -2660)"/></g>
+<g><title>n = 14, k = 28 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="14" data-k="28" x="3480" y="2660" transform="translate(3480 2660) scale(0.67) translate(-3480 -2660)"/></g>
+<g><title>n = 14, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="29" x="3600" y="2660" transform="translate(3600 2660) scale(0.63) translate(-3600 -2660)"/></g>
+<g><title>n = 14, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="14" data-k="30" x="3720" y="2660" transform="translate(3720 2660) scale(0.63) translate(-3720 -2660)"/></g>
+<g><title>n = 15, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="15" data-k="1" x="240" y="2780" transform="translate(240 2780) scale(0.67) translate(-240 -2780)"/></g>
+<g><title>n = 15, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="15" data-k="2" x="360" y="2780" transform="translate(360 2780) scale(0.67) translate(-360 -2780)"/></g>
+<g><title>n = 15, k = 3 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="15" data-k="3" x="480" y="2780" transform="translate(480 2780) scale(0.67) translate(-480 -2780)"/></g>
+<g><title>n = 15, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="15" data-k="4" x="600" y="2780" transform="translate(600 2780) scale(0.67) translate(-600 -2780)"/></g>
+<g><title>n = 15, k = 5 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="15" data-k="5" x="720" y="2780" transform="translate(720 2780) scale(0.67) translate(-720 -2780)"/></g>
+<g><title>n = 15, k = 6 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="15" data-k="6" x="840" y="2780" transform="translate(840 2780) scale(0.67) translate(-840 -2780)"/></g>
+<g><title>n = 15, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="7" x="960" y="2780" transform="translate(960 2780) scale(0.63) translate(-960 -2780)"/></g>
+<g><title>n = 15, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="8" x="1080" y="2780" transform="translate(1080 2780) scale(0.63) translate(-1080 -2780)"/></g>
+<g><title>n = 15, k = 9 · 非平凡构造</title><use xlink:href="#special" data-n="15" data-k="9" x="1200" y="2780" transform="translate(1200 2780) scale(0.67) translate(-1200 -2780)"/></g>
+<g><title>n = 15, k = 10 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="15" data-k="10" x="1320" y="2780" transform="translate(1320 2780) scale(0.67) translate(-1320 -2780)"/></g>
+<g><title>n = 15, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="11" x="1440" y="2780" transform="translate(1440 2780) scale(0.63) translate(-1440 -2780)"/></g>
+<g><title>n = 15, k = 12 · 非平凡构造</title><use xlink:href="#special" data-n="15" data-k="12" x="1560" y="2780" transform="translate(1560 2780) scale(0.67) translate(-1560 -2780)"/></g>
+<g><title>n = 15, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="13" x="1680" y="2780" transform="translate(1680 2780) scale(0.63) translate(-1680 -2780)"/></g>
+<g><title>n = 15, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="14" x="1800" y="2780" transform="translate(1800 2780) scale(0.63) translate(-1800 -2780)"/></g>
+<g><title>n = 15, k = 15 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="15" data-k="15" x="1920" y="2780" transform="translate(1920 2780) scale(0.67) translate(-1920 -2780)"/></g>
+<g><title>n = 15, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="16" x="2040" y="2780" transform="translate(2040 2780) scale(0.63) translate(-2040 -2780)"/></g>
+<g><title>n = 15, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="17" x="2160" y="2780" transform="translate(2160 2780) scale(0.63) translate(-2160 -2780)"/></g>
+<g><title>n = 15, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="18" x="2280" y="2780" transform="translate(2280 2780) scale(0.63) translate(-2280 -2780)"/></g>
+<g><title>n = 15, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="19" x="2400" y="2780" transform="translate(2400 2780) scale(0.63) translate(-2400 -2780)"/></g>
+<g><title>n = 15, k = 20 · 非平凡构造</title><use xlink:href="#special" data-n="15" data-k="20" x="2520" y="2780" transform="translate(2520 2780) scale(0.67) translate(-2520 -2780)"/></g>
+<g><title>n = 15, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="21" x="2640" y="2780" transform="translate(2640 2780) scale(0.63) translate(-2640 -2780)"/></g>
+<g><title>n = 15, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="22" x="2760" y="2780" transform="translate(2760 2780) scale(0.63) translate(-2760 -2780)"/></g>
+<g><title>n = 15, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="23" x="2880" y="2780" transform="translate(2880 2780) scale(0.63) translate(-2880 -2780)"/></g>
+<g><title>n = 15, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="24" x="3000" y="2780" transform="translate(3000 2780) scale(0.63) translate(-3000 -2780)"/></g>
+<g><title>n = 15, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="25" x="3120" y="2780" transform="translate(3120 2780) scale(0.63) translate(-3120 -2780)"/></g>
+<g><title>n = 15, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="26" x="3240" y="2780" transform="translate(3240 2780) scale(0.63) translate(-3240 -2780)"/></g>
+<g><title>n = 15, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="27" x="3360" y="2780" transform="translate(3360 2780) scale(0.63) translate(-3360 -2780)"/></g>
+<g><title>n = 15, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="28" x="3480" y="2780" transform="translate(3480 2780) scale(0.63) translate(-3480 -2780)"/></g>
+<g><title>n = 15, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="15" data-k="29" x="3600" y="2780" transform="translate(3600 2780) scale(0.63) translate(-3600 -2780)"/></g>
+<g><title>n = 15, k = 30 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="15" data-k="30" x="3720" y="2780" transform="translate(3720 2780) scale(0.67) translate(-3720 -2780)"/></g>
+<g><title>n = 16, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="16" data-k="1" x="240" y="2900" transform="translate(240 2900) scale(0.67) translate(-240 -2900)"/></g>
+<g><title>n = 16, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="16" data-k="2" x="360" y="2900" transform="translate(360 2900) scale(0.67) translate(-360 -2900)"/></g>
+<g><title>n = 16, k = 3 · 不可分</title><use xlink:href="#no" data-n="16" data-k="3" x="480" y="2900" transform="translate(480 2900) scale(0.67) translate(-480 -2900)"/></g>
+<g><title>n = 16, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="16" data-k="4" x="600" y="2900" transform="translate(600 2900) scale(0.67) translate(-600 -2900)"/></g>
+<g><title>n = 16, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="5" x="720" y="2900" transform="translate(720 2900) scale(0.63) translate(-720 -2900)"/></g>
+<g><title>n = 16, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="6" x="840" y="2900" transform="translate(840 2900) scale(0.63) translate(-840 -2900)"/></g>
+<g><title>n = 16, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="7" x="960" y="2900" transform="translate(960 2900) scale(0.63) translate(-960 -2900)"/></g>
+<g><title>n = 16, k = 8 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="16" data-k="8" x="1080" y="2900" transform="translate(1080 2900) scale(0.67) translate(-1080 -2900)"/></g>
+<g><title>n = 16, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="9" x="1200" y="2900" transform="translate(1200 2900) scale(0.63) translate(-1200 -2900)"/></g>
+<g><title>n = 16, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="10" x="1320" y="2900" transform="translate(1320 2900) scale(0.63) translate(-1320 -2900)"/></g>
+<g><title>n = 16, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="11" x="1440" y="2900" transform="translate(1440 2900) scale(0.63) translate(-1440 -2900)"/></g>
+<g><title>n = 16, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="12" x="1560" y="2900" transform="translate(1560 2900) scale(0.63) translate(-1560 -2900)"/></g>
+<g><title>n = 16, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="13" x="1680" y="2900" transform="translate(1680 2900) scale(0.63) translate(-1680 -2900)"/></g>
+<g><title>n = 16, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="14" x="1800" y="2900" transform="translate(1800 2900) scale(0.63) translate(-1800 -2900)"/></g>
+<g><title>n = 16, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="15" x="1920" y="2900" transform="translate(1920 2900) scale(0.63) translate(-1920 -2900)"/></g>
+<g><title>n = 16, k = 16 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="16" data-k="16" x="2040" y="2900" transform="translate(2040 2900) scale(0.67) translate(-2040 -2900)"/></g>
+<g><title>n = 16, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="17" x="2160" y="2900" transform="translate(2160 2900) scale(0.63) translate(-2160 -2900)"/></g>
+<g><title>n = 16, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="18" x="2280" y="2900" transform="translate(2280 2900) scale(0.63) translate(-2280 -2900)"/></g>
+<g><title>n = 16, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="19" x="2400" y="2900" transform="translate(2400 2900) scale(0.63) translate(-2400 -2900)"/></g>
+<g><title>n = 16, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="20" x="2520" y="2900" transform="translate(2520 2900) scale(0.63) translate(-2520 -2900)"/></g>
+<g><title>n = 16, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="21" x="2640" y="2900" transform="translate(2640 2900) scale(0.63) translate(-2640 -2900)"/></g>
+<g><title>n = 16, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="22" x="2760" y="2900" transform="translate(2760 2900) scale(0.63) translate(-2760 -2900)"/></g>
+<g><title>n = 16, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="23" x="2880" y="2900" transform="translate(2880 2900) scale(0.63) translate(-2880 -2900)"/></g>
+<g><title>n = 16, k = 24 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="16" data-k="24" x="3000" y="2900" transform="translate(3000 2900) scale(0.67) translate(-3000 -2900)"/></g>
+<g><title>n = 16, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="25" x="3120" y="2900" transform="translate(3120 2900) scale(0.63) translate(-3120 -2900)"/></g>
+<g><title>n = 16, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="26" x="3240" y="2900" transform="translate(3240 2900) scale(0.63) translate(-3240 -2900)"/></g>
+<g><title>n = 16, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="27" x="3360" y="2900" transform="translate(3360 2900) scale(0.63) translate(-3360 -2900)"/></g>
+<g><title>n = 16, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="28" x="3480" y="2900" transform="translate(3480 2900) scale(0.63) translate(-3480 -2900)"/></g>
+<g><title>n = 16, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="29" x="3600" y="2900" transform="translate(3600 2900) scale(0.63) translate(-3600 -2900)"/></g>
+<g><title>n = 16, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="16" data-k="30" x="3720" y="2900" transform="translate(3720 2900) scale(0.63) translate(-3720 -2900)"/></g>
+<g><title>n = 17, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="17" data-k="1" x="240" y="3020" transform="translate(240 3020) scale(0.67) translate(-240 -3020)"/></g>
+<g><title>n = 17, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="17" data-k="2" x="360" y="3020" transform="translate(360 3020) scale(0.67) translate(-360 -3020)"/></g>
+<g><title>n = 17, k = 3 · 不可分</title><use xlink:href="#no" data-n="17" data-k="3" x="480" y="3020" transform="translate(480 3020) scale(0.67) translate(-480 -3020)"/></g>
+<g><title>n = 17, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="17" data-k="4" x="600" y="3020" transform="translate(600 3020) scale(0.67) translate(-600 -3020)"/></g>
+<g><title>n = 17, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="5" x="720" y="3020" transform="translate(720 3020) scale(0.63) translate(-720 -3020)"/></g>
+<g><title>n = 17, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="6" x="840" y="3020" transform="translate(840 3020) scale(0.63) translate(-840 -3020)"/></g>
+<g><title>n = 17, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="7" x="960" y="3020" transform="translate(960 3020) scale(0.63) translate(-960 -3020)"/></g>
+<g><title>n = 17, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="8" x="1080" y="3020" transform="translate(1080 3020) scale(0.63) translate(-1080 -3020)"/></g>
+<g><title>n = 17, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="9" x="1200" y="3020" transform="translate(1200 3020) scale(0.63) translate(-1200 -3020)"/></g>
+<g><title>n = 17, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="10" x="1320" y="3020" transform="translate(1320 3020) scale(0.63) translate(-1320 -3020)"/></g>
+<g><title>n = 17, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="11" x="1440" y="3020" transform="translate(1440 3020) scale(0.63) translate(-1440 -3020)"/></g>
+<g><title>n = 17, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="12" x="1560" y="3020" transform="translate(1560 3020) scale(0.63) translate(-1560 -3020)"/></g>
+<g><title>n = 17, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="13" x="1680" y="3020" transform="translate(1680 3020) scale(0.63) translate(-1680 -3020)"/></g>
+<g><title>n = 17, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="14" x="1800" y="3020" transform="translate(1800 3020) scale(0.63) translate(-1800 -3020)"/></g>
+<g><title>n = 17, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="15" x="1920" y="3020" transform="translate(1920 3020) scale(0.63) translate(-1920 -3020)"/></g>
+<g><title>n = 17, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="16" x="2040" y="3020" transform="translate(2040 3020) scale(0.63) translate(-2040 -3020)"/></g>
+<g><title>n = 17, k = 17 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="17" data-k="17" x="2160" y="3020" transform="translate(2160 3020) scale(0.67) translate(-2160 -3020)"/></g>
+<g><title>n = 17, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="18" x="2280" y="3020" transform="translate(2280 3020) scale(0.63) translate(-2280 -3020)"/></g>
+<g><title>n = 17, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="19" x="2400" y="3020" transform="translate(2400 3020) scale(0.63) translate(-2400 -3020)"/></g>
+<g><title>n = 17, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="20" x="2520" y="3020" transform="translate(2520 3020) scale(0.63) translate(-2520 -3020)"/></g>
+<g><title>n = 17, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="21" x="2640" y="3020" transform="translate(2640 3020) scale(0.63) translate(-2640 -3020)"/></g>
+<g><title>n = 17, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="22" x="2760" y="3020" transform="translate(2760 3020) scale(0.63) translate(-2760 -3020)"/></g>
+<g><title>n = 17, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="23" x="2880" y="3020" transform="translate(2880 3020) scale(0.63) translate(-2880 -3020)"/></g>
+<g><title>n = 17, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="24" x="3000" y="3020" transform="translate(3000 3020) scale(0.63) translate(-3000 -3020)"/></g>
+<g><title>n = 17, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="25" x="3120" y="3020" transform="translate(3120 3020) scale(0.63) translate(-3120 -3020)"/></g>
+<g><title>n = 17, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="26" x="3240" y="3020" transform="translate(3240 3020) scale(0.63) translate(-3240 -3020)"/></g>
+<g><title>n = 17, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="27" x="3360" y="3020" transform="translate(3360 3020) scale(0.63) translate(-3360 -3020)"/></g>
+<g><title>n = 17, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="28" x="3480" y="3020" transform="translate(3480 3020) scale(0.63) translate(-3480 -3020)"/></g>
+<g><title>n = 17, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="29" x="3600" y="3020" transform="translate(3600 3020) scale(0.63) translate(-3600 -3020)"/></g>
+<g><title>n = 17, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="17" data-k="30" x="3720" y="3020" transform="translate(3720 3020) scale(0.63) translate(-3720 -3020)"/></g>
+<g><title>n = 18, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="18" data-k="1" x="240" y="3140" transform="translate(240 3140) scale(0.67) translate(-240 -3140)"/></g>
+<g><title>n = 18, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="18" data-k="2" x="360" y="3140" transform="translate(360 3140) scale(0.67) translate(-360 -3140)"/></g>
+<g><title>n = 18, k = 3 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="18" data-k="3" x="480" y="3140" transform="translate(480 3140) scale(0.67) translate(-480 -3140)"/></g>
+<g><title>n = 18, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="18" data-k="4" x="600" y="3140" transform="translate(600 3140) scale(0.67) translate(-600 -3140)"/></g>
+<g><title>n = 18, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="5" x="720" y="3140" transform="translate(720 3140) scale(0.63) translate(-720 -3140)"/></g>
+<g><title>n = 18, k = 6 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="18" data-k="6" x="840" y="3140" transform="translate(840 3140) scale(0.67) translate(-840 -3140)"/></g>
+<g><title>n = 18, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="7" x="960" y="3140" transform="translate(960 3140) scale(0.63) translate(-960 -3140)"/></g>
+<g><title>n = 18, k = 8 · 非平凡构造</title><use xlink:href="#special" data-n="18" data-k="8" x="1080" y="3140" transform="translate(1080 3140) scale(0.67) translate(-1080 -3140)"/></g>
+<g><title>n = 18, k = 9 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="18" data-k="9" x="1200" y="3140" transform="translate(1200 3140) scale(0.67) translate(-1200 -3140)"/></g>
+<g><title>n = 18, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="10" x="1320" y="3140" transform="translate(1320 3140) scale(0.63) translate(-1320 -3140)"/></g>
+<g><title>n = 18, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="11" x="1440" y="3140" transform="translate(1440 3140) scale(0.63) translate(-1440 -3140)"/></g>
+<g><title>n = 18, k = 12 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="18" data-k="12" x="1560" y="3140" transform="translate(1560 3140) scale(0.67) translate(-1560 -3140)"/></g>
+<g><title>n = 18, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="13" x="1680" y="3140" transform="translate(1680 3140) scale(0.63) translate(-1680 -3140)"/></g>
+<g><title>n = 18, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="14" x="1800" y="3140" transform="translate(1800 3140) scale(0.63) translate(-1800 -3140)"/></g>
+<g><title>n = 18, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="15" x="1920" y="3140" transform="translate(1920 3140) scale(0.63) translate(-1920 -3140)"/></g>
+<g><title>n = 18, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="16" x="2040" y="3140" transform="translate(2040 3140) scale(0.63) translate(-2040 -3140)"/></g>
+<g><title>n = 18, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="17" x="2160" y="3140" transform="translate(2160 3140) scale(0.63) translate(-2160 -3140)"/></g>
+<g><title>n = 18, k = 18 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="18" data-k="18" x="2280" y="3140" transform="translate(2280 3140) scale(0.67) translate(-2280 -3140)"/></g>
+<g><title>n = 18, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="19" x="2400" y="3140" transform="translate(2400 3140) scale(0.63) translate(-2400 -3140)"/></g>
+<g><title>n = 18, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="20" x="2520" y="3140" transform="translate(2520 3140) scale(0.63) translate(-2520 -3140)"/></g>
+<g><title>n = 18, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="21" x="2640" y="3140" transform="translate(2640 3140) scale(0.63) translate(-2640 -3140)"/></g>
+<g><title>n = 18, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="22" x="2760" y="3140" transform="translate(2760 3140) scale(0.63) translate(-2760 -3140)"/></g>
+<g><title>n = 18, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="23" x="2880" y="3140" transform="translate(2880 3140) scale(0.63) translate(-2880 -3140)"/></g>
+<g><title>n = 18, k = 24 · 非平凡构造</title><use xlink:href="#special" data-n="18" data-k="24" x="3000" y="3140" transform="translate(3000 3140) scale(0.67) translate(-3000 -3140)"/></g>
+<g><title>n = 18, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="25" x="3120" y="3140" transform="translate(3120 3140) scale(0.63) translate(-3120 -3140)"/></g>
+<g><title>n = 18, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="26" x="3240" y="3140" transform="translate(3240 3140) scale(0.63) translate(-3240 -3140)"/></g>
+<g><title>n = 18, k = 27 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="18" data-k="27" x="3360" y="3140" transform="translate(3360 3140) scale(0.67) translate(-3360 -3140)"/></g>
+<g><title>n = 18, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="28" x="3480" y="3140" transform="translate(3480 3140) scale(0.63) translate(-3480 -3140)"/></g>
+<g><title>n = 18, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="18" data-k="29" x="3600" y="3140" transform="translate(3600 3140) scale(0.63) translate(-3600 -3140)"/></g>
+<g><title>n = 18, k = 30 · 非平凡构造</title><use xlink:href="#special" data-n="18" data-k="30" x="3720" y="3140" transform="translate(3720 3140) scale(0.67) translate(-3720 -3140)"/></g>
+<g><title>n = 19, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="19" data-k="1" x="240" y="3260" transform="translate(240 3260) scale(0.67) translate(-240 -3260)"/></g>
+<g><title>n = 19, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="19" data-k="2" x="360" y="3260" transform="translate(360 3260) scale(0.67) translate(-360 -3260)"/></g>
+<g><title>n = 19, k = 3 · 不可分</title><use xlink:href="#no" data-n="19" data-k="3" x="480" y="3260" transform="translate(480 3260) scale(0.67) translate(-480 -3260)"/></g>
+<g><title>n = 19, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="19" data-k="4" x="600" y="3260" transform="translate(600 3260) scale(0.67) translate(-600 -3260)"/></g>
+<g><title>n = 19, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="5" x="720" y="3260" transform="translate(720 3260) scale(0.63) translate(-720 -3260)"/></g>
+<g><title>n = 19, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="6" x="840" y="3260" transform="translate(840 3260) scale(0.63) translate(-840 -3260)"/></g>
+<g><title>n = 19, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="7" x="960" y="3260" transform="translate(960 3260) scale(0.63) translate(-960 -3260)"/></g>
+<g><title>n = 19, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="8" x="1080" y="3260" transform="translate(1080 3260) scale(0.63) translate(-1080 -3260)"/></g>
+<g><title>n = 19, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="9" x="1200" y="3260" transform="translate(1200 3260) scale(0.63) translate(-1200 -3260)"/></g>
+<g><title>n = 19, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="10" x="1320" y="3260" transform="translate(1320 3260) scale(0.63) translate(-1320 -3260)"/></g>
+<g><title>n = 19, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="11" x="1440" y="3260" transform="translate(1440 3260) scale(0.63) translate(-1440 -3260)"/></g>
+<g><title>n = 19, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="12" x="1560" y="3260" transform="translate(1560 3260) scale(0.63) translate(-1560 -3260)"/></g>
+<g><title>n = 19, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="13" x="1680" y="3260" transform="translate(1680 3260) scale(0.63) translate(-1680 -3260)"/></g>
+<g><title>n = 19, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="14" x="1800" y="3260" transform="translate(1800 3260) scale(0.63) translate(-1800 -3260)"/></g>
+<g><title>n = 19, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="15" x="1920" y="3260" transform="translate(1920 3260) scale(0.63) translate(-1920 -3260)"/></g>
+<g><title>n = 19, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="16" x="2040" y="3260" transform="translate(2040 3260) scale(0.63) translate(-2040 -3260)"/></g>
+<g><title>n = 19, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="17" x="2160" y="3260" transform="translate(2160 3260) scale(0.63) translate(-2160 -3260)"/></g>
+<g><title>n = 19, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="18" x="2280" y="3260" transform="translate(2280 3260) scale(0.63) translate(-2280 -3260)"/></g>
+<g><title>n = 19, k = 19 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="19" data-k="19" x="2400" y="3260" transform="translate(2400 3260) scale(0.67) translate(-2400 -3260)"/></g>
+<g><title>n = 19, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="20" x="2520" y="3260" transform="translate(2520 3260) scale(0.63) translate(-2520 -3260)"/></g>
+<g><title>n = 19, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="21" x="2640" y="3260" transform="translate(2640 3260) scale(0.63) translate(-2640 -3260)"/></g>
+<g><title>n = 19, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="22" x="2760" y="3260" transform="translate(2760 3260) scale(0.63) translate(-2760 -3260)"/></g>
+<g><title>n = 19, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="23" x="2880" y="3260" transform="translate(2880 3260) scale(0.63) translate(-2880 -3260)"/></g>
+<g><title>n = 19, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="24" x="3000" y="3260" transform="translate(3000 3260) scale(0.63) translate(-3000 -3260)"/></g>
+<g><title>n = 19, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="25" x="3120" y="3260" transform="translate(3120 3260) scale(0.63) translate(-3120 -3260)"/></g>
+<g><title>n = 19, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="26" x="3240" y="3260" transform="translate(3240 3260) scale(0.63) translate(-3240 -3260)"/></g>
+<g><title>n = 19, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="27" x="3360" y="3260" transform="translate(3360 3260) scale(0.63) translate(-3360 -3260)"/></g>
+<g><title>n = 19, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="28" x="3480" y="3260" transform="translate(3480 3260) scale(0.63) translate(-3480 -3260)"/></g>
+<g><title>n = 19, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="29" x="3600" y="3260" transform="translate(3600 3260) scale(0.63) translate(-3600 -3260)"/></g>
+<g><title>n = 19, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="19" data-k="30" x="3720" y="3260" transform="translate(3720 3260) scale(0.63) translate(-3720 -3260)"/></g>
+<g><title>n = 20, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="20" data-k="1" x="240" y="3380" transform="translate(240 3380) scale(0.67) translate(-240 -3380)"/></g>
+<g><title>n = 20, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="20" data-k="2" x="360" y="3380" transform="translate(360 3380) scale(0.67) translate(-360 -3380)"/></g>
+<g><title>n = 20, k = 3 · 不可分</title><use xlink:href="#no" data-n="20" data-k="3" x="480" y="3380" transform="translate(480 3380) scale(0.67) translate(-480 -3380)"/></g>
+<g><title>n = 20, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="20" data-k="4" x="600" y="3380" transform="translate(600 3380) scale(0.67) translate(-600 -3380)"/></g>
+<g><title>n = 20, k = 5 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="20" data-k="5" x="720" y="3380" transform="translate(720 3380) scale(0.67) translate(-720 -3380)"/></g>
+<g><title>n = 20, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="6" x="840" y="3380" transform="translate(840 3380) scale(0.63) translate(-840 -3380)"/></g>
+<g><title>n = 20, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="7" x="960" y="3380" transform="translate(960 3380) scale(0.63) translate(-960 -3380)"/></g>
+<g><title>n = 20, k = 8 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="20" data-k="8" x="1080" y="3380" transform="translate(1080 3380) scale(0.67) translate(-1080 -3380)"/></g>
+<g><title>n = 20, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="9" x="1200" y="3380" transform="translate(1200 3380) scale(0.63) translate(-1200 -3380)"/></g>
+<g><title>n = 20, k = 10 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="20" data-k="10" x="1320" y="3380" transform="translate(1320 3380) scale(0.67) translate(-1320 -3380)"/></g>
+<g><title>n = 20, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="11" x="1440" y="3380" transform="translate(1440 3380) scale(0.63) translate(-1440 -3380)"/></g>
+<g><title>n = 20, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="12" x="1560" y="3380" transform="translate(1560 3380) scale(0.63) translate(-1560 -3380)"/></g>
+<g><title>n = 20, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="13" x="1680" y="3380" transform="translate(1680 3380) scale(0.63) translate(-1680 -3380)"/></g>
+<g><title>n = 20, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="14" x="1800" y="3380" transform="translate(1800 3380) scale(0.63) translate(-1800 -3380)"/></g>
+<g><title>n = 20, k = 15 · 非平凡构造</title><use xlink:href="#special" data-n="20" data-k="15" x="1920" y="3380" transform="translate(1920 3380) scale(0.67) translate(-1920 -3380)"/></g>
+<g><title>n = 20, k = 16 · 非平凡构造</title><use xlink:href="#special" data-n="20" data-k="16" x="2040" y="3380" transform="translate(2040 3380) scale(0.67) translate(-2040 -3380)"/></g>
+<g><title>n = 20, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="17" x="2160" y="3380" transform="translate(2160 3380) scale(0.63) translate(-2160 -3380)"/></g>
+<g><title>n = 20, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="18" x="2280" y="3380" transform="translate(2280 3380) scale(0.63) translate(-2280 -3380)"/></g>
+<g><title>n = 20, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="19" x="2400" y="3380" transform="translate(2400 3380) scale(0.63) translate(-2400 -3380)"/></g>
+<g><title>n = 20, k = 20 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="20" data-k="20" x="2520" y="3380" transform="translate(2520 3380) scale(0.67) translate(-2520 -3380)"/></g>
+<g><title>n = 20, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="21" x="2640" y="3380" transform="translate(2640 3380) scale(0.63) translate(-2640 -3380)"/></g>
+<g><title>n = 20, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="22" x="2760" y="3380" transform="translate(2760 3380) scale(0.63) translate(-2760 -3380)"/></g>
+<g><title>n = 20, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="23" x="2880" y="3380" transform="translate(2880 3380) scale(0.63) translate(-2880 -3380)"/></g>
+<g><title>n = 20, k = 24 · 非平凡构造</title><use xlink:href="#special" data-n="20" data-k="24" x="3000" y="3380" transform="translate(3000 3380) scale(0.67) translate(-3000 -3380)"/></g>
+<g><title>n = 20, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="25" x="3120" y="3380" transform="translate(3120 3380) scale(0.63) translate(-3120 -3380)"/></g>
+<g><title>n = 20, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="26" x="3240" y="3380" transform="translate(3240 3380) scale(0.63) translate(-3240 -3380)"/></g>
+<g><title>n = 20, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="27" x="3360" y="3380" transform="translate(3360 3380) scale(0.63) translate(-3360 -3380)"/></g>
+<g><title>n = 20, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="28" x="3480" y="3380" transform="translate(3480 3380) scale(0.63) translate(-3480 -3380)"/></g>
+<g><title>n = 20, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="20" data-k="29" x="3600" y="3380" transform="translate(3600 3380) scale(0.63) translate(-3600 -3380)"/></g>
+<g><title>n = 20, k = 30 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="20" data-k="30" x="3720" y="3380" transform="translate(3720 3380) scale(0.67) translate(-3720 -3380)"/></g>
+<g><title>n = 21, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="21" data-k="1" x="240" y="3500" transform="translate(240 3500) scale(0.67) translate(-240 -3500)"/></g>
+<g><title>n = 21, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="21" data-k="2" x="360" y="3500" transform="translate(360 3500) scale(0.67) translate(-360 -3500)"/></g>
+<g><title>n = 21, k = 3 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="21" data-k="3" x="480" y="3500" transform="translate(480 3500) scale(0.67) translate(-480 -3500)"/></g>
+<g><title>n = 21, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="21" data-k="4" x="600" y="3500" transform="translate(600 3500) scale(0.67) translate(-600 -3500)"/></g>
+<g><title>n = 21, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="5" x="720" y="3500" transform="translate(720 3500) scale(0.63) translate(-720 -3500)"/></g>
+<g><title>n = 21, k = 6 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="21" data-k="6" x="840" y="3500" transform="translate(840 3500) scale(0.67) translate(-840 -3500)"/></g>
+<g><title>n = 21, k = 7 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="21" data-k="7" x="960" y="3500" transform="translate(960 3500) scale(0.67) translate(-960 -3500)"/></g>
+<g><title>n = 21, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="8" x="1080" y="3500" transform="translate(1080 3500) scale(0.63) translate(-1080 -3500)"/></g>
+<g><title>n = 21, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="9" x="1200" y="3500" transform="translate(1200 3500) scale(0.63) translate(-1200 -3500)"/></g>
+<g><title>n = 21, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="10" x="1320" y="3500" transform="translate(1320 3500) scale(0.63) translate(-1320 -3500)"/></g>
+<g><title>n = 21, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="11" x="1440" y="3500" transform="translate(1440 3500) scale(0.63) translate(-1440 -3500)"/></g>
+<g><title>n = 21, k = 12 · 非平凡构造</title><use xlink:href="#special" data-n="21" data-k="12" x="1560" y="3500" transform="translate(1560 3500) scale(0.67) translate(-1560 -3500)"/></g>
+<g><title>n = 21, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="13" x="1680" y="3500" transform="translate(1680 3500) scale(0.63) translate(-1680 -3500)"/></g>
+<g><title>n = 21, k = 14 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="21" data-k="14" x="1800" y="3500" transform="translate(1800 3500) scale(0.67) translate(-1800 -3500)"/></g>
+<g><title>n = 21, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="15" x="1920" y="3500" transform="translate(1920 3500) scale(0.63) translate(-1920 -3500)"/></g>
+<g><title>n = 21, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="16" x="2040" y="3500" transform="translate(2040 3500) scale(0.63) translate(-2040 -3500)"/></g>
+<g><title>n = 21, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="17" x="2160" y="3500" transform="translate(2160 3500) scale(0.63) translate(-2160 -3500)"/></g>
+<g><title>n = 21, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="18" x="2280" y="3500" transform="translate(2280 3500) scale(0.63) translate(-2280 -3500)"/></g>
+<g><title>n = 21, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="19" x="2400" y="3500" transform="translate(2400 3500) scale(0.63) translate(-2400 -3500)"/></g>
+<g><title>n = 21, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="20" x="2520" y="3500" transform="translate(2520 3500) scale(0.63) translate(-2520 -3500)"/></g>
+<g><title>n = 21, k = 21 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="21" data-k="21" x="2640" y="3500" transform="translate(2640 3500) scale(0.67) translate(-2640 -3500)"/></g>
+<g><title>n = 21, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="22" x="2760" y="3500" transform="translate(2760 3500) scale(0.63) translate(-2760 -3500)"/></g>
+<g><title>n = 21, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="23" x="2880" y="3500" transform="translate(2880 3500) scale(0.63) translate(-2880 -3500)"/></g>
+<g><title>n = 21, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="24" x="3000" y="3500" transform="translate(3000 3500) scale(0.63) translate(-3000 -3500)"/></g>
+<g><title>n = 21, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="25" x="3120" y="3500" transform="translate(3120 3500) scale(0.63) translate(-3120 -3500)"/></g>
+<g><title>n = 21, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="26" x="3240" y="3500" transform="translate(3240 3500) scale(0.63) translate(-3240 -3500)"/></g>
+<g><title>n = 21, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="27" x="3360" y="3500" transform="translate(3360 3500) scale(0.63) translate(-3360 -3500)"/></g>
+<g><title>n = 21, k = 28 · 非平凡构造</title><use xlink:href="#special" data-n="21" data-k="28" x="3480" y="3500" transform="translate(3480 3500) scale(0.67) translate(-3480 -3500)"/></g>
+<g><title>n = 21, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="29" x="3600" y="3500" transform="translate(3600 3500) scale(0.63) translate(-3600 -3500)"/></g>
+<g><title>n = 21, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="21" data-k="30" x="3720" y="3500" transform="translate(3720 3500) scale(0.63) translate(-3720 -3500)"/></g>
+<g><title>n = 22, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="22" data-k="1" x="240" y="3620" transform="translate(240 3620) scale(0.67) translate(-240 -3620)"/></g>
+<g><title>n = 22, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="22" data-k="2" x="360" y="3620" transform="translate(360 3620) scale(0.67) translate(-360 -3620)"/></g>
+<g><title>n = 22, k = 3 · 不可分</title><use xlink:href="#no" data-n="22" data-k="3" x="480" y="3620" transform="translate(480 3620) scale(0.67) translate(-480 -3620)"/></g>
+<g><title>n = 22, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="22" data-k="4" x="600" y="3620" transform="translate(600 3620) scale(0.67) translate(-600 -3620)"/></g>
+<g><title>n = 22, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="5" x="720" y="3620" transform="translate(720 3620) scale(0.63) translate(-720 -3620)"/></g>
+<g><title>n = 22, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="6" x="840" y="3620" transform="translate(840 3620) scale(0.63) translate(-840 -3620)"/></g>
+<g><title>n = 22, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="7" x="960" y="3620" transform="translate(960 3620) scale(0.63) translate(-960 -3620)"/></g>
+<g><title>n = 22, k = 8 · 非平凡构造</title><use xlink:href="#special" data-n="22" data-k="8" x="1080" y="3620" transform="translate(1080 3620) scale(0.67) translate(-1080 -3620)"/></g>
+<g><title>n = 22, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="9" x="1200" y="3620" transform="translate(1200 3620) scale(0.63) translate(-1200 -3620)"/></g>
+<g><title>n = 22, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="10" x="1320" y="3620" transform="translate(1320 3620) scale(0.63) translate(-1320 -3620)"/></g>
+<g><title>n = 22, k = 11 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="22" data-k="11" x="1440" y="3620" transform="translate(1440 3620) scale(0.67) translate(-1440 -3620)"/></g>
+<g><title>n = 22, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="12" x="1560" y="3620" transform="translate(1560 3620) scale(0.63) translate(-1560 -3620)"/></g>
+<g><title>n = 22, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="13" x="1680" y="3620" transform="translate(1680 3620) scale(0.63) translate(-1680 -3620)"/></g>
+<g><title>n = 22, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="14" x="1800" y="3620" transform="translate(1800 3620) scale(0.63) translate(-1800 -3620)"/></g>
+<g><title>n = 22, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="15" x="1920" y="3620" transform="translate(1920 3620) scale(0.63) translate(-1920 -3620)"/></g>
+<g><title>n = 22, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="16" x="2040" y="3620" transform="translate(2040 3620) scale(0.63) translate(-2040 -3620)"/></g>
+<g><title>n = 22, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="17" x="2160" y="3620" transform="translate(2160 3620) scale(0.63) translate(-2160 -3620)"/></g>
+<g><title>n = 22, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="18" x="2280" y="3620" transform="translate(2280 3620) scale(0.63) translate(-2280 -3620)"/></g>
+<g><title>n = 22, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="19" x="2400" y="3620" transform="translate(2400 3620) scale(0.63) translate(-2400 -3620)"/></g>
+<g><title>n = 22, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="20" x="2520" y="3620" transform="translate(2520 3620) scale(0.63) translate(-2520 -3620)"/></g>
+<g><title>n = 22, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="21" x="2640" y="3620" transform="translate(2640 3620) scale(0.63) translate(-2640 -3620)"/></g>
+<g><title>n = 22, k = 22 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="22" data-k="22" x="2760" y="3620" transform="translate(2760 3620) scale(0.67) translate(-2760 -3620)"/></g>
+<g><title>n = 22, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="23" x="2880" y="3620" transform="translate(2880 3620) scale(0.63) translate(-2880 -3620)"/></g>
+<g><title>n = 22, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="24" x="3000" y="3620" transform="translate(3000 3620) scale(0.63) translate(-3000 -3620)"/></g>
+<g><title>n = 22, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="25" x="3120" y="3620" transform="translate(3120 3620) scale(0.63) translate(-3120 -3620)"/></g>
+<g><title>n = 22, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="26" x="3240" y="3620" transform="translate(3240 3620) scale(0.63) translate(-3240 -3620)"/></g>
+<g><title>n = 22, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="27" x="3360" y="3620" transform="translate(3360 3620) scale(0.63) translate(-3360 -3620)"/></g>
+<g><title>n = 22, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="28" x="3480" y="3620" transform="translate(3480 3620) scale(0.63) translate(-3480 -3620)"/></g>
+<g><title>n = 22, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="29" x="3600" y="3620" transform="translate(3600 3620) scale(0.63) translate(-3600 -3620)"/></g>
+<g><title>n = 22, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="22" data-k="30" x="3720" y="3620" transform="translate(3720 3620) scale(0.63) translate(-3720 -3620)"/></g>
+<g><title>n = 23, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="23" data-k="1" x="240" y="3740" transform="translate(240 3740) scale(0.67) translate(-240 -3740)"/></g>
+<g><title>n = 23, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="23" data-k="2" x="360" y="3740" transform="translate(360 3740) scale(0.67) translate(-360 -3740)"/></g>
+<g><title>n = 23, k = 3 · 不可分</title><use xlink:href="#no" data-n="23" data-k="3" x="480" y="3740" transform="translate(480 3740) scale(0.67) translate(-480 -3740)"/></g>
+<g><title>n = 23, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="23" data-k="4" x="600" y="3740" transform="translate(600 3740) scale(0.67) translate(-600 -3740)"/></g>
+<g><title>n = 23, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="5" x="720" y="3740" transform="translate(720 3740) scale(0.63) translate(-720 -3740)"/></g>
+<g><title>n = 23, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="6" x="840" y="3740" transform="translate(840 3740) scale(0.63) translate(-840 -3740)"/></g>
+<g><title>n = 23, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="7" x="960" y="3740" transform="translate(960 3740) scale(0.63) translate(-960 -3740)"/></g>
+<g><title>n = 23, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="8" x="1080" y="3740" transform="translate(1080 3740) scale(0.63) translate(-1080 -3740)"/></g>
+<g><title>n = 23, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="9" x="1200" y="3740" transform="translate(1200 3740) scale(0.63) translate(-1200 -3740)"/></g>
+<g><title>n = 23, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="10" x="1320" y="3740" transform="translate(1320 3740) scale(0.63) translate(-1320 -3740)"/></g>
+<g><title>n = 23, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="11" x="1440" y="3740" transform="translate(1440 3740) scale(0.63) translate(-1440 -3740)"/></g>
+<g><title>n = 23, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="12" x="1560" y="3740" transform="translate(1560 3740) scale(0.63) translate(-1560 -3740)"/></g>
+<g><title>n = 23, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="13" x="1680" y="3740" transform="translate(1680 3740) scale(0.63) translate(-1680 -3740)"/></g>
+<g><title>n = 23, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="14" x="1800" y="3740" transform="translate(1800 3740) scale(0.63) translate(-1800 -3740)"/></g>
+<g><title>n = 23, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="15" x="1920" y="3740" transform="translate(1920 3740) scale(0.63) translate(-1920 -3740)"/></g>
+<g><title>n = 23, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="16" x="2040" y="3740" transform="translate(2040 3740) scale(0.63) translate(-2040 -3740)"/></g>
+<g><title>n = 23, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="17" x="2160" y="3740" transform="translate(2160 3740) scale(0.63) translate(-2160 -3740)"/></g>
+<g><title>n = 23, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="18" x="2280" y="3740" transform="translate(2280 3740) scale(0.63) translate(-2280 -3740)"/></g>
+<g><title>n = 23, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="19" x="2400" y="3740" transform="translate(2400 3740) scale(0.63) translate(-2400 -3740)"/></g>
+<g><title>n = 23, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="20" x="2520" y="3740" transform="translate(2520 3740) scale(0.63) translate(-2520 -3740)"/></g>
+<g><title>n = 23, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="21" x="2640" y="3740" transform="translate(2640 3740) scale(0.63) translate(-2640 -3740)"/></g>
+<g><title>n = 23, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="22" x="2760" y="3740" transform="translate(2760 3740) scale(0.63) translate(-2760 -3740)"/></g>
+<g><title>n = 23, k = 23 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="23" data-k="23" x="2880" y="3740" transform="translate(2880 3740) scale(0.67) translate(-2880 -3740)"/></g>
+<g><title>n = 23, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="24" x="3000" y="3740" transform="translate(3000 3740) scale(0.63) translate(-3000 -3740)"/></g>
+<g><title>n = 23, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="25" x="3120" y="3740" transform="translate(3120 3740) scale(0.63) translate(-3120 -3740)"/></g>
+<g><title>n = 23, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="26" x="3240" y="3740" transform="translate(3240 3740) scale(0.63) translate(-3240 -3740)"/></g>
+<g><title>n = 23, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="27" x="3360" y="3740" transform="translate(3360 3740) scale(0.63) translate(-3360 -3740)"/></g>
+<g><title>n = 23, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="28" x="3480" y="3740" transform="translate(3480 3740) scale(0.63) translate(-3480 -3740)"/></g>
+<g><title>n = 23, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="29" x="3600" y="3740" transform="translate(3600 3740) scale(0.63) translate(-3600 -3740)"/></g>
+<g><title>n = 23, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="23" data-k="30" x="3720" y="3740" transform="translate(3720 3740) scale(0.63) translate(-3720 -3740)"/></g>
+<g><title>n = 24, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="24" data-k="1" x="240" y="3860" transform="translate(240 3860) scale(0.67) translate(-240 -3860)"/></g>
+<g><title>n = 24, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="24" data-k="2" x="360" y="3860" transform="translate(360 3860) scale(0.67) translate(-360 -3860)"/></g>
+<g><title>n = 24, k = 3 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="24" data-k="3" x="480" y="3860" transform="translate(480 3860) scale(0.67) translate(-480 -3860)"/></g>
+<g><title>n = 24, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="24" data-k="4" x="600" y="3860" transform="translate(600 3860) scale(0.67) translate(-600 -3860)"/></g>
+<g><title>n = 24, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="5" x="720" y="3860" transform="translate(720 3860) scale(0.63) translate(-720 -3860)"/></g>
+<g><title>n = 24, k = 6 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="24" data-k="6" x="840" y="3860" transform="translate(840 3860) scale(0.67) translate(-840 -3860)"/></g>
+<g><title>n = 24, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="7" x="960" y="3860" transform="translate(960 3860) scale(0.63) translate(-960 -3860)"/></g>
+<g><title>n = 24, k = 8 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="24" data-k="8" x="1080" y="3860" transform="translate(1080 3860) scale(0.67) translate(-1080 -3860)"/></g>
+<g><title>n = 24, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="9" x="1200" y="3860" transform="translate(1200 3860) scale(0.63) translate(-1200 -3860)"/></g>
+<g><title>n = 24, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="10" x="1320" y="3860" transform="translate(1320 3860) scale(0.63) translate(-1320 -3860)"/></g>
+<g><title>n = 24, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="11" x="1440" y="3860" transform="translate(1440 3860) scale(0.63) translate(-1440 -3860)"/></g>
+<g><title>n = 24, k = 12 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="24" data-k="12" x="1560" y="3860" transform="translate(1560 3860) scale(0.67) translate(-1560 -3860)"/></g>
+<g><title>n = 24, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="13" x="1680" y="3860" transform="translate(1680 3860) scale(0.63) translate(-1680 -3860)"/></g>
+<g><title>n = 24, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="14" x="1800" y="3860" transform="translate(1800 3860) scale(0.63) translate(-1800 -3860)"/></g>
+<g><title>n = 24, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="15" x="1920" y="3860" transform="translate(1920 3860) scale(0.63) translate(-1920 -3860)"/></g>
+<g><title>n = 24, k = 16 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="24" data-k="16" x="2040" y="3860" transform="translate(2040 3860) scale(0.67) translate(-2040 -3860)"/></g>
+<g><title>n = 24, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="17" x="2160" y="3860" transform="translate(2160 3860) scale(0.63) translate(-2160 -3860)"/></g>
+<g><title>n = 24, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="18" x="2280" y="3860" transform="translate(2280 3860) scale(0.63) translate(-2280 -3860)"/></g>
+<g><title>n = 24, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="19" x="2400" y="3860" transform="translate(2400 3860) scale(0.63) translate(-2400 -3860)"/></g>
+<g><title>n = 24, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="20" x="2520" y="3860" transform="translate(2520 3860) scale(0.63) translate(-2520 -3860)"/></g>
+<g><title>n = 24, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="21" x="2640" y="3860" transform="translate(2640 3860) scale(0.63) translate(-2640 -3860)"/></g>
+<g><title>n = 24, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="22" x="2760" y="3860" transform="translate(2760 3860) scale(0.63) translate(-2760 -3860)"/></g>
+<g><title>n = 24, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="23" x="2880" y="3860" transform="translate(2880 3860) scale(0.63) translate(-2880 -3860)"/></g>
+<g><title>n = 24, k = 24 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="24" data-k="24" x="3000" y="3860" transform="translate(3000 3860) scale(0.67) translate(-3000 -3860)"/></g>
+<g><title>n = 24, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="25" x="3120" y="3860" transform="translate(3120 3860) scale(0.63) translate(-3120 -3860)"/></g>
+<g><title>n = 24, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="26" x="3240" y="3860" transform="translate(3240 3860) scale(0.63) translate(-3240 -3860)"/></g>
+<g><title>n = 24, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="27" x="3360" y="3860" transform="translate(3360 3860) scale(0.63) translate(-3360 -3860)"/></g>
+<g><title>n = 24, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="28" x="3480" y="3860" transform="translate(3480 3860) scale(0.63) translate(-3480 -3860)"/></g>
+<g><title>n = 24, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="29" x="3600" y="3860" transform="translate(3600 3860) scale(0.63) translate(-3600 -3860)"/></g>
+<g><title>n = 24, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="24" data-k="30" x="3720" y="3860" transform="translate(3720 3860) scale(0.63) translate(-3720 -3860)"/></g>
+<g><title>n = 25, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="25" data-k="1" x="240" y="3980" transform="translate(240 3980) scale(0.67) translate(-240 -3980)"/></g>
+<g><title>n = 25, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="25" data-k="2" x="360" y="3980" transform="translate(360 3980) scale(0.67) translate(-360 -3980)"/></g>
+<g><title>n = 25, k = 3 · 不可分</title><use xlink:href="#no" data-n="25" data-k="3" x="480" y="3980" transform="translate(480 3980) scale(0.67) translate(-480 -3980)"/></g>
+<g><title>n = 25, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="25" data-k="4" x="600" y="3980" transform="translate(600 3980) scale(0.67) translate(-600 -3980)"/></g>
+<g><title>n = 25, k = 5 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="25" data-k="5" x="720" y="3980" transform="translate(720 3980) scale(0.67) translate(-720 -3980)"/></g>
+<g><title>n = 25, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="6" x="840" y="3980" transform="translate(840 3980) scale(0.63) translate(-840 -3980)"/></g>
+<g><title>n = 25, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="7" x="960" y="3980" transform="translate(960 3980) scale(0.63) translate(-960 -3980)"/></g>
+<g><title>n = 25, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="8" x="1080" y="3980" transform="translate(1080 3980) scale(0.63) translate(-1080 -3980)"/></g>
+<g><title>n = 25, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="9" x="1200" y="3980" transform="translate(1200 3980) scale(0.63) translate(-1200 -3980)"/></g>
+<g><title>n = 25, k = 10 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="25" data-k="10" x="1320" y="3980" transform="translate(1320 3980) scale(0.67) translate(-1320 -3980)"/></g>
+<g><title>n = 25, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="11" x="1440" y="3980" transform="translate(1440 3980) scale(0.63) translate(-1440 -3980)"/></g>
+<g><title>n = 25, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="12" x="1560" y="3980" transform="translate(1560 3980) scale(0.63) translate(-1560 -3980)"/></g>
+<g><title>n = 25, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="13" x="1680" y="3980" transform="translate(1680 3980) scale(0.63) translate(-1680 -3980)"/></g>
+<g><title>n = 25, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="14" x="1800" y="3980" transform="translate(1800 3980) scale(0.63) translate(-1800 -3980)"/></g>
+<g><title>n = 25, k = 15 · 非平凡构造</title><use xlink:href="#special" data-n="25" data-k="15" x="1920" y="3980" transform="translate(1920 3980) scale(0.67) translate(-1920 -3980)"/></g>
+<g><title>n = 25, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="16" x="2040" y="3980" transform="translate(2040 3980) scale(0.63) translate(-2040 -3980)"/></g>
+<g><title>n = 25, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="17" x="2160" y="3980" transform="translate(2160 3980) scale(0.63) translate(-2160 -3980)"/></g>
+<g><title>n = 25, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="18" x="2280" y="3980" transform="translate(2280 3980) scale(0.63) translate(-2280 -3980)"/></g>
+<g><title>n = 25, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="19" x="2400" y="3980" transform="translate(2400 3980) scale(0.63) translate(-2400 -3980)"/></g>
+<g><title>n = 25, k = 20 · 非平凡构造</title><use xlink:href="#special" data-n="25" data-k="20" x="2520" y="3980" transform="translate(2520 3980) scale(0.67) translate(-2520 -3980)"/></g>
+<g><title>n = 25, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="21" x="2640" y="3980" transform="translate(2640 3980) scale(0.63) translate(-2640 -3980)"/></g>
+<g><title>n = 25, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="22" x="2760" y="3980" transform="translate(2760 3980) scale(0.63) translate(-2760 -3980)"/></g>
+<g><title>n = 25, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="23" x="2880" y="3980" transform="translate(2880 3980) scale(0.63) translate(-2880 -3980)"/></g>
+<g><title>n = 25, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="24" x="3000" y="3980" transform="translate(3000 3980) scale(0.63) translate(-3000 -3980)"/></g>
+<g><title>n = 25, k = 25 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="25" data-k="25" x="3120" y="3980" transform="translate(3120 3980) scale(0.67) translate(-3120 -3980)"/></g>
+<g><title>n = 25, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="26" x="3240" y="3980" transform="translate(3240 3980) scale(0.63) translate(-3240 -3980)"/></g>
+<g><title>n = 25, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="27" x="3360" y="3980" transform="translate(3360 3980) scale(0.63) translate(-3360 -3980)"/></g>
+<g><title>n = 25, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="28" x="3480" y="3980" transform="translate(3480 3980) scale(0.63) translate(-3480 -3980)"/></g>
+<g><title>n = 25, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="29" x="3600" y="3980" transform="translate(3600 3980) scale(0.63) translate(-3600 -3980)"/></g>
+<g><title>n = 25, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="25" data-k="30" x="3720" y="3980" transform="translate(3720 3980) scale(0.63) translate(-3720 -3980)"/></g>
+<g><title>n = 26, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="26" data-k="1" x="240" y="4100" transform="translate(240 4100) scale(0.67) translate(-240 -4100)"/></g>
+<g><title>n = 26, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="26" data-k="2" x="360" y="4100" transform="translate(360 4100) scale(0.67) translate(-360 -4100)"/></g>
+<g><title>n = 26, k = 3 · 不可分</title><use xlink:href="#no" data-n="26" data-k="3" x="480" y="4100" transform="translate(480 4100) scale(0.67) translate(-480 -4100)"/></g>
+<g><title>n = 26, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="26" data-k="4" x="600" y="4100" transform="translate(600 4100) scale(0.67) translate(-600 -4100)"/></g>
+<g><title>n = 26, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="5" x="720" y="4100" transform="translate(720 4100) scale(0.63) translate(-720 -4100)"/></g>
+<g><title>n = 26, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="6" x="840" y="4100" transform="translate(840 4100) scale(0.63) translate(-840 -4100)"/></g>
+<g><title>n = 26, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="7" x="960" y="4100" transform="translate(960 4100) scale(0.63) translate(-960 -4100)"/></g>
+<g><title>n = 26, k = 8 · 非平凡构造</title><use xlink:href="#special" data-n="26" data-k="8" x="1080" y="4100" transform="translate(1080 4100) scale(0.67) translate(-1080 -4100)"/></g>
+<g><title>n = 26, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="9" x="1200" y="4100" transform="translate(1200 4100) scale(0.63) translate(-1200 -4100)"/></g>
+<g><title>n = 26, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="10" x="1320" y="4100" transform="translate(1320 4100) scale(0.63) translate(-1320 -4100)"/></g>
+<g><title>n = 26, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="11" x="1440" y="4100" transform="translate(1440 4100) scale(0.63) translate(-1440 -4100)"/></g>
+<g><title>n = 26, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="12" x="1560" y="4100" transform="translate(1560 4100) scale(0.63) translate(-1560 -4100)"/></g>
+<g><title>n = 26, k = 13 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="26" data-k="13" x="1680" y="4100" transform="translate(1680 4100) scale(0.67) translate(-1680 -4100)"/></g>
+<g><title>n = 26, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="14" x="1800" y="4100" transform="translate(1800 4100) scale(0.63) translate(-1800 -4100)"/></g>
+<g><title>n = 26, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="15" x="1920" y="4100" transform="translate(1920 4100) scale(0.63) translate(-1920 -4100)"/></g>
+<g><title>n = 26, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="16" x="2040" y="4100" transform="translate(2040 4100) scale(0.63) translate(-2040 -4100)"/></g>
+<g><title>n = 26, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="17" x="2160" y="4100" transform="translate(2160 4100) scale(0.63) translate(-2160 -4100)"/></g>
+<g><title>n = 26, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="18" x="2280" y="4100" transform="translate(2280 4100) scale(0.63) translate(-2280 -4100)"/></g>
+<g><title>n = 26, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="19" x="2400" y="4100" transform="translate(2400 4100) scale(0.63) translate(-2400 -4100)"/></g>
+<g><title>n = 26, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="20" x="2520" y="4100" transform="translate(2520 4100) scale(0.63) translate(-2520 -4100)"/></g>
+<g><title>n = 26, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="21" x="2640" y="4100" transform="translate(2640 4100) scale(0.63) translate(-2640 -4100)"/></g>
+<g><title>n = 26, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="22" x="2760" y="4100" transform="translate(2760 4100) scale(0.63) translate(-2760 -4100)"/></g>
+<g><title>n = 26, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="23" x="2880" y="4100" transform="translate(2880 4100) scale(0.63) translate(-2880 -4100)"/></g>
+<g><title>n = 26, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="24" x="3000" y="4100" transform="translate(3000 4100) scale(0.63) translate(-3000 -4100)"/></g>
+<g><title>n = 26, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="25" x="3120" y="4100" transform="translate(3120 4100) scale(0.63) translate(-3120 -4100)"/></g>
+<g><title>n = 26, k = 26 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="26" data-k="26" x="3240" y="4100" transform="translate(3240 4100) scale(0.67) translate(-3240 -4100)"/></g>
+<g><title>n = 26, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="27" x="3360" y="4100" transform="translate(3360 4100) scale(0.63) translate(-3360 -4100)"/></g>
+<g><title>n = 26, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="28" x="3480" y="4100" transform="translate(3480 4100) scale(0.63) translate(-3480 -4100)"/></g>
+<g><title>n = 26, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="29" x="3600" y="4100" transform="translate(3600 4100) scale(0.63) translate(-3600 -4100)"/></g>
+<g><title>n = 26, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="26" data-k="30" x="3720" y="4100" transform="translate(3720 4100) scale(0.63) translate(-3720 -4100)"/></g>
+<g><title>n = 27, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="27" data-k="1" x="240" y="4220" transform="translate(240 4220) scale(0.67) translate(-240 -4220)"/></g>
+<g><title>n = 27, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="27" data-k="2" x="360" y="4220" transform="translate(360 4220) scale(0.67) translate(-360 -4220)"/></g>
+<g><title>n = 27, k = 3 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="27" data-k="3" x="480" y="4220" transform="translate(480 4220) scale(0.67) translate(-480 -4220)"/></g>
+<g><title>n = 27, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="27" data-k="4" x="600" y="4220" transform="translate(600 4220) scale(0.67) translate(-600 -4220)"/></g>
+<g><title>n = 27, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="5" x="720" y="4220" transform="translate(720 4220) scale(0.63) translate(-720 -4220)"/></g>
+<g><title>n = 27, k = 6 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="27" data-k="6" x="840" y="4220" transform="translate(840 4220) scale(0.67) translate(-840 -4220)"/></g>
+<g><title>n = 27, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="7" x="960" y="4220" transform="translate(960 4220) scale(0.63) translate(-960 -4220)"/></g>
+<g><title>n = 27, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="8" x="1080" y="4220" transform="translate(1080 4220) scale(0.63) translate(-1080 -4220)"/></g>
+<g><title>n = 27, k = 9 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="27" data-k="9" x="1200" y="4220" transform="translate(1200 4220) scale(0.67) translate(-1200 -4220)"/></g>
+<g><title>n = 27, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="10" x="1320" y="4220" transform="translate(1320 4220) scale(0.63) translate(-1320 -4220)"/></g>
+<g><title>n = 27, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="11" x="1440" y="4220" transform="translate(1440 4220) scale(0.63) translate(-1440 -4220)"/></g>
+<g><title>n = 27, k = 12 · 非平凡构造</title><use xlink:href="#special" data-n="27" data-k="12" x="1560" y="4220" transform="translate(1560 4220) scale(0.67) translate(-1560 -4220)"/></g>
+<g><title>n = 27, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="13" x="1680" y="4220" transform="translate(1680 4220) scale(0.63) translate(-1680 -4220)"/></g>
+<g><title>n = 27, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="14" x="1800" y="4220" transform="translate(1800 4220) scale(0.63) translate(-1800 -4220)"/></g>
+<g><title>n = 27, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="15" x="1920" y="4220" transform="translate(1920 4220) scale(0.63) translate(-1920 -4220)"/></g>
+<g><title>n = 27, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="16" x="2040" y="4220" transform="translate(2040 4220) scale(0.63) translate(-2040 -4220)"/></g>
+<g><title>n = 27, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="17" x="2160" y="4220" transform="translate(2160 4220) scale(0.63) translate(-2160 -4220)"/></g>
+<g><title>n = 27, k = 18 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="27" data-k="18" x="2280" y="4220" transform="translate(2280 4220) scale(0.67) translate(-2280 -4220)"/></g>
+<g><title>n = 27, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="19" x="2400" y="4220" transform="translate(2400 4220) scale(0.63) translate(-2400 -4220)"/></g>
+<g><title>n = 27, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="20" x="2520" y="4220" transform="translate(2520 4220) scale(0.63) translate(-2520 -4220)"/></g>
+<g><title>n = 27, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="21" x="2640" y="4220" transform="translate(2640 4220) scale(0.63) translate(-2640 -4220)"/></g>
+<g><title>n = 27, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="22" x="2760" y="4220" transform="translate(2760 4220) scale(0.63) translate(-2760 -4220)"/></g>
+<g><title>n = 27, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="23" x="2880" y="4220" transform="translate(2880 4220) scale(0.63) translate(-2880 -4220)"/></g>
+<g><title>n = 27, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="24" x="3000" y="4220" transform="translate(3000 4220) scale(0.63) translate(-3000 -4220)"/></g>
+<g><title>n = 27, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="25" x="3120" y="4220" transform="translate(3120 4220) scale(0.63) translate(-3120 -4220)"/></g>
+<g><title>n = 27, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="26" x="3240" y="4220" transform="translate(3240 4220) scale(0.63) translate(-3240 -4220)"/></g>
+<g><title>n = 27, k = 27 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="27" data-k="27" x="3360" y="4220" transform="translate(3360 4220) scale(0.67) translate(-3360 -4220)"/></g>
+<g><title>n = 27, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="28" x="3480" y="4220" transform="translate(3480 4220) scale(0.63) translate(-3480 -4220)"/></g>
+<g><title>n = 27, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="29" x="3600" y="4220" transform="translate(3600 4220) scale(0.63) translate(-3600 -4220)"/></g>
+<g><title>n = 27, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="27" data-k="30" x="3720" y="4220" transform="translate(3720 4220) scale(0.63) translate(-3720 -4220)"/></g>
+<g><title>n = 28, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="28" data-k="1" x="240" y="4340" transform="translate(240 4340) scale(0.67) translate(-240 -4340)"/></g>
+<g><title>n = 28, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="28" data-k="2" x="360" y="4340" transform="translate(360 4340) scale(0.67) translate(-360 -4340)"/></g>
+<g><title>n = 28, k = 3 · 不可分</title><use xlink:href="#no" data-n="28" data-k="3" x="480" y="4340" transform="translate(480 4340) scale(0.67) translate(-480 -4340)"/></g>
+<g><title>n = 28, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="28" data-k="4" x="600" y="4340" transform="translate(600 4340) scale(0.67) translate(-600 -4340)"/></g>
+<g><title>n = 28, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="5" x="720" y="4340" transform="translate(720 4340) scale(0.63) translate(-720 -4340)"/></g>
+<g><title>n = 28, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="6" x="840" y="4340" transform="translate(840 4340) scale(0.63) translate(-840 -4340)"/></g>
+<g><title>n = 28, k = 7 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="28" data-k="7" x="960" y="4340" transform="translate(960 4340) scale(0.67) translate(-960 -4340)"/></g>
+<g><title>n = 28, k = 8 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="28" data-k="8" x="1080" y="4340" transform="translate(1080 4340) scale(0.67) translate(-1080 -4340)"/></g>
+<g><title>n = 28, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="9" x="1200" y="4340" transform="translate(1200 4340) scale(0.63) translate(-1200 -4340)"/></g>
+<g><title>n = 28, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="10" x="1320" y="4340" transform="translate(1320 4340) scale(0.63) translate(-1320 -4340)"/></g>
+<g><title>n = 28, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="11" x="1440" y="4340" transform="translate(1440 4340) scale(0.63) translate(-1440 -4340)"/></g>
+<g><title>n = 28, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="12" x="1560" y="4340" transform="translate(1560 4340) scale(0.63) translate(-1560 -4340)"/></g>
+<g><title>n = 28, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="13" x="1680" y="4340" transform="translate(1680 4340) scale(0.63) translate(-1680 -4340)"/></g>
+<g><title>n = 28, k = 14 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="28" data-k="14" x="1800" y="4340" transform="translate(1800 4340) scale(0.67) translate(-1800 -4340)"/></g>
+<g><title>n = 28, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="15" x="1920" y="4340" transform="translate(1920 4340) scale(0.63) translate(-1920 -4340)"/></g>
+<g><title>n = 28, k = 16 · 非平凡构造</title><use xlink:href="#special" data-n="28" data-k="16" x="2040" y="4340" transform="translate(2040 4340) scale(0.67) translate(-2040 -4340)"/></g>
+<g><title>n = 28, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="17" x="2160" y="4340" transform="translate(2160 4340) scale(0.63) translate(-2160 -4340)"/></g>
+<g><title>n = 28, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="18" x="2280" y="4340" transform="translate(2280 4340) scale(0.63) translate(-2280 -4340)"/></g>
+<g><title>n = 28, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="19" x="2400" y="4340" transform="translate(2400 4340) scale(0.63) translate(-2400 -4340)"/></g>
+<g><title>n = 28, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="20" x="2520" y="4340" transform="translate(2520 4340) scale(0.63) translate(-2520 -4340)"/></g>
+<g><title>n = 28, k = 21 · 非平凡构造</title><use xlink:href="#special" data-n="28" data-k="21" x="2640" y="4340" transform="translate(2640 4340) scale(0.67) translate(-2640 -4340)"/></g>
+<g><title>n = 28, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="22" x="2760" y="4340" transform="translate(2760 4340) scale(0.63) translate(-2760 -4340)"/></g>
+<g><title>n = 28, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="23" x="2880" y="4340" transform="translate(2880 4340) scale(0.63) translate(-2880 -4340)"/></g>
+<g><title>n = 28, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="24" x="3000" y="4340" transform="translate(3000 4340) scale(0.63) translate(-3000 -4340)"/></g>
+<g><title>n = 28, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="25" x="3120" y="4340" transform="translate(3120 4340) scale(0.63) translate(-3120 -4340)"/></g>
+<g><title>n = 28, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="26" x="3240" y="4340" transform="translate(3240 4340) scale(0.63) translate(-3240 -4340)"/></g>
+<g><title>n = 28, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="27" x="3360" y="4340" transform="translate(3360 4340) scale(0.63) translate(-3360 -4340)"/></g>
+<g><title>n = 28, k = 28 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="28" data-k="28" x="3480" y="4340" transform="translate(3480 4340) scale(0.67) translate(-3480 -4340)"/></g>
+<g><title>n = 28, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="29" x="3600" y="4340" transform="translate(3600 4340) scale(0.63) translate(-3600 -4340)"/></g>
+<g><title>n = 28, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="28" data-k="30" x="3720" y="4340" transform="translate(3720 4340) scale(0.63) translate(-3720 -4340)"/></g>
+<g><title>n = 29, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="29" data-k="1" x="240" y="4460" transform="translate(240 4460) scale(0.67) translate(-240 -4460)"/></g>
+<g><title>n = 29, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="29" data-k="2" x="360" y="4460" transform="translate(360 4460) scale(0.67) translate(-360 -4460)"/></g>
+<g><title>n = 29, k = 3 · 不可分</title><use xlink:href="#no" data-n="29" data-k="3" x="480" y="4460" transform="translate(480 4460) scale(0.67) translate(-480 -4460)"/></g>
+<g><title>n = 29, k = 4 · 非平凡构造</title><use xlink:href="#special" data-n="29" data-k="4" x="600" y="4460" transform="translate(600 4460) scale(0.67) translate(-600 -4460)"/></g>
+<g><title>n = 29, k = 5 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="5" x="720" y="4460" transform="translate(720 4460) scale(0.63) translate(-720 -4460)"/></g>
+<g><title>n = 29, k = 6 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="6" x="840" y="4460" transform="translate(840 4460) scale(0.63) translate(-840 -4460)"/></g>
+<g><title>n = 29, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="7" x="960" y="4460" transform="translate(960 4460) scale(0.63) translate(-960 -4460)"/></g>
+<g><title>n = 29, k = 8 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="8" x="1080" y="4460" transform="translate(1080 4460) scale(0.63) translate(-1080 -4460)"/></g>
+<g><title>n = 29, k = 9 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="9" x="1200" y="4460" transform="translate(1200 4460) scale(0.63) translate(-1200 -4460)"/></g>
+<g><title>n = 29, k = 10 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="10" x="1320" y="4460" transform="translate(1320 4460) scale(0.63) translate(-1320 -4460)"/></g>
+<g><title>n = 29, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="11" x="1440" y="4460" transform="translate(1440 4460) scale(0.63) translate(-1440 -4460)"/></g>
+<g><title>n = 29, k = 12 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="12" x="1560" y="4460" transform="translate(1560 4460) scale(0.63) translate(-1560 -4460)"/></g>
+<g><title>n = 29, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="13" x="1680" y="4460" transform="translate(1680 4460) scale(0.63) translate(-1680 -4460)"/></g>
+<g><title>n = 29, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="14" x="1800" y="4460" transform="translate(1800 4460) scale(0.63) translate(-1800 -4460)"/></g>
+<g><title>n = 29, k = 15 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="15" x="1920" y="4460" transform="translate(1920 4460) scale(0.63) translate(-1920 -4460)"/></g>
+<g><title>n = 29, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="16" x="2040" y="4460" transform="translate(2040 4460) scale(0.63) translate(-2040 -4460)"/></g>
+<g><title>n = 29, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="17" x="2160" y="4460" transform="translate(2160 4460) scale(0.63) translate(-2160 -4460)"/></g>
+<g><title>n = 29, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="18" x="2280" y="4460" transform="translate(2280 4460) scale(0.63) translate(-2280 -4460)"/></g>
+<g><title>n = 29, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="19" x="2400" y="4460" transform="translate(2400 4460) scale(0.63) translate(-2400 -4460)"/></g>
+<g><title>n = 29, k = 20 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="20" x="2520" y="4460" transform="translate(2520 4460) scale(0.63) translate(-2520 -4460)"/></g>
+<g><title>n = 29, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="21" x="2640" y="4460" transform="translate(2640 4460) scale(0.63) translate(-2640 -4460)"/></g>
+<g><title>n = 29, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="22" x="2760" y="4460" transform="translate(2760 4460) scale(0.63) translate(-2760 -4460)"/></g>
+<g><title>n = 29, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="23" x="2880" y="4460" transform="translate(2880 4460) scale(0.63) translate(-2880 -4460)"/></g>
+<g><title>n = 29, k = 24 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="24" x="3000" y="4460" transform="translate(3000 4460) scale(0.63) translate(-3000 -4460)"/></g>
+<g><title>n = 29, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="25" x="3120" y="4460" transform="translate(3120 4460) scale(0.63) translate(-3120 -4460)"/></g>
+<g><title>n = 29, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="26" x="3240" y="4460" transform="translate(3240 4460) scale(0.63) translate(-3240 -4460)"/></g>
+<g><title>n = 29, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="27" x="3360" y="4460" transform="translate(3360 4460) scale(0.63) translate(-3360 -4460)"/></g>
+<g><title>n = 29, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="28" x="3480" y="4460" transform="translate(3480 4460) scale(0.63) translate(-3480 -4460)"/></g>
+<g><title>n = 29, k = 29 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="29" data-k="29" x="3600" y="4460" transform="translate(3600 4460) scale(0.67) translate(-3600 -4460)"/></g>
+<g><title>n = 29, k = 30 · 本表未定</title><use xlink:href="#unknown" data-n="29" data-k="30" x="3720" y="4460" transform="translate(3720 4460) scale(0.63) translate(-3720 -4460)"/></g>
+<g><title>n = 30, k = 1 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="30" data-k="1" x="240" y="4580" transform="translate(240 4580) scale(0.67) translate(-240 -4580)"/></g>
+<g><title>n = 30, k = 2 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="30" data-k="2" x="360" y="4580" transform="translate(360 4580) scale(0.67) translate(-360 -4580)"/></g>
+<g><title>n = 30, k = 3 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="30" data-k="3" x="480" y="4580" transform="translate(480 4580) scale(0.67) translate(-480 -4580)"/></g>
+<g><title>n = 30, k = 4 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="30" data-k="4" x="600" y="4580" transform="translate(600 4580) scale(0.67) translate(-600 -4580)"/></g>
+<g><title>n = 30, k = 5 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="30" data-k="5" x="720" y="4580" transform="translate(720 4580) scale(0.67) translate(-720 -4580)"/></g>
+<g><title>n = 30, k = 6 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="30" data-k="6" x="840" y="4580" transform="translate(840 4580) scale(0.67) translate(-840 -4580)"/></g>
+<g><title>n = 30, k = 7 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="7" x="960" y="4580" transform="translate(960 4580) scale(0.63) translate(-960 -4580)"/></g>
+<g><title>n = 30, k = 8 · 非平凡构造</title><use xlink:href="#special" data-n="30" data-k="8" x="1080" y="4580" transform="translate(1080 4580) scale(0.67) translate(-1080 -4580)"/></g>
+<g><title>n = 30, k = 9 · 非平凡构造</title><use xlink:href="#special" data-n="30" data-k="9" x="1200" y="4580" transform="translate(1200 4580) scale(0.67) translate(-1200 -4580)"/></g>
+<g><title>n = 30, k = 10 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="30" data-k="10" x="1320" y="4580" transform="translate(1320 4580) scale(0.67) translate(-1320 -4580)"/></g>
+<g><title>n = 30, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="11" x="1440" y="4580" transform="translate(1440 4580) scale(0.63) translate(-1440 -4580)"/></g>
+<g><title>n = 30, k = 12 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="30" data-k="12" x="1560" y="4580" transform="translate(1560 4580) scale(0.67) translate(-1560 -4580)"/></g>
+<g><title>n = 30, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="13" x="1680" y="4580" transform="translate(1680 4580) scale(0.63) translate(-1680 -4580)"/></g>
+<g><title>n = 30, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="14" x="1800" y="4580" transform="translate(1800 4580) scale(0.63) translate(-1800 -4580)"/></g>
+<g><title>n = 30, k = 15 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="30" data-k="15" x="1920" y="4580" transform="translate(1920 4580) scale(0.67) translate(-1920 -4580)"/></g>
+<g><title>n = 30, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="16" x="2040" y="4580" transform="translate(2040 4580) scale(0.63) translate(-2040 -4580)"/></g>
+<g><title>n = 30, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="17" x="2160" y="4580" transform="translate(2160 4580) scale(0.63) translate(-2160 -4580)"/></g>
+<g><title>n = 30, k = 18 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="18" x="2280" y="4580" transform="translate(2280 4580) scale(0.63) translate(-2280 -4580)"/></g>
+<g><title>n = 30, k = 19 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="19" x="2400" y="4580" transform="translate(2400 4580) scale(0.63) translate(-2400 -4580)"/></g>
+<g><title>n = 30, k = 20 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="30" data-k="20" x="2520" y="4580" transform="translate(2520 4580) scale(0.67) translate(-2520 -4580)"/></g>
+<g><title>n = 30, k = 21 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="21" x="2640" y="4580" transform="translate(2640 4580) scale(0.63) translate(-2640 -4580)"/></g>
+<g><title>n = 30, k = 22 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="22" x="2760" y="4580" transform="translate(2760 4580) scale(0.63) translate(-2760 -4580)"/></g>
+<g><title>n = 30, k = 23 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="23" x="2880" y="4580" transform="translate(2880 4580) scale(0.63) translate(-2880 -4580)"/></g>
+<g><title>n = 30, k = 24 · 非平凡构造</title><use xlink:href="#special" data-n="30" data-k="24" x="3000" y="4580" transform="translate(3000 4580) scale(0.67) translate(-3000 -4580)"/></g>
+<g><title>n = 30, k = 25 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="25" x="3120" y="4580" transform="translate(3120 4580) scale(0.63) translate(-3120 -4580)"/></g>
+<g><title>n = 30, k = 26 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="26" x="3240" y="4580" transform="translate(3240 4580) scale(0.63) translate(-3240 -4580)"/></g>
+<g><title>n = 30, k = 27 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="27" x="3360" y="4580" transform="translate(3360 4580) scale(0.63) translate(-3360 -4580)"/></g>
+<g><title>n = 30, k = 28 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="28" x="3480" y="4580" transform="translate(3480 4580) scale(0.63) translate(-3480 -4580)"/></g>
+<g><title>n = 30, k = 29 · 本表未定</title><use xlink:href="#unknown" data-n="30" data-k="29" x="3600" y="4580" transform="translate(3600 4580) scale(0.63) translate(-3600 -4580)"/></g>
+<g><title>n = 30, k = 30 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="30" data-k="30" x="3720" y="4580" transform="translate(3720 4580) scale(0.67) translate(-3720 -4580)"/></g>
 </svg>
