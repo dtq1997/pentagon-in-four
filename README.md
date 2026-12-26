@@ -1,11 +1,13 @@
 <div align="center">
 
-# Regular Polygons Can Be Divided into Four Congruent Parts
+# Congruent Dissections of Regular Polygons
 
 [中文](README.zh-CN.md)
 
 <p>
   <a href="pentagon.en.svg"><img src="pentagon.webp" width="640" alt="A regular pentagon partitioned into four congruent parts whose pieces move together under rotation and reflection. Click to view the four-corner relation diagram."></a>
+  <br>
+  <sub>A regular pentagon in four congruent parts</sub>
 </p>
 
 </div>
