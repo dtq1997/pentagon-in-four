@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1040" viewBox="0 0 1040 1040">
+<title>Regular decagon in 30 congruent parts</title>
+<desc>Each part consists of one right triangle and one right trapezoid. Each color denotes a single isometric copy.</desc>
+<rect width="1040" height="1040" fill="#FFFFFF"/>
+<g stroke-linejoin="round">
+<path fill="#D76043" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L682.00 520.00L666.53 567.61ZM196.00 520.00L34.00 520.00L80.41 662.83L226.94 615.22Z"><title>r^0 P</title></path>
+<path fill="#7A5787" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L682.00 520.00L666.53 472.39ZM196.00 520.00L34.00 520.00L80.41 377.17L226.94 424.78Z"><title>r^0 conj(P)</title></path>
+<path fill="#164866" stroke="#FFFFFF" stroke-width="1.45" d="M682.00 520.00L844.00 520.00L828.53 567.61ZM358.00 520.00L196.00 520.00L242.41 662.83L388.94 615.22Z"><title>r^0 (P+1)</title></path>
+<path fill="#0E978F" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L651.06 424.78L666.53 472.39ZM257.88 710.44L126.82 805.66L248.32 893.94L338.88 769.29Z"><title>r^1 P</title></path>
+<path fill="#5A5D98" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L651.06 424.78L610.56 395.35ZM257.88 710.44L126.82 805.66L80.41 662.83L226.94 615.22Z"><title>r^1 conj(P)</title></path>
+<path fill="#D76043" stroke="#FFFFFF" stroke-width="1.45" d="M651.06 424.78L782.12 329.56L797.59 377.17ZM388.94 615.22L257.88 710.44L379.38 798.72L469.94 674.07Z"><title>r^1 (P+1)</title></path>
+<path fill="#8DCAA2" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L570.06 365.93L610.56 395.35ZM419.88 828.14L369.82 982.21L520.00 982.21L520.00 828.14Z"><title>r^2 P</title></path>
+<path fill="#F4D678" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L570.06 365.93L520.00 365.93ZM419.88 828.14L369.82 982.21L248.32 893.94L338.88 769.29Z"><title>r^2 conj(P)</title></path>
+<path fill="#36AFAD" stroke="#FFFFFF" stroke-width="1.45" d="M570.06 365.93L620.12 211.86L660.62 241.28ZM469.94 674.07L419.88 828.14L570.06 828.14L570.06 674.07Z"><title>r^2 (P+1)</title></path>
+<path fill="#4275AB" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L469.94 365.93L520.00 365.93ZM620.12 828.14L670.18 982.21L791.68 893.94L701.12 769.29Z"><title>r^3 P</title></path>
+<path fill="#E59523" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L469.94 365.93L429.44 395.35ZM620.12 828.14L670.18 982.21L520.00 982.21L520.00 828.14Z"><title>r^3 conj(P)</title></path>
+<path fill="#F3B444" stroke="#FFFFFF" stroke-width="1.45" d="M469.94 365.93L419.88 211.86L469.94 211.86ZM570.06 674.07L620.12 828.14L741.62 739.87L651.06 615.22Z"><title>r^3 (P+1)</title></path>
+<path fill="#0E978F" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L388.94 424.78L429.44 395.35ZM782.12 710.44L913.18 805.66L959.59 662.83L813.06 615.22Z"><title>r^4 P</title></path>
+<path fill="#D76043" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L388.94 424.78L373.47 472.39ZM782.12 710.44L913.18 805.66L791.68 893.94L701.12 769.29Z"><title>r^4 conj(P)</title></path>
+<path fill="#F4D678" stroke="#FFFFFF" stroke-width="1.45" d="M388.94 424.78L257.88 329.56L298.38 300.13ZM651.06 615.22L782.12 710.44L828.53 567.61L682.00 520.00Z"><title>r^4 (P+1)</title></path>
+<path fill="#36AFAD" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L358.00 520.00L373.47 472.39ZM844.00 520.00L1006.00 520.00L959.59 377.17L813.06 424.78Z"><title>r^5 P</title></path>
+<path fill="#F67947" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L358.00 520.00L373.47 567.61ZM844.00 520.00L1006.00 520.00L959.59 662.83L813.06 615.22Z"><title>r^5 conj(P)</title></path>
+<path fill="#8DCAA2" stroke="#FFFFFF" stroke-width="1.45" d="M358.00 520.00L196.00 520.00L211.47 472.39ZM682.00 520.00L844.00 520.00L797.59 377.17L651.06 424.78Z"><title>r^5 (P+1)</title></path>
+<path fill="#4275AB" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L388.94 615.22L373.47 567.61ZM782.12 329.56L913.18 234.34L791.68 146.06L701.12 270.71Z"><title>r^6 P</title></path>
+<path fill="#E59523" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L388.94 615.22L429.44 644.65ZM782.12 329.56L913.18 234.34L959.59 377.17L813.06 424.78Z"><title>r^6 conj(P)</title></path>
+<path fill="#F3B444" stroke="#FFFFFF" stroke-width="1.45" d="M388.94 615.22L257.88 710.44L242.41 662.83ZM651.06 424.78L782.12 329.56L660.62 241.28L570.06 365.93Z"><title>r^6 (P+1)</title></path>
+<path fill="#7A5787" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L469.94 674.07L429.44 644.65ZM620.12 211.86L670.18 57.79L520.00 57.79L520.00 211.86Z"><title>r^7 P</title></path>
+<path fill="#0F676B" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L469.94 674.07L520.00 674.07ZM620.12 211.86L670.18 57.79L791.68 146.06L701.12 270.71Z"><title>r^7 conj(P)</title></path>
+<path fill="#2D3D72" stroke="#FFFFFF" stroke-width="1.45" d="M469.94 674.07L419.88 828.14L379.38 798.72ZM570.06 365.93L620.12 211.86L469.94 211.86L469.94 365.93Z"><title>r^7 (P+1)</title></path>
+<path fill="#F67947" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L570.06 674.07L520.00 674.07ZM419.88 211.86L369.82 57.79L248.32 146.06L338.88 270.71Z"><title>r^8 P</title></path>
+<path fill="#8DCAA2" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L570.06 674.07L610.56 644.65ZM419.88 211.86L369.82 57.79L520.00 57.79L520.00 211.86Z"><title>r^8 conj(P)</title></path>
+<path fill="#B13E54" stroke="#FFFFFF" stroke-width="1.45" d="M570.06 674.07L620.12 828.14L570.06 828.14ZM469.94 365.93L419.88 211.86L298.38 300.13L388.94 424.78Z"><title>r^8 (P+1)</title></path>
+<path fill="#E59523" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L651.06 615.22L610.56 644.65ZM257.88 329.56L126.82 234.34L80.41 377.17L226.94 424.78Z"><title>r^9 P</title></path>
+<path fill="#4275AB" stroke="#FFFFFF" stroke-width="1.45" d="M520.00 520.00L651.06 615.22L666.53 567.61ZM257.88 329.56L126.82 234.34L248.32 146.06L338.88 270.71Z"><title>r^9 conj(P)</title></path>
+<path fill="#0F676B" stroke="#FFFFFF" stroke-width="1.45" d="M651.06 615.22L782.12 710.44L741.62 739.87ZM388.94 424.78L257.88 329.56L211.47 472.39L358.00 520.00Z"><title>r^9 (P+1)</title></path>
+<path fill="none" stroke="#142E42" stroke-width="2.4" d="M1006.00 520.00L913.18 234.34L670.18 57.79L369.82 57.79L126.82 234.34L34.00 520.00L126.82 805.66L369.82 982.21L670.18 982.21L913.18 805.66Z"/>
+</g></svg>

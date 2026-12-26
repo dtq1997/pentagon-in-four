@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="415" viewBox="0 0 1140 415">
+<title>腰长三等分后的平移配对示意图</title>
+<rect width="1140" height="415" fill="#FFFFFF"/>
+<g font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' stroke-linejoin="round">
+<text x="270" y="38" text-anchor="middle" font-size="18" font-weight="600" fill="#142E42">等腰三角形</text>
+<text x="805" y="38" text-anchor="middle" font-size="18" font-weight="600" fill="#142E42">等腰梯形</text>
+<polygon fill="#D1E6F5" stroke="#142E42" stroke-width="1.2" points="90.00,68.00 270.00,68.00 270.00,159.33 150.00,159.33"/>
+<polygon fill="#EEF3F7" stroke="#142E42" stroke-width="1.2" points="270.00,68.00 450.00,68.00 390.00,159.33 270.00,159.33"/>
+<polygon fill="#5FA0CC" stroke="#142E42" stroke-width="1.2" points="150.00,159.33 330.00,159.33 330.00,250.67 210.00,250.67"/>
+<polygon fill="#E89938" stroke="#142E42" stroke-width="1.2" points="330.00,159.33 390.00,159.33 330.00,250.67 330.00,250.67"/>
+<polygon fill="#EEF3F7" stroke="#142E42" stroke-width="1.2" points="210.00,250.67 270.00,250.67 270.00,342.00"/>
+<polygon fill="#FBE2BC" stroke="#142E42" stroke-width="1.2" points="270.00,250.67 330.00,250.67 270.00,342.00"/>
+<line x1="270.00" y1="159.33" x2="270.00" y2="250.67" stroke="#142E42" stroke-width="1.15" stroke-dasharray="4 3.5" opacity="0.55"/>
+<polygon fill="none" stroke="#142E42" stroke-width="2.0" stroke-linejoin="round" points="90.00,68.00 450.00,68.00 270.00,342.00"/>
+<circle cx="270.00" cy="342.00" r="3.1" fill="#142E42"/>
+<circle cx="210.00" cy="250.67" r="3.1" fill="#142E42"/>
+<circle cx="330.00" cy="250.67" r="3.1" fill="#142E42"/>
+<circle cx="150.00" cy="159.33" r="3.1" fill="#142E42"/>
+<circle cx="390.00" cy="159.33" r="3.1" fill="#142E42"/>
+<circle cx="90.00" cy="68.00" r="3.1" fill="#142E42"/>
+<circle cx="450.00" cy="68.00" r="3.1" fill="#142E42"/>
+<line x1="255.00" y1="205.00" x2="199.15" y2="119.99" stroke="#1A5278" stroke-width="3.0" stroke-linecap="round"/><polygon points="195.00,113.67 204.71,119.85 196.82,125.04" fill="#1A5278"/>
+<line x1="349.00" y1="205.00" x2="293.15" y2="290.01" stroke="#9E4612" stroke-width="3.0" stroke-linecap="round"/><polygon points="289.00,296.33 290.82,284.96 298.71,290.15" fill="#9E4612"/>
+<polygon fill="#D1E6F5" stroke="#142E42" stroke-width="1.2" points="535.00,68.00 805.00,68.00 805.00,159.33 595.00,159.33"/>
+<polygon fill="#EEF3F7" stroke="#142E42" stroke-width="1.2" points="805.00,68.00 1075.00,68.00 1015.00,159.33 805.00,159.33"/>
+<polygon fill="#5FA0CC" stroke="#142E42" stroke-width="1.2" points="595.00,159.33 865.00,159.33 865.00,250.67 655.00,250.67"/>
+<polygon fill="#E89938" stroke="#142E42" stroke-width="1.2" points="865.00,159.33 1015.00,159.33 955.00,250.67 865.00,250.67"/>
+<polygon fill="#EEF3F7" stroke="#142E42" stroke-width="1.2" points="655.00,250.67 805.00,250.67 805.00,342.00 715.00,342.00"/>
+<polygon fill="#FBE2BC" stroke="#142E42" stroke-width="1.2" points="805.00,250.67 955.00,250.67 895.00,342.00 805.00,342.00"/>
+<line x1="805.00" y1="159.33" x2="805.00" y2="250.67" stroke="#142E42" stroke-width="1.15" stroke-dasharray="4 3.5" opacity="0.55"/>
+<polygon fill="none" stroke="#142E42" stroke-width="2.0" stroke-linejoin="round" points="535.00,68.00 1075.00,68.00 895.00,342.00 715.00,342.00"/>
+<circle cx="715.00" cy="342.00" r="3.1" fill="#142E42"/>
+<circle cx="895.00" cy="342.00" r="3.1" fill="#142E42"/>
+<circle cx="655.00" cy="250.67" r="3.1" fill="#142E42"/>
+<circle cx="955.00" cy="250.67" r="3.1" fill="#142E42"/>
+<circle cx="595.00" cy="159.33" r="3.1" fill="#142E42"/>
+<circle cx="1015.00" cy="159.33" r="3.1" fill="#142E42"/>
+<circle cx="535.00" cy="68.00" r="3.1" fill="#142E42"/>
+<circle cx="1075.00" cy="68.00" r="3.1" fill="#142E42"/>
+<line x1="745.00" y1="205.00" x2="689.15" y2="119.99" stroke="#1A5278" stroke-width="3.0" stroke-linecap="round"/><polygon points="685.00,113.67 694.71,119.85 686.82,125.04" fill="#1A5278"/>
+<line x1="925.00" y1="205.00" x2="869.15" y2="290.01" stroke="#9E4612" stroke-width="3.0" stroke-linecap="round"/><polygon points="865.00,296.33 866.82,284.96 874.71,290.15" fill="#9E4612"/>
+<text x="570" y="390" text-anchor="middle" font-size="14" fill="#4F6575">将两腰三等分后, 中层两块各沿一条腰平移一步, 恰好盖住宽端与窄端各自的一半, 其余两半由轴反射得到</text>
+</g></svg>
