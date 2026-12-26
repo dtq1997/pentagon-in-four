@@ -41,19 +41,19 @@ $$
 
 当 $n \geqslant 5$ 为奇数时, 有 $0 < \theta \leqslant \pi / 5$. 记 $c := \cos\theta$ 与 $d := \sin\theta$, 则 $c \geqslant \cos(\pi/5) > 3/4$ 且 $d > 0$, 从而 $L = 3 / (1 + 2c) < 6/5$. 同时有 $\cos 3\theta \geqslant \cos(3\pi/5) > -1/2$ 与 $\sin 3\theta > 0$.
 
-首先验证四个分块连同闭包两两不交. 当 $1 \leqslant s \leqslant 2$ 时, 有 $1 \leqslant A \leqslant 3/2$ 与 $0 \leqslant B \leqslant 1/2$. 比较实部可得, 在 $X_1$ 上有 $\operatorname{Re} \geqslant s - (1 - c)A > 0$, 而在 $X_2$ 上有 $\operatorname{Re} \leqslant -s + (1 - c)B < 0$. 在 $X_3$ 的第一小块上有
+首先验证四个分块连同闭包两两不交. 当 $1 \leqslant s \leqslant 2$ 时, 有 $1 \leqslant A \leqslant 3/2$ 与 $0 \leqslant B \leqslant 1/2$. 比较实部可得, 在 $X_1$ 上有 $\mathrm{Re} \geqslant s - (1 - c)A > 0$, 而在 $X_2$ 上有 $\mathrm{Re} \leqslant -s + (1 - c)B < 0$. 在 $X_3$ 的第一小块上有
 
 $$
-\operatorname{Re} \geqslant 3c + s - (1 - \cos 3\theta)(A + L/2) > \frac{9}{4} + s - \frac{3}{2}\left(\frac{s + 1}{2} + \frac{3}{5}\right) = \frac{s}{4} + \frac{3}{5} > 0,
+\mathrm{Re} \geqslant 3c + s - (1 - \cos 3\theta)(A + L/2) > \frac{9}{4} + s - \frac{3}{2}\left(\frac{s + 1}{2} + \frac{3}{5}\right) = \frac{s}{4} + \frac{3}{5} > 0,
 $$
 
 第二小块的实部为 $3c + (3 - s) + (1 - c)u > 0$. 类似地, 在 $X_4$ 的第一小块上有
 
 $$
-\operatorname{Re} \leqslant -3c - s + (1 - \cos 3\theta)(B + L/2) < -\frac{9}{4} - s + \frac{3}{2}\left(\frac{s - 1}{2} + \frac{3}{5}\right) = -\frac{s}{4} - \frac{21}{10} < 0,
+\mathrm{Re} \leqslant -3c - s + (1 - \cos 3\theta)(B + L/2) < -\frac{9}{4} - s + \frac{3}{2}\left(\frac{s - 1}{2} + \frac{3}{5}\right) = -\frac{s}{4} - \frac{21}{10} < 0,
 $$
 
-第二小块的实部为 $-3c - (3 - s) - (1 - c)u < 0$. 于是 $X_1 \cup X_3$ 位于开右半平面, 而 $X_2 \cup X_4$ 位于开左半平面. 再比较虚部. 在 $X_1$ 上有 $\operatorname{Im} \geqslant -3d/2$, 而在 $X_3$ 的两小块上分别有 $\operatorname{Im} \leqslant -3d$ 与 $\operatorname{Im} \leqslant -3d + dB \leqslant -5d/2$. 在 $X_2$ 上有 $\operatorname{Im} \geqslant -d/2$, 而在 $X_4$ 的两小块上分别有 $\operatorname{Im} \leqslant -3d$ 与 $\operatorname{Im} \leqslant -3d + dA \leqslant -3d/2$. 因此 $X_1, X_2, X_3, X_4$ 的闭包两两不交.
+第二小块的实部为 $-3c - (3 - s) - (1 - c)u < 0$. 于是 $X_1 \cup X_3$ 位于开右半平面, 而 $X_2 \cup X_4$ 位于开左半平面. 再比较虚部. 在 $X_1$ 上有 $\mathrm{Im} \geqslant -3d/2$, 而在 $X_3$ 的两小块上分别有 $\mathrm{Im} \leqslant -3d$ 与 $\mathrm{Im} \leqslant -3d + dB \leqslant -5d/2$. 在 $X_2$ 上有 $\mathrm{Im} \geqslant -d/2$, 而在 $X_4$ 的两小块上分别有 $\mathrm{Im} \leqslant -3d$ 与 $\mathrm{Im} \leqslant -3d + dA \leqslant -3d/2$. 因此 $X_1, X_2, X_3, X_4$ 的闭包两两不交.
 
 在每个 $X_i$ 中, 两块凸多边形恰在 $u = 0$ 对应的长度为 $1$ 的水平线段处相接, 且分别位于该线段所在直线的两侧, 因而其并构成一个简单闭多边形. 根据 $s = 1$ 与 $s = 2$ 处 $u$ 的上界是否为零, 四行两小块的形状依次为两个四边形, 两个三角形, 一个四边形与一个三角形, 两个四边形. 核对每个共享端点处两邻边的方向比可知均不共线:
 - 在 $X_1$ 的两个共享端点处, 邻边方向分别为 $r - 1$ 与 $\bar r - 1$, 其商 $-r$ 非实.

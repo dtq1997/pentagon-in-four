@@ -43,19 +43,19 @@ With $A := (s + 1)/2$ and $B := (s - 1)/2$, denote by $[F(s, u)]_{a(s)}$ the clo
 
 For odd $n \geqslant 5$, the angle $\theta$ satisfies $0 < \theta \leqslant \pi / 5$. With $c := \cos\theta$ and $d := \sin\theta$, we have $c \geqslant \cos(\pi/5) > 3/4$ and $d > 0$, which yields $L = 3 / (1 + 2c) < 6/5$. We also have $\cos 3\theta \geqslant \cos(3\pi/5) > -1/2$ and $\sin 3\theta > 0$.
 
-We first show that the closures of $X_1, X_2, X_3, X_4$ are pairwise disjoint. Over $1 \leqslant s \leqslant 2$, the upper bounds satisfy $1 \leqslant A \leqslant 3/2$ and $0 \leqslant B \leqslant 1/2$. The real part satisfies $\operatorname{Re} \geqslant s - (1 - c)A > 0$ on $X_1$ and $\operatorname{Re} \leqslant -s + (1 - c)B < 0$ on $X_2$. On the first cell of $X_3$, the real part satisfies
+We first show that the closures of $X_1, X_2, X_3, X_4$ are pairwise disjoint. Over $1 \leqslant s \leqslant 2$, the upper bounds satisfy $1 \leqslant A \leqslant 3/2$ and $0 \leqslant B \leqslant 1/2$. The real part satisfies $\mathrm{Re} \geqslant s - (1 - c)A > 0$ on $X_1$ and $\mathrm{Re} \leqslant -s + (1 - c)B < 0$ on $X_2$. On the first cell of $X_3$, the real part satisfies
 
 $$
-\operatorname{Re} \geqslant 3c + s - (1 - \cos 3\theta)(A + L/2) > \frac{9}{4} + s - \frac{3}{2}\left(\frac{s + 1}{2} + \frac{3}{5}\right) = \frac{s}{4} + \frac{3}{5} > 0,
+\mathrm{Re} \geqslant 3c + s - (1 - \cos 3\theta)(A + L/2) > \frac{9}{4} + s - \frac{3}{2}\left(\frac{s + 1}{2} + \frac{3}{5}\right) = \frac{s}{4} + \frac{3}{5} > 0,
 $$
 
 while the second cell of $X_3$ has real part $3c + (3 - s) + (1 - c)u > 0$. Similarly, on the first cell of $X_4$,
 
 $$
-\operatorname{Re} \leqslant -3c - s + (1 - \cos 3\theta)(B + L/2) < -\frac{9}{4} - s + \frac{3}{2}\left(\frac{s - 1}{2} + \frac{3}{5}\right) = -\frac{s}{4} - \frac{21}{10} < 0,
+\mathrm{Re} \leqslant -3c - s + (1 - \cos 3\theta)(B + L/2) < -\frac{9}{4} - s + \frac{3}{2}\left(\frac{s - 1}{2} + \frac{3}{5}\right) = -\frac{s}{4} - \frac{21}{10} < 0,
 $$
 
-while the second cell of $X_4$ has real part $-3c - (3 - s) - (1 - c)u < 0$. Hence $X_1 \cup X_3$ lies in the open right half-plane and $X_2 \cup X_4$ lies in the open left half-plane. For the imaginary parts, every point of $X_1$ satisfies $\operatorname{Im} \geqslant -3d/2$, whereas the two cells of $X_3$ satisfy $\operatorname{Im} \leqslant -3d$ and $\operatorname{Im} \leqslant -3d + dB \leqslant -5d/2$. Likewise, every point of $X_2$ satisfies $\operatorname{Im} \geqslant -d/2$, whereas the two cells of $X_4$ satisfy $\operatorname{Im} \leqslant -3d$ and $\operatorname{Im} \leqslant -3d + dA \leqslant -3d/2$. Thus $X_1, X_2, X_3, X_4$ are pairwise disjoint closed sets.
+while the second cell of $X_4$ has real part $-3c - (3 - s) - (1 - c)u < 0$. Hence $X_1 \cup X_3$ lies in the open right half-plane and $X_2 \cup X_4$ lies in the open left half-plane. For the imaginary parts, every point of $X_1$ satisfies $\mathrm{Im} \geqslant -3d/2$, whereas the two cells of $X_3$ satisfy $\mathrm{Im} \leqslant -3d$ and $\mathrm{Im} \leqslant -3d + dB \leqslant -5d/2$. Likewise, every point of $X_2$ satisfies $\mathrm{Im} \geqslant -d/2$, whereas the two cells of $X_4$ satisfy $\mathrm{Im} \leqslant -3d$ and $\mathrm{Im} \leqslant -3d + dA \leqslant -3d/2$. Thus $X_1, X_2, X_3, X_4$ are pairwise disjoint closed sets.
 
 Within each piece $X_i$, the two convex cells share the unit horizontal segment given by $u = 0$ and lie on opposite sides of its supporting line, so their union is a simple closed polygon. Evaluating the upper bounds of $u$ at $s = 1$ and $s = 2$ shows that $X_1$ and $X_4$ each merge two quadrilaterals, while $X_2$ merges two triangles and $X_3$ merges a quadrilateral with a triangle. Checking the direction ratios at every shared endpoint rules out collinearity of adjacent boundary edges:
 - In $X_1$, the edge directions at both shared endpoints are $r - 1$ and $\bar r - 1$, whose ratio $-r$ is non-real.
