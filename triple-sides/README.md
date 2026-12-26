@@ -1,81 +1,116 @@
-# 正 $n$ 边形的 $3n$ 等分
+<div align="center">
 
-对每个 $n\ge 3$, 正 $n$ 边形都可以分成 $3n$ 个全等的有限闭多边形并, 各份内部两两不交. 每份由同一个原型经一次平面保距变换得到, 允许反射.
+# Dividing a Regular $n$-Gon into $3n$ Congruent Parts
 
-**当 $n\ge 5$ 为奇数时, 每份可以只用四个彼此分离的简单多边形, 分别有 6, 4, 5, 6 个顶点.** 无论边数多大, 这一构造每份都只有 21 个转角.
+[中文](README.zh-CN.md) · [Single-Part Figure](../pentagon-15/pentagon-15-focus.svg) · [Symbolic Verification Script](verify.py)
 
-[![正五边形的十五等分](../pentagon-15/pentagon-15.svg)](../pentagon-15/)
+<p>
+  <a href="../pentagon-15/pentagon-15.svg"><img src="../pentagon-15/pentagon-15.svg" width="520" alt="A regular pentagon dissected into fifteen congruent parts, each consisting of four pairwise disjoint simple closed polygons."></a>
+  <br>
+  <sub>A regular pentagon in fifteen congruent parts</sub>
+</p>
 
-[只看其中一份](../pentagon-15/pentagon-15-focus.svg) · [一般情形的整数核验程序](verify.py)
+</div>
 
-以下先设 $n\ge 5$ 为奇数.
+**Proposition.** Every regular $n$-gon with $n \geqslant 3$ can be dissected into $3n$ congruent parts. Each part is a finite union of closed polygons with pairwise disjoint interiors across parts, and all parts are congruent under planar isometries allowing reflections. When $n \geqslant 5$ is odd, each part can be chosen as the union of four pairwise disjoint simple closed polygons with $6, 4, 5, 6$ vertices respectively, giving $21$ vertices in total independently of $n$.
 
-## 只要一张坐标表
+## Explicit Construction for Odd $n \geqslant 5$
 
-写 $\theta=\pi/n$, $r=\mathrm e^{\mathrm i\theta}$, $\rho=r^2$, $L=3/(1+2\cos\theta)$. 正多边形的顶点取 $3(1+r^{-1})\rho^j$. 只要造一个集合 $X$, 对 $0\le j<n$ 取
+Identify the plane with $\mathbb{C}$ and introduce the parameters
 
 $$
- \rho^j X,\qquad \rho^j(X+1),\qquad -\rho^j(\bar X+1).
+\theta := \frac{\pi}{n}, \qquad r := \mathrm{e}^{\mathrm{i}\theta}, \qquad \rho := r^2, \qquad L := \frac{3}{1 + 2\cos\theta}.
 $$
 
-各项中的 $+1$ 都是沿实轴平移一个单位. 下表每行给出 $X$ 的一个闭多边形, 是两列相应点集的并. 两列独立取 $1\le s\le 2$. 记 $A=(s+1)/2$, $B=(s-1)/2$, 下标 $[F]_a$ 表示 $F$ 中 $0\le u\le a$.
+Consider the regular $n$-gon $P_n$ with vertices $3(1 + r^{-1})\rho^j$ for $0 \leqslant j < n$. We construct a compact set $X \subset \mathbb{C}$ whose $3n$ isometric images
 
-| | 第一块 | 第二块 |
+$$
+\rho^j X, \qquad \rho^j(X + 1), \qquad -\rho^j(\bar X + 1), \qquad 0 \leqslant j < n,
+$$
+
+tile $P_n$.
+
+With $A := (s + 1)/2$ and $B := (s - 1)/2$, denote by $[F(s, u)]_{a(s)}$ the closed convex polygon swept out by $F(s, u)$ over $1 \leqslant s \leqslant 2$ and $0 \leqslant u \leqslant a(s)$. Define $X := X_1 \cup X_2 \cup X_3 \cup X_4$, where each piece $X_i$ is the union of the two convex cells in the $i$-th row below:
+
+| Piece | First cell | Second cell |
 |---|---|---|
-| 右上 | $[s+(r-1)u]_A$ | $[s+(\bar r-1)u]_A$ |
-| 左上 | $[-s+(1-r)u]_B$ | $[-s+(1-\bar r)u]_B$ |
-| 右下 | $[3\bar r+s+(\bar r^3-1)u]_{A+L/2}$ | $[3\bar r+3-s+(1-\bar r)u]_B$ |
-| 左下 | $[-3r-s+(1-r^3)u]_{B+L/2}$ | $[-3r-3+s+(r-1)u]_A$ |
+| $X_1$ | $[s + (r - 1)u]_A$ | $[s + (\bar r - 1)u]_A$ |
+| $X_2$ | $[-s + (1 - r)u]_B$ | $[-s + (1 - \bar r)u]_B$ |
+| $X_3$ | $[3\bar r + s + (\bar r^3 - 1)u]_{A + L/2}$ | $[3\bar r + 3 - s + (1 - \bar r)u]_B$ |
+| $X_4$ | $[-3r - s + (1 - r^3)u]_{B + L/2}$ | $[-3r - 3 + s + (r - 1)u]_A$ |
 
-## 为什么每份恰好四块
+## Connected Components and Vertex Count
 
-记 $c=\cos\theta>3/4$, $d=\sin\theta>0$. 有 $L<6/5$, $\cos3\theta>-1/2$, $\sin3\theta>0$. 右上两块实部至少 $s-(1-c)A>0$, 左上实部至多 $-s+(1-c)B<0$. 右下第一块实部大于
+For odd $n \geqslant 5$, the angle $\theta$ satisfies $0 < \theta \leqslant \pi / 5$. With $c := \cos\theta$ and $d := \sin\theta$, we have $c \geqslant \cos(\pi/5) > 3/4$ and $d > 0$, which yields $L = 3 / (1 + 2c) < 6/5$. We also have $\cos 3\theta \geqslant \cos(3\pi/5) > -1/2$ and $\sin 3\theta > 0$.
 
-$$
- 9/4+s-3(s+1+6/5)/4>0,
-$$
-
-左下第一块实部小于 $-9/4-s+3(s-1+6/5)/4<0$. 右下和左下第二块的实部符号由表直接读出. 右上和右下的虚部分别至少 $-3d/2$ 和至多 $-5d/2$, 左上和左下分别至少 $-d/2$ 和至多 $-3d/2$. 因此四行连闭包都分离.
-
-每行两块在 $u=0$ 的整条底边相接, 内部在底边两侧, 其并的内部连通. 端点也都保留为转角. 前两行只须看 $r-1$ 与 $\bar r-1$ 不平行, 左上在 $s=1$ 的尖角还用 $1+r$ 与 $1+\bar r$ 不平行. 后两行的非退化端边之比为 $1+r+r^2$ 或其共轭再乘符号, 非实. 右下第二块在 $s=1$ 的尖角一边沿 $1+\bar r$, 另一块对应方向 $\bar r^3-1$, 夹角模 $\pi$ 不为零, 因为 $0<\theta<\pi/2$. 各行分别是两个四边形, 两个三角形, 一个四边形加一个三角形, 两个四边形. 每行扣去两个重复顶点, 即得 $6+4+5+6=21$.
-
-## 有向边的抵消
-
-运行 `python3 -B verify.py`. 程序只用本页坐标表, 不取任何给定 $n$. 写 $w=-r$, 则 $\langle w\rangle=\langle \rho\rangle$, 可将第三组改写为 $\rho^j r(\bar X+1)$ 并从 $3r(1+r)$ 开始取外边, 因为 $-r$ 与 $r^2$ 都是本原 $n$ 次单位根. 顶点全部加倍, 用
-$L(r^{\pm3}-1)=3r^{\pm1}(r^{\pm1}-1)$
-消去 $L$. 对表中每行先左后右取八个小块. 沿底边从 $s=1$ 到 $s=2$ 再从上边走回, 其朝向由 $s$ 的实系数乘 $u$ 的虚系数决定, 依次是 $+,-,+,-,-,-,+,+$. 程序使其全部逆时针, 取反射后再逆转一次.
-
-对每条边的向量 $d(w)$, 在整数 Laurent 多项式环内逐项比较系数以核对
-$d(w)=\sigma w^k d(w^{-1})$, 其中 $\sigma=\pm1$. 代入 $w=-r$ 后 $d/\bar d$ 恰好决定无向直线方向. 起点记 $+1$, 终点 $-1$. 端点 $p$ 的最低次数为 $a$ 时, 按 $(w^{-a}p,\sigma,k-2a)$ 合并, 等于将点和方向同时转至同一个代表. 零多项式端点只留 $\sigma$, 因为 2 模 $n$ 可逆. 每次合并都保持所有 $n$ 次旋转的总贡献. 即使不同的形式多项式在某个 $n$ 恰好相等也无妨.
-
-三套像和反号的一条外边给出 74 种形式标记, 每一项均为零. 逐个漏掉某块则分别有 12, 12, 8, 8, 12, 10, 12, 12 个非零项, 平移从 1 改为 $3/2$ 则有 84 项. 从每条支撑线的负无穷开始, 由所有跳数为零得有向边逐段相消. 取绕数即得避开有限条边的所有点在框内恰盖一次, 框外零次. 各块及外框都是各自内部的闭包, 因而并集恰为外框. 两份内部若相交, 交集将含避开所有边的点, 矛盾. 整个计算与 $n$ 无关.
-
-## 正三角形和偶数边形
-
-正三角形沿三边的平行线分成九个小正三角形即可. 对偶数 $n=2a$, 先用旋转得到 $n$ 组菱形, 再把每组中的菱形沿共同的边向量三等分.
-
-设 θ = π/(2a), s = sin θ, c = cos θ. 旋转图形, 取基本直角三角形的三个顶点 0, (c,0), (c,s). 交替在它的两条射线上取
+We first show that the closures of $X_1, X_2, X_3, X_4$ are pairwise disjoint. Over $1 \leqslant s \leqslant 2$, the upper bounds satisfy $1 \leqslant A \leqslant 3/2$ and $0 \leqslant B \leqslant 1/2$. The real part satisfies $\operatorname{Re} \geqslant s - (1 - c)A > 0$ on $X_1$ and $\operatorname{Re} \leqslant -s + (1 - c)B < 0$ on $X_2$. On the first cell of $X_3$, the real part satisfies
 
 $$
- P_j = \cos(j\theta)\begin{cases}
- (c,s),&j\text{ 偶},\\
- (1,0),&j\text{ 奇},
- \end{cases}\qquad 0\le j\le a .
+\operatorname{Re} \geqslant 3c + s - (1 - \cos 3\theta)(A + L/2) > \frac{9}{4} + s - \frac{3}{2}\left(\frac{s + 1}{2} + \frac{3}{5}\right) = \frac{s}{4} + \frac{3}{5} > 0,
 $$
 
-于是 P₀ 是顶点, P₁ 是边中点, Pₐ 是中心. 对 0 ≤ j ≤ a−2, 从三角形 0,Pⱼ,Pⱼ₊₁ 中沿 Pⱼ₊₁Pⱼ₊₂ 切下三角形 Pⱼ,Pⱼ₊₁,Pⱼ₊₂. 余下的正好是下一步要用的三角形, 最后一块直接取尽.
-
-把切下的每块沿 Pⱼ 所在射线反射, 与镜像拼成菱形. 因为两条射线夹角为 θ, 反射将 Pⱼ₊₁ 送到 Pⱼ + Pⱼ₊₂ − Pⱼ₊₁, 这里用到 cos(jθ)+cos((j+2)θ)=2c cos((j+1)θ). 反射轴各自是外框对称轴. 所以对每一个 j, 菱形的全部 2a 个旋转像恰好收回小三角形的两行像, 一行保向, 一行反向.
-
-写 U = (0,s), R 为旋转 2θ. 菱形从 Pⱼ 指向 Pⱼ₊₁ 的一边满足
+while the second cell of $X_3$ has real part $3c + (3 - s) + (1 - c)u > 0$. Similarly, on the first cell of $X_4$,
 
 $$
-P_{j+1}-P_j=\begin{cases}
--R^{-j/2}U,& j\text{ 偶},\\
- R^{(j+1)/2}U,& j\text{ 奇}.
+\operatorname{Re} \leqslant -3c - s + (1 - \cos 3\theta)(B + L/2) < -\frac{9}{4} - s + \frac{3}{2}\left(\frac{s - 1}{2} + \frac{3}{5}\right) = -\frac{s}{4} - \frac{21}{10} < 0,
+$$
+
+while the second cell of $X_4$ has real part $-3c - (3 - s) - (1 - c)u < 0$. Hence $X_1 \cup X_3$ lies in the open right half-plane and $X_2 \cup X_4$ lies in the open left half-plane. For the imaginary parts, every point of $X_1$ satisfies $\operatorname{Im} \geqslant -3d/2$, whereas the two cells of $X_3$ satisfy $\operatorname{Im} \leqslant -3d$ and $\operatorname{Im} \leqslant -3d + dB \leqslant -5d/2$. Likewise, every point of $X_2$ satisfies $\operatorname{Im} \geqslant -d/2$, whereas the two cells of $X_4$ satisfy $\operatorname{Im} \leqslant -3d$ and $\operatorname{Im} \leqslant -3d + dA \leqslant -3d/2$. Thus $X_1, X_2, X_3, X_4$ are pairwise disjoint closed sets.
+
+Within each piece $X_i$, the two convex cells share the unit horizontal segment given by $u = 0$ and lie on opposite sides of its supporting line, so their union is a simple closed polygon. Evaluating the upper bounds of $u$ at $s = 1$ and $s = 2$ shows that $X_1$ and $X_4$ each merge two quadrilaterals, while $X_2$ merges two triangles and $X_3$ merges a quadrilateral with a triangle. Checking the direction ratios at every shared endpoint rules out collinearity of adjacent boundary edges:
+- In $X_1$, the edge directions at both shared endpoints are $r - 1$ and $\bar r - 1$, whose ratio $-r$ is non-real.
+- In $X_2$, the edge directions at $-2$ are $1 - r$ and $1 - \bar r$ with ratio $-r$. At $-1$, the edge directions are $-(1 + r)$ and $-(1 + \bar r)$ with ratio $r$. Both ratios are non-real.
+- In $X_3$, the edge directions at $3\bar r + 1$ are $\bar r^3 - 1$ and $1 - \bar r$ with non-real ratio $-(1 + \bar r + \bar r^2)$. At $3\bar r + 2$, the edge directions are $\bar r^3 - 1$ and $-(1 + \bar r)$, whose ratio has positive imaginary part $\sin(3\theta/2)\cos\theta / \cos(\theta/2)$.
+- In $X_4$, the edge directions at both shared endpoints are $1 - r^3$ and $r - 1$, whose ratio $-(1 + r + r^2)$ is non-real.
+
+Merging two convex polygons along one full edge without creating straight angles reduces the total vertex count by $2$. Therefore $X_1, X_2, X_3, X_4$ have $6, 4, 5, 6$ vertices respectively, giving $21$ vertices in total.
+
+## Oriented Boundary Cancellation and Tiling
+
+Define $w := -r$. Because $n \geqslant 5$ is odd, we have $w^n = (-1)^n \mathrm{e}^{\mathrm{i}\pi} = 1$, so $w$ generates the same cyclic group $\langle w \rangle = \langle \rho \rangle$ of order $n$. Since $-1 = w^{-1} r$, the third family $\{-\rho^j(\bar X + 1) : 0 \leqslant j < n\}$ coincides with $\{\rho^j r(\bar X + 1) : 0 \leqslant j < n\}$. The counterclockwise boundary of $P_n$ is the $\langle w \rangle$-orbit of the single directed edge from $3r(1 + r)$ to $3r^3(1 + r)$.
+
+Doubling all coordinates and substituting the identity
+
+$$
+L(r^{\pm 3} - 1) = \frac{3(r^{\pm 3} - 1)}{1 + r + r^{-1}} = 3r^{\pm 1}(r^{\pm 1} - 1)
+$$
+
+eliminates $L$ and expresses every vertex of the eight cells, their translated and reflected copies, and the outer edge as an element of the integer Laurent polynomial ring $\mathbb{Z}[w, w^{-1}]$. Orient each convex cell counterclockwise, reverse orientation under the reflection $z \mapsto r\bar z$, and assign weight $-1$ to the outer boundary of $P_n$.
+
+Every directed edge $p \to q$ in this family has edge vector $d(w) := q(w) - p(w)$ satisfying $d(w) = \sigma w^k d(w^{-1})$ in $\mathbb{Z}[w, w^{-1}]$ for some $\sigma \in \{1, -1\}$ and $k \in \mathbb{Z}$. Evaluated at $w = -r$, the quotient $d / \bar d = \sigma w^k$ uniquely determines the direction of the undirected supporting line. Regarded as a $1$-chain on that line with either fixed orientation, the directed segment $p \to q$ contributes a jump of $+1$ at $p$ and $-1$ at $q$. Under multiplication by $w^j$, the triple $(p, \sigma, k)$ maps to $(w^j p, \sigma, k + 2j)$:
+- When $p \neq 0$ has lowest Laurent degree $a$, shifting the entire orbit to $(w^{-a} p, \sigma, k - 2a)$ preserves the total jump sum over $\langle w \rangle$.
+- When $p = 0$, the integer $2$ is invertible modulo the odd integer $n$, so $k + 2j$ runs through all residue classes modulo $n$ and the orbit class depends only on $\sigma$.
+
+The script [verify.py](verify.py) performs this exact orbit aggregation in $\mathbb{Z}[w, w^{-1}]$ and confirms that every formal endpoint jump coefficient vanishes identically, independently of $n$. Any accidental coincidence of distinct formal polynomials at a specific $n$ still sums zero contributions to zero. Accumulating jumps from infinity along each supporting line shows that the oriented boundaries of all $3n$ copies sum to the counterclockwise boundary of $P_n$. Taking winding numbers implies that every point outside the finite union of boundary segments lies in the interior of exactly one copy inside $P_n$ and in no copy outside $P_n$. Since each copy and $P_n$ are the closures of their interiors, the $3n$ copies have pairwise disjoint interiors and their union is $P_n$.
+
+## Equilateral Triangle and Even-Sided Polygons
+
+When $n = 3$, dividing the equilateral triangle by lines parallel to its sides produces $9$ congruent equilateral triangles.
+
+When $n = 2a$ is even with $a \geqslant 2$, define $\theta := \pi / (2a)$ together with $c := \cos\theta$ and $s := \sin\theta$. Rotate and scale $P_{2a}$ so that its center lies at $O = (0, 0)$ with one vertex at $(c, s)$ and an adjacent edge midpoint at $(c, 0)$. These three points span a fundamental right triangle $D$. Along the two symmetry rays from $O$, define
+
+$$
+P_j := \cos(j\theta)\begin{cases}
+(c, s), & j \text{ even},\\
+(1, 0), & j \text{ odd},
 \end{cases}
+\qquad 0 \leqslant j \leqslant a.
 $$
 
-Rᵃ 是半周转, 所以每个 j 都能通过重排旋转下标, 选取边向量同为 U 的一块. 把这些菱形并起来, 得到一个可以靠它的 2a 个旋转像铺满原图的原型. 每个菱形都沿 $U$ 作三等分, 将所有菱形的第一条合为一份, 其余两份由它平移 $U/3$ 和 $2U/3$ 得到. 把这三份一起旋转, 共得 $3n$ 份.
+Then $P_0 = (c, s)$ is a vertex, the point $P_1 = (c, 0)$ is an edge midpoint, and $P_a = O$ is the center. For each $0 \leqslant j \leqslant a - 2$, cutting $\triangle O P_j P_{j+1}$ along the segment $P_{j+1} P_{j+2}$ splits off the triangle $T_j := \triangle P_j P_{j+1} P_{j+2}$ and leaves $\triangle O P_{j+1} P_{j+2}$, partitioning $D$ into $a - 1$ triangles $T_0, \dots, T_{a-2}$.
 
-偶数边形的另一种构造见 [4454aa 的三格拼法](https://github.com/4454aa/even-sided-regular-polygons-in-eight/blob/58164fb0e1e9445e7ec496ec8349800b1ea84c4a/proof/sector3.md).
+Reflect $T_j$ across the ray $O P_j$. Because the angle between the two rays is $\theta$ and $\cos(j\theta) + \cos((j + 2)\theta) = 2c\cos((j + 1)\theta)$, this reflection sends $P_{j+1}$ to $P_j + P_{j+2} - P_{j+1}$. Hence $T_j$ and its reflection combine along the diagonal $P_j P_{j+2}$ into a rhombus $Q_j$. Since each ray $O P_j$ is a symmetry axis of $P_{2a}$, with $R$ denoting counterclockwise rotation by $2\theta$, the $2a$ rotated copies $R^m Q_j$ for $0 \leqslant m < 2a$ tile all $2a$ orientation-preserving and all $2a$ orientation-reversing dihedral images of $T_j$ without interior overlap.
+
+With $U := (0, s)$, the edge vector $P_{j+1} - P_j$ satisfies
+
+$$
+P_{j+1} - P_j = \begin{cases}
+-R^{-j/2} U, & j \text{ even},\\
+R^{(j+1)/2} U, & j \text{ odd},
+\end{cases}
+\qquad 0 \leqslant j \leqslant a - 2.
+$$
+
+Because $R^a = -I$, for each $j$ there exists an integer $k_j$ such that the rotated rhombus $R^{k_j} Q_j$ has one pair of edges equal to $U$. Distinct triangles $T_j$ have pairwise disjoint interiors in $D$, so the union $Y := \bigcup_{j=0}^{a-2} R^{k_j} Q_j$ consists of $a - 1$ rhombi sharing the edge vector $U$ whose $2a$ rotations $R^m Y$ for $0 \leqslant m < 2a$ tile $P_{2a}$. Dividing each rhombus in $Y$ into three congruent strips along $U$ and taking $Y_0$ to be the union of the first strip from each rhombus splits $Y$ into $Y_0$ together with its translates $Y_0 + U/3$ and $Y_0 + 2U/3$. Applying all $2a$ rotations $R^m$ yields a dissection of $P_{2a}$ into $3n$ congruent parts.
+
+An alternative construction for even-sided regular polygons is given in [4454aa's three-cell construction](https://github.com/4454aa/even-sided-regular-polygons-in-eight/blob/58164fb0e1e9445e7ec496ec8349800b1ea84c4a/proof/sector3.md).

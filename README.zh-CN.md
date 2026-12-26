@@ -1,6 +1,6 @@
 <div align="center">
 
-# 多边形的等分
+# 多边形的等分问题
 
 [English](README.md)
 
