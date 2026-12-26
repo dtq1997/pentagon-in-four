@@ -636,7 +636,7 @@
 <use xlink:href="#no" x="732" y="2095" data-n="10" data-k="3"/>
 <use xlink:href="#yes" x="916" y="2095" data-n="10" data-k="4"/>
 <use xlink:href="#yes" x="1100" y="2095" data-n="10" data-k="5"/>
-<use xlink:href="#unknown" x="1284" y="2095" data-n="10" data-k="6"/>
+<use xlink:href="#special" x="1284" y="2095" data-n="10" data-k="6"/>
 <use xlink:href="#unknown" x="1468" y="2095" data-n="10" data-k="7"/>
 <use xlink:href="#special" x="1652" y="2095" data-n="10" data-k="8"/>
 <use xlink:href="#unknown" x="1836" y="2095" data-n="10" data-k="9"/>
@@ -724,7 +724,7 @@
 <use xlink:href="#yes" x="1284" y="2865" data-n="15" data-k="6"/>
 <use xlink:href="#unknown" x="1468" y="2865" data-n="15" data-k="7"/>
 <use xlink:href="#unknown" x="1652" y="2865" data-n="15" data-k="8"/>
-<use xlink:href="#unknown" x="1836" y="2865" data-n="15" data-k="9"/>
+<use xlink:href="#special" x="1836" y="2865" data-n="15" data-k="9"/>
 <use xlink:href="#yes" x="2020" y="2865" data-n="15" data-k="10"/>
 <use xlink:href="#unknown" x="2204" y="2865" data-n="15" data-k="11"/>
 <use xlink:href="#special" x="2388" y="2865" data-n="15" data-k="12"/>
